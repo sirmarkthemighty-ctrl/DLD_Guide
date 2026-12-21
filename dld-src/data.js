@@ -76,7 +76,7 @@ const DLD_DRUGS = [
       rare: ['Rhabdomyolysis (< 0.1%)', 'Clinically significant drug-induced liver injury (DILI)', 'New-onset Diabetes Mellitus (เล็กน้อยในผู้ที่มีความเสี่ยงเบาหวานเดิม)']
     },
     monitoring: [
-      'ALT/AST: ตรวจก่อนเริ่มยา; ตรวจซ้ำที่ 8-12 สัปดาห์หลังเริ่มยาหรือปรับขนาด หรือเมื่อมีอาการทางตับ',
+      'ALT/AST: ตรวจก่อนเริ่มยา; ตรวจซ้ำที่ 4-12 สัปดาห์หลังเริ่มยาหรือปรับขนาด หรือเมื่อมีอาการทางตับ',
       'Creatine Kinase (CK): ตรวจก่อนเริ่มยาในผู้ป่วยกลุ่มเสี่ยง; ตรวจซ้ำเมื่อมีอาการปวดเมื่อยกล้ามเนื้อ อ่อนแรง หรือปัสสาวะสีชาเข้ม',
       'Lipid Profile: ตรวจติดตามที่ 4-12 สัปดาห์หลังเริ่มยา/ปรับขนาดยา, หลังจากถึงเป้าหมายตรวจทุก 3-12 เดือน'
     ],
@@ -186,7 +186,7 @@ const DLD_DRUGS = [
     },
     monitoring: [
       'ALT/AST: Baseline และติดตามตามอาการ',
-      'Lipid Profile: ติดตามที่ 6-12 สัปดาห์',
+      'Lipid Profile: ติดตามที่ 4-12 สัปดาห์',
       'ประเมินอาการปวดเมื่อยกล้ามเนื้อทุกครั้งที่มาตรวจ'
     ],
     pregnancy: 'โดยทั่วไปให้หยุดยาเมื่อตั้งครรภ์ และไม่ใช้ขณะให้นมบุตร (ESC: ห้ามใช้ยาลดไขมัน; ACC/AHA 2026 และฉลาก US ปัจจุบัน: ไม่ถือเป็นข้อห้ามเด็ดขาด พิจารณาเป็นรายบุคคล)',
@@ -478,7 +478,7 @@ const DLD_DRUGS = [
     solubility: 'Lipophilic (Prodrug เปลี่ยนเป็น Fenofibric acid)',
     cypMetabolism: 'Glucuronidation (ไม่ยับยั้ง OATP1B1 จึงปลอดภัยเมื่อใช้ร่วมกับ Statin)',
     renalSafety: 'danger',
-    renalDosing: 'eGFR 30-59 mL/min: ไม่เกิน 54-67 mg/day; eGFR < 30 mL/min: ห้ามใช้เด็ดขาด (Contraindicated)',
+    renalDosing: 'แนวทางไทย 2567: eGFR 45-59 ไม่เกิน 100 mg/day (nano 72.5); eGFR < 45 หรือปลูกถ่ายไต ไม่ควรใช้ (ฉลากยา: ห้ามใช้เมื่อ eGFR < 30)',
     hepaticDosing: 'ห้ามใช้ใน Severe hepatic impairment หรือ Gallbladder disease',
     drugInteractions: [
       'สามารถใช้ร่วมกับ Statin ได้อย่างปลอดภัย (ปลอดภัยกว่า Gemfibrozil มาก)',
@@ -486,7 +486,7 @@ const DLD_DRUGS = [
       'Cyclosporine: เพิ่มความเสี่ยงไตเสื่อม'
     ],
     adverseEffects: {
-      common: ['Dyspepsia / Nausea', 'Reversible Serum Creatinine elevation (10-15%)', 'Mild LFT elevation', 'Gallstones (นิ่วถุงน้ำดี)'],
+      common: ['Dyspepsia / Nausea', 'Reversible Serum Creatinine elevation', 'Mild LFT elevation', 'Gallstones (นิ่วถุงน้ำดี)'],
       rare: ['Pancreatitis', 'Myopathy / Rhabdomyolysis (ต่ำมากเมื่อเทียบกับ Gemfibrozil)']
     },
     monitoring: [
@@ -523,7 +523,7 @@ const DLD_DRUGS = [
     solubility: 'Lipophilic',
     cypMetabolism: 'ยับยั้ง CYP2C8 และยับยั้ง OATP1B1 hepatic uptake transporter อย่างรุนแรง',
     renalSafety: 'danger',
-    renalDosing: 'eGFR < 30 mL/min: ห้ามใช้เด็ดขาด',
+    renalDosing: 'แนวทางไทย 2567: eGFR < 45 ไม่เกิน 600 mg/day; ฉลากยา: ห้ามใช้ในไตเสื่อมรุนแรง',
     hepaticDosing: 'ห้ามใช้ใน Severe hepatic impairment, Biliary cirrhosis หรือ Gallbladder disease',
     drugInteractions: [
       '⚠️ หลีกเลี่ยงการใช้ร่วมกับ STATIN ทุกตัว (ห้ามใช้ร่วมกับ Simvastatin) เพราะยับยั้งการจับของ Statin เข้าตับ ทำให้ระดับ Statin ในกระแสเลือดพุ่งสูงหลายเท่า เกิด Rhabdomyolysis ไตวาย และเสียชีวิตได้',
@@ -569,7 +569,7 @@ const DLD_DRUGS = [
     hepaticDosing: 'ไม่ต้องปรับขนาดยาใน Mild-to-moderate hepatic impairment',
     drugInteractions: ['ไม่มีปฏิกิริยากับยากลุ่ม Cytochrome P450 หรือยากินทั่วไป'],
     adverseEffects: {
-      common: ['Injection site reaction (แดง คัน ปวด บริเวณที่ฉีด ~2%)', 'Nasopharyngitis / Upper respiratory symptoms', 'Back pain', 'Flu-like symptoms'],
+      common: ['Injection site reaction (แดง คัน ปวด บริเวณที่ฉีด ~3% ใกล้เคียงยาหลอก)', 'Nasopharyngitis / Upper respiratory symptoms', 'Back pain', 'Flu-like symptoms'],
       rare: ['Allergic reaction / Urticaria (< 1%)']
     },
     monitoring: ['Lipid panel ที่ 4-12 สัปดาห์หลังเริ่มฉีด (ลด LDL ได้รวดเร็วมากภายใน 2 สัปดาห์)'],
@@ -726,7 +726,7 @@ const DLD_DRUGS = [
     drugInteractions: ['Antiplatelets / Anticoagulants: อาจเพิ่มความเสี่ยงเลือดออกเล็กน้อย (ติดตามอาการเลือดออกผิดปกติ)'],
     adverseEffects: {
       common: ['Peripheral edema', 'Constipation', 'Musculoskeletal pain', 'Gout'],
-      rare: ['Atrial Fibrillation / Flutter (เพิ่มความเสี่ยง AF เล็กน้อย ~3-5% เทียบกับยาหลอก)', 'Serious bleeding events (พบน้อย)']
+      rare: ['Atrial Fibrillation / Flutter (AF ที่ต้องนอนโรงพยาบาล 3% เทียบกับยาหลอก 2%)', 'Serious bleeding events (พบน้อย)']
     },
     monitoring: ['ติดตามอาการใจสั่น/ชีพจรผิดปกติ (ตรวจคัดกรอง Atrial Fibrillation)', 'Lipid panel'],
     pregnancy: 'ใช้ได้เมื่อจำเป็น',
@@ -766,7 +766,7 @@ const DLD_DRUGS = [
       'ลดการดูดซึมวิตามินที่ละลายในไขมัน (A, D, E, K), Digoxin, Warfarin, Levothyroxine'
     ],
     adverseEffects: {
-      common: ['Constipation (ท้องผูกพบบ่อยมาก ~20-30%)', 'Abdominal bloating / Flatulence', 'Nausea / Fullness'],
+      common: ['Constipation (ท้องผูกพบบ่อย)', 'Abdominal bloating / Flatulence', 'Nausea / Fullness'],
       rare: ['Hyperchloremic metabolic acidosis (เมื่อใช้ขนาดสูง)', 'Bowel obstruction']
     },
     monitoring: ['Triglycerides (ห้ามใช้ถ้า TG > 400 mg/dL หรือระวังถ้า TG > 200 mg/dL)'],
@@ -820,7 +820,7 @@ const DLD_DRUGS = [
     },
     monitoring: [
       'ALT/AST: Baseline และติดตามตามอาการ',
-      'Lipid Profile: ติดตามที่ 6-12 สัปดาห์หลังเริ่มยา',
+      'Lipid Profile: ติดตามที่ 4-12 สัปดาห์หลังเริ่มยา',
       'CK: ตรวจเมื่อมีอาการปวดกล้ามเนื้อผิดปกติ'
     ],
     pregnancy: 'โดยทั่วไปให้หยุดยาเมื่อตั้งครรภ์ และไม่ใช้ขณะให้นมบุตร (ESC: ห้ามใช้ยาลดไขมัน; ACC/AHA 2026 และฉลาก US ปัจจุบัน: ไม่ถือเป็นข้อห้ามเด็ดขาด พิจารณาเป็นรายบุคคล)',
@@ -868,7 +868,7 @@ const DLD_DRUGS = [
     },
     monitoring: [
       'Uric acid: ตรวจระดับกรดยูริก โดยเฉพาะผู้ที่มีประวัติโรคเกาต์',
-      'Lipid Profile: ติดตามที่ 8-12 สัปดาห์'
+      'Lipid Profile: ติดตามที่ 4-12 สัปดาห์'
     ],
     pregnancy: 'Contraindicated (ห้ามใช้ในสตรีมีครรภ์และสตรีให้นมบุตร)',
     pearls: 'สุดยอดการผสมผสานยารับประทาน Non-statin สองกลไกเสริมฤทธิ์กัน (ยับยั้ง ACL ในตับ + บล็อกการดูดซึมที่ลำไส้ผ่าน NPC1L1) ลด LDL ได้ใกล้เคียง Statin ปานกลางโดยไม่ทำให้เกิดอาการปวดกล้ามเนื้อจาก Statin'
@@ -954,7 +954,7 @@ const DLD_DRUGS = [
     monitoring: [
       'Cr / eGFR: ตรวจติดตามที่ 1-3 เดือนหลังเริ่มยา (อาจพบ Cr สูงขึ้น 10-15% ชั่วคราว)',
       'ALT/AST: Baseline และติดตามตามอาการ',
-      'Lipid Profile: ติดตามที่ 6-12 สัปดาห์'
+      'Lipid Profile: ติดตามที่ 4-12 สัปดาห์'
     ],
     pregnancy: 'Category C (ห้ามใช้ในสตรีมีครรภ์และให้นมบุตร)',
     pearls: 'Fibrate มาตรฐานใน MIMS Thailand และใช้แพร่หลายในญี่ปุ่น (Bezatol SR) มีคุณสมบัติเด่นคือเป็น Pan-PPAR (α, γ, δ) agonist และปลอดภัยในการให้ร่วมกับ Statin มากกว่า Gemfibrozil ชัดเจน'
@@ -1040,7 +1040,7 @@ const DLD_DRUGS = [
     },
     monitoring: [
       'Baseline Fasting Triglycerides: ห้ามใช้หาก TG > 500 mg/dL และระวังเมื่อ TG > 300 mg/dL',
-      'Lipid Profile: ติดตามที่ 8-12 สัปดาห์',
+      'Lipid Profile: ติดตามที่ 4-12 สัปดาห์',
       'HbA1c: ติดตามในผู้ป่วยเบาหวาน (มักลดลง ~0.5%)'
     ],
     pregnancy: 'ไม่ถูกดูดซึมเข้าร่างกาย คาดว่าทารกไม่ได้รับยา (ฉลาก US); ระวังการดูดซึมวิตามินที่ละลายในไขมันลดลง',
@@ -1087,7 +1087,7 @@ const DLD_DRUGS = [
     },
     monitoring: [
       'ALT/AST: Baseline และติดตามตามอาการ',
-      'Lipid Profile: ติดตามที่ 6-12 สัปดาห์'
+      'Lipid Profile: ติดตามที่ 4-12 สัปดาห์'
     ],
     pregnancy: 'โดยทั่วไปให้หยุดยาเมื่อตั้งครรภ์ และไม่ใช้ขณะให้นมบุตร (ESC: ห้ามใช้ยาลดไขมัน; ACC/AHA 2026 และฉลาก US ปัจจุบัน: ไม่ถือเป็นข้อห้ามเด็ดขาด พิจารณาเป็นรายบุคคล)',
     pearls: 'Statin ขนานแรกของโลก (สกัดจากเชื้อราธรรมชาติโดย Merck) ในอดีตมีจำหน่ายใน MIMS Thailand อย่างแพร่หลาย ปัจจุบันโรงพยาบาลรัฐส่วนใหญ่ปรับมาใช้ Simvastatin GPO แทน'
@@ -1446,6 +1446,27 @@ function simFromDrugs(drugs, tiers = {}, chosen = null) {
   return { rows, ids, statinId: counted ? counted.drug.id : null };
 }
 
+// Maximum daily dose by kidney function, Thai CPG 2567 table 2.3: [eGFR >= 60, 45-59, < 45, transplant]. 'x' = do not use, null = no data.
+const CPG_RENAL_MAX = {
+  atorvastatin: ['40-80', '40-80', '20-40', '20'],
+  fluvastatin: ['80', '80', null, '80'],
+  pitavastatin: ['4', '4', '2', null],
+  pravastatin: ['40', '40', '20', '20'],
+  rosuvastatin: ['40', '20', '10', '5'],
+  simvastatin: ['40', '40', '20-40', '20'],
+  simva_eze: ['40/10', '40/10', '20/10', '20/10'],
+  cholestyramine: ['16 g', '16 g', '16 g', '16 g'],
+  fenofibrate: ['300 (micronized 200; nano 145)', '100 (nano 72.5)', 'x', 'x'],
+  gemfibrozil: ['1,200', '1,200', '600', '600'],
+  ezetimibe: ['10', '10', '10', '10'],
+  niacin_er: ['2,000', '2,000', '1,000', null],
+  omega3_ee: ['4,000', '4,000', '4,000', '4,000'],
+  icosapent: ['4,000', '4,000', '4,000', '4,000'],
+  alirocumab: ['75-150', '75-150', '75-150', '75-150'],
+  evolocumab: ['140-420', '140-420', '140-420', '140-420'],
+  inclisiran: ['284', '284', '284', '284']
+};
+
 // ---- Treatment Wizard logic (Thai CPG 2567: recommendations p.23-28, appendix 1, table 2.3, flowcharts 1-5) ----
 // Daily statin doses in mg by intensity (table 1.1).
 const WIZARD_DOSES = {
@@ -1607,8 +1628,8 @@ const RISK_CATEGORIES = {
     targetNonHdlEn: 'Not specified in Thai CPG 2024 (N/A)',
     reductionNeeded: 'ลด LDL ลงอย่างน้อย 50% จากระดับเริ่มต้น',
     reductionNeededEn: 'Reduce LDL-C by ≥ 50% from baseline',
-    description: 'เบาหวานอายุ > 40 ปี ที่มีปัจจัยเสี่ยง ASCVD ≥ 2 ข้อ หรือ Familial Hypercholesterolemia (FH)',
-    descriptionEn: 'Diabetes age > 40 with ≥ 2 ASCVD risk factors, or familial hypercholesterolemia (FH).',
+    description: 'เบาหวานอายุ ≥ 40 ปี ที่มีปัจจัยเสี่ยง ASCVD ≥ 2 ข้อ หรือ Familial Hypercholesterolemia (FH)',
+    descriptionEn: 'Diabetes age ≥ 40 with ≥ 2 ASCVD risk factors, or familial hypercholesterolemia (FH).',
     treatment: 'เริ่ม High-intensity Statin (หรือ Moderate-intensity ขนาดสูงสุดที่ทนได้) หากไม่ถึงเป้าหมายให้เพิ่ม Ezetimibe',
     treatmentEn: 'Start high-intensity statin (or maximum tolerated moderate-intensity); add ezetimibe if not at target.'
   },
@@ -1624,8 +1645,8 @@ const RISK_CATEGORIES = {
     targetNonHdlEn: 'Not specified in Thai CPG 2024 (N/A)',
     reductionNeeded: 'ลด LDL ลงอย่างน้อย 50% จากระดับเริ่มต้น (FH: เป้าหมาย < 70)',
     reductionNeededEn: 'Reduce LDL-C by ≥ 50% from baseline (FH: target < 70)',
-    description: 'LDL-C > 190 mg/dL โดยไม่มี ASCVD ควรสงสัย FH และตรวจคัดกรองบุคคลในครอบครัว',
-    descriptionEn: 'LDL-C > 190 mg/dL without ASCVD; suspect FH and consider family cascade screening.',
+    description: 'LDL-C ≥ 190 mg/dL โดยไม่มี ASCVD ควรสงสัย FH และตรวจคัดกรองบุคคลในครอบครัว',
+    descriptionEn: 'LDL-C ≥ 190 mg/dL without ASCVD; suspect FH and consider family cascade screening.',
     treatment: 'เริ่ม Statin ระดับ Moderate ขึ้นไป (มักต้อง High-intensity) และเพิ่ม Ezetimibe หากไม่ถึงเป้าหมาย',
     treatmentEn: 'Start at least a moderate-intensity statin (often high-intensity); add ezetimibe if not at target.'
   },
@@ -1641,8 +1662,8 @@ const RISK_CATEGORIES = {
     targetNonHdlEn: 'Not specified in Thai CPG 2024 (N/A)',
     reductionNeeded: 'ลด LDL ลงอย่างน้อย 30% จากระดับเริ่มต้น',
     reductionNeededEn: 'Reduce LDL-C by ≥ 30% from baseline',
-    description: 'Thai CV Risk Score ≥ 10%, เบาหวานอายุ > 40 ปี ที่มีปัจจัยเสี่ยง 0-1 ข้อ หรือ CKD ระยะ 3a-5 (ไม่ฟอกไต) อายุ ≥ 50 ปี และ LDL > 100',
-    descriptionEn: 'Thai CV Risk Score ≥ 10%, diabetes age > 40 with 0-1 risk factors, or CKD stage 3a-5 (non-dialysis) age ≥ 50 with LDL-C > 100.',
+    description: 'Thai CV Risk Score ≥ 10%, เบาหวานอายุ ≥ 40 ปี ที่มีปัจจัยเสี่ยง 0-1 ข้อ หรือ CKD ระยะ 3a-5 (ไม่ฟอกไต) อายุ ≥ 50 ปี และ LDL ≥ 100',
+    descriptionEn: 'Thai CV Risk Score ≥ 10%, diabetes age ≥ 40 with 0-1 risk factors, or CKD stage 3a-5 (non-dialysis) age ≥ 50 with LDL-C ≥ 100.',
     treatment: 'ปรับพฤติกรรมชีวิต (TLC) ร่วมกับ Low-to-moderate intensity Statin',
     treatmentEn: 'Therapeutic lifestyle changes plus low-to-moderate intensity statin.'
   },
@@ -1781,7 +1802,7 @@ const FOLLOWUP_GUIDE = {
   },
   sams: {
     title: 'แนวทางจัดการอาการปวดกล้ามเนื้อจาก Statin (SAMS Protocol)',
-    definition: 'Statin-Associated Muscle Symptoms (SAMS) เกิดขึ้นได้ 5-10% มักเป็นแบบ bilateral กล้ามเนื้อมัดใหญ่ (ต้นขา น่อง แขน) เกิดขึ้นภายใน 4-12 สัปดาห์หลังเริ่มยา',
+    definition: 'Statin-Associated Muscle Symptoms (SAMS) พบอาการปวดกล้ามเนื้อได้ประมาณ 10-15% (แนวทางไทย 2567) มักเป็นแบบ bilateral กล้ามเนื้อมัดใหญ่ (ต้นขา น่อง แขน) เกิดขึ้นภายใน 4-12 สัปดาห์หลังเริ่มยา',
     steps: [
       {
         name: '1. ประเมินระดับความรุนแรงและตรวจวัด Creatine Kinase (CK)',
@@ -1798,6 +1819,7 @@ const FOLLOWUP_GUIDE = {
       {
         name: '3. กลยุทธ์การเริ่มยากลับใหม่ (Rechallenge Strategy)',
         details: [
+          'แนวทางไทย 2567: ลองกลับไปใช้ statin ชนิดเดิม ขนาดเดิมหรือลดลงก่อน หากอาการหรือ CK กลับมาผิดปกติอีก แสดงว่าน่าจะเกิดจาก statin',
           'เปลี่ยนชนิด Statin: เปลี่ยนจาก Lipophilic (Simvastatin, Atorvastatin) เป็น Hydrophilic (Rosuvastatin หรือ Pravastatin)',
           'ใช้ยาขนาดต่ำ หรือเว้นวัน (Alternate-Day Dosing): เช่น Rosuvastatin 5-10 mg สัปดาห์ละ 2-3 ครั้ง (เนื่องจากมี half-life ยาว 19 ชม.)',
           'ใช้ Pitavastatin 1-2 mg/day หรือ Pravastatin 20-40 mg/day',
@@ -1870,7 +1892,7 @@ const FOLLOWUP_GUIDE_EN = {
   },
   sams: {
     title: 'Statin-Associated Muscle Symptoms (SAMS Protocol)',
-    definition: 'Statin-Associated Muscle Symptoms (SAMS) occur in 5-10% of patients, typically bilateral large proximal muscle groups (thighs, calves, upper arms), developing within 4-12 weeks of starting therapy.',
+    definition: 'Statin-Associated Muscle Symptoms (SAMS) are reported by about 10-15% of patients (Thai CPG 2567), typically bilateral large proximal muscle groups (thighs, calves, upper arms), developing within 4-12 weeks of starting therapy.',
     steps: [
       {
         name: '1. Severity Assessment & Creatine Kinase (CK) Measurement',
@@ -1887,6 +1909,7 @@ const FOLLOWUP_GUIDE_EN = {
       {
         name: '3. Statin Rechallenge & Alternative Strategy',
         details: [
+          'Thai CPG 2567: first retry the same statin at the same or a lower dose; if symptoms or CK rise again, the statin is the likely cause',
           'Switch statin type: Transition from Lipophilic (Simvastatin, Atorvastatin) to Hydrophilic (Rosuvastatin or Pravastatin)',
           'Low-dose or Alternate-Day Dosing: e.g. Rosuvastatin 5-10 mg 2-3 times weekly (due to long 19-hr half-life)',
           'Trial Pitavastatin 1-2 mg/day or Pravastatin 20-40 mg/day',
@@ -2459,7 +2482,7 @@ const DLD_EN_TR = {
  "80 mg/day (ในคนไทยและเอเชียส่วนใหญ่ใช้ 20-40 mg ได้ผลดี)": "80 mg/day (most Thai/Asian patients do well on 20-40 mg)",
  "ระวังและจำกัดขนาดยาเมื่อใช้ร่วมกับ CYP3A4 inhibitors (เช่น Clarithromycin, Itraconazole, Ketoconazole, HIV Protease Inhibitors)": "Caution and dose limits with CYP3A4 inhibitors (e.g. clarithromycin, itraconazole, ketoconazole, HIV protease inhibitors)",
  "หลีกเลี่ยง Grapefruit juice ปริมาณมาก (> 1.2 ลิตร/วัน)": "Avoid large amounts of grapefruit juice (> 1.2 L/day)",
- "ALT/AST: ตรวจก่อนเริ่มยา; ตรวจซ้ำที่ 8-12 สัปดาห์หลังเริ่มยาหรือปรับขนาด หรือเมื่อมีอาการทางตับ": "ALT/AST: check before starting; repeat 8-12 weeks after starting or changing dose, or if liver symptoms occur",
+ "ALT/AST: ตรวจก่อนเริ่มยา; ตรวจซ้ำที่ 4-12 สัปดาห์หลังเริ่มยาหรือปรับขนาด หรือเมื่อมีอาการทางตับ": "ALT/AST: check before starting; repeat 4-12 weeks after starting or changing dose, or if liver symptoms occur",
  "Creatine Kinase (CK): ตรวจก่อนเริ่มยาในผู้ป่วยกลุ่มเสี่ยง; ตรวจซ้ำเมื่อมีอาการปวดเมื่อยกล้ามเนื้อ อ่อนแรง หรือปัสสาวะสีชาเข้ม": "Creatine kinase (CK): check before starting in high-risk patients; repeat if muscle pain, weakness or dark urine occurs",
  "Lipid Profile: ตรวจติดตามที่ 4-12 สัปดาห์หลังเริ่มยา/ปรับขนาดยา, หลังจากถึงเป้าหมายตรวจทุก 3-12 เดือน": "Lipid profile: check 4-12 weeks after starting or changing dose, then every 3-12 months once at goal",
  "5 - 20 mg รับประทานวันละ 1 ครั้ง (ขนาดยาสูงสุดในคนไทยคือ 20 mg)": "5 - 20 mg once daily (maximum dose in Thai patients is 20 mg)",
@@ -2475,7 +2498,7 @@ const DLD_EN_TR = {
  "CrCl < 30 mL/min: เริ่ม 5-10 mg/day และติดตามการทำงานของไตและกล้ามเนื้ออย่างใกล้ชิด": "CrCl < 30 mL/min: start 5-10 mg/day and monitor renal and muscle function closely",
  "Grapefruit juice: หลีกเลี่ยงปริมาณมาก (> 1 ลิตร/วัน)": "Grapefruit juice: avoid large amounts (> 1 L/day)",
  "ALT/AST: Baseline และติดตามตามอาการ": "ALT/AST: baseline, then as symptoms indicate",
- "Lipid Profile: ติดตามที่ 6-12 สัปดาห์": "Lipid profile: check at 6-12 weeks",
+ "Lipid Profile: ติดตามที่ 4-12 สัปดาห์": "Lipid profile: check at 4-12 weeks",
  "ประเมินอาการปวดเมื่อยกล้ามเนื้อทุกครั้งที่มาตรวจ": "Ask about muscle pain at every visit",
  "CrCl 15-59 mL/min หรือ ESRD ที่ฟอกไต: เริ่ม 1 mg/day สูงสุดไม่เกิน 2 mg/day": "CrCl 15-59 mL/min or ESRD on dialysis: start 1 mg/day, maximum 2 mg/day",
  "ห้ามใช้ร่วมกับ Cyclosporine (ระดับยาพุ่งสูง 4.6 เท่า)": "Contraindicated with cyclosporine (levels rise 4.6-fold)",
@@ -2500,7 +2523,6 @@ const DLD_EN_TR = {
  "ระวังยาที่มีปฏิกิริยากับ Atorvastatin (CYP3A4 inhibitors, Gemfibrozil)": "Caution with drugs that interact with atorvastatin (CYP3A4 inhibitors, gemfibrozil)",
  "LFTs, Lipid profile ที่ 4-12 สัปดาห์": "LFTs and lipid profile at 4-12 weeks",
  "CrCl < 30 mL/min: เริ่มขนาดต่ำ 5/10 mg และระวังการใช้": "CrCl < 30 mL/min: start at the low dose 5/10 mg and use with caution",
- "eGFR 30-59 mL/min: ไม่เกิน 54-67 mg/day; eGFR < 30 mL/min: ห้ามใช้เด็ดขาด (Contraindicated)": "eGFR 30-59 mL/min: maximum 54-67 mg/day; eGFR < 30 mL/min: strictly contraindicated",
  "สามารถใช้ร่วมกับ Statin ได้อย่างปลอดภัย (ปลอดภัยกว่า Gemfibrozil มาก)": "Can be used safely with statins (much safer than gemfibrozil)",
  "Warfarin: เสริมฤทธิ์กัน ทำให้ INR สูงขึ้น ต้องลดขนาด Warfarin ลง 30-50% และติดตาม INR": "Warfarin: potentiated, INR rises; reduce warfarin dose by 30-50% and monitor INR",
  "Cyclosporine: เพิ่มความเสี่ยงไตเสื่อม": "Cyclosporine: increased risk of renal impairment",
@@ -2545,7 +2567,7 @@ const DLD_EN_TR = {
  "CrCl < 30 mL/min: เริ่มด้วย 10/10 mg/day และติดตามอย่างใกล้ชิด": "CrCl < 30 mL/min: start 10/10 mg/day and monitor closely",
  "Cyclosporine: เพิ่มระดับยา Ezetimibe และ Simvastatin อย่างมีนัยสำคัญ": "Cyclosporine: significantly raises ezetimibe and simvastatin levels",
  "Amiodarone, Amlodipine: ไม่ควรใช้ Simvastatin เกิน 20 mg/day (ใช้ไม่เกินสูตร 10/20 mg)": "Amiodarone, amlodipine: do not exceed simvastatin 20 mg/day (use no more than the 10/20 mg combination)",
- "Lipid Profile: ติดตามที่ 6-12 สัปดาห์หลังเริ่มยา": "Lipid profile: check 6-12 weeks after starting",
+ "Lipid Profile: ติดตามที่ 4-12 สัปดาห์หลังเริ่มยา": "Lipid profile: check 4-12 weeks after starting",
  "CK: ตรวจเมื่อมีอาการปวดกล้ามเนื้อผิดปกติ": "CK: check if unusual muscle pain occurs",
  "1 เม็ด (180/10 mg) รับประทานวันละ 1 ครั้ง พร้อมหรือไม่พร้อมอาหาร": "1 tablet (180/10 mg) once daily, with or without food",
  "1 เม็ด (180/10 mg) ต่อวัน": "1 tablet (180/10 mg) daily",
@@ -2555,7 +2577,7 @@ const DLD_EN_TR = {
  "Pravastatin: ห้ามใช้เกิน 40 mg/day ร่วมกับ Bempedoic acid": "Pravastatin: do not exceed 40 mg/day with bempedoic acid",
  "Cyclosporine: ระวังระดับ Ezetimibe สูงขึ้น": "Cyclosporine: watch for raised ezetimibe levels",
  "Uric acid: ตรวจระดับกรดยูริก โดยเฉพาะผู้ที่มีประวัติโรคเกาต์": "Uric acid: check levels, especially in patients with a history of gout",
- "Lipid Profile: ติดตามที่ 8-12 สัปดาห์": "Lipid profile: check at 8-12 weeks",
+ "Lipid Profile: ติดตามที่ 4-12 สัปดาห์": "Lipid profile: check at 4-12 weeks",
  "2 - 4 g (2 - 4 แคปซูล) ต่อวัน พร้อมอาหาร (แบ่งทานวันละ 1-2 ครั้ง)": "2 - 4 g (2 - 4 capsules) daily with meals (once or twice daily)",
  "4 g (4 แคปซูล) ต่อวัน": "4 g (4 capsules) daily",
  "ไม่ต้องปรับขนาดยาในผู้ป่วยโรคไตหรือผู้ป่วยฟอกเลือด": "No dose adjustment in renal disease or hemodialysis",
@@ -2668,14 +2690,14 @@ const DLD_EN_TR = {
  "Gallstones (นิ่วถุงน้ำดี)": "Gallstones",
  "Myopathy / Rhabdomyolysis (ต่ำมากเมื่อเทียบกับ Gemfibrozil)": "Myopathy / rhabdomyolysis (very low compared with gemfibrozil)",
  "Severe Rhabdomyolysis (โดยเฉพาะเมื่อมี statin)": "Severe rhabdomyolysis (especially with a statin)",
- "Injection site reaction (แดง คัน ปวด บริเวณที่ฉีด ~2%)": "Injection site reaction (redness, itching, pain; ~2%)",
+ "Injection site reaction (แดง คัน ปวด บริเวณที่ฉีด ~3% ใกล้เคียงยาหลอก)": "Injection site reaction (redness, itching, pain; ~3%, similar to placebo)",
  "Injection site adverse reactions (เจ็บ/แดง บริเวณที่ฉีด ~8%)": "Injection site adverse reactions (pain/redness; ~8%)",
  "Hyperuricemia (กรดยูริกในเลือดสูงขึ้นเฉลี่ย 0.8 mg/dL)": "Hyperuricemia (mean serum uric acid rise 0.8 mg/dL)",
  "Gout flare (กำเริบของโรคเกาต์ ~1.5%)": "Gout flare (~1.5%)",
  "Tendon rupture (เอ็นฉีกขาด เช่น Achilles tendon ~0.5%)": "Tendon rupture (e.g. Achilles tendon, ~0.5%)",
- "Atrial Fibrillation / Flutter (เพิ่มความเสี่ยง AF เล็กน้อย ~3-5% เทียบกับยาหลอก)": "Atrial fibrillation / flutter (small increase, ~3-5% vs placebo)",
+ "Atrial Fibrillation / Flutter (AF ที่ต้องนอนโรงพยาบาล 3% เทียบกับยาหลอก 2%)": "Atrial fibrillation / flutter (hospitalisation 3% vs 2% on placebo)",
  "Serious bleeding events (พบน้อย)": "Serious bleeding events (uncommon)",
- "Constipation (ท้องผูกพบบ่อยมาก ~20-30%)": "Constipation (very common, ~20-30%)",
+ "Constipation (ท้องผูกพบบ่อย)": "Constipation (common)",
  "Hyperchloremic metabolic acidosis (เมื่อใช้ขนาดสูง)": "Hyperchloremic metabolic acidosis (at high doses)",
  "Hyperuricemia / อาการกำเริบของโรคเกาต์ (Gout flares)": "Hyperuricemia / gout flares",
  "ปวดกล้ามเนื้อ (พบน้อยกว่า statin มาก)": "Muscle pain (much less common than with statins)",
@@ -2741,6 +2763,8 @@ const DLD_EN_TR = {
  "ไม่พบผลิตภัณฑ์สูตรผสมนี้ใน KEGG MEDICUS (ตรวจ 21 ธ.ค. 2569)": "No product with this combination found on KEGG MEDICUS (checked 21 Dec 2026)",
  "ไม่พบสูตรผสมนี้ใน KEGG MEDICUS มีเฉพาะ bempedoic acid ชนิดเดี่ยว (ตรวจ 21 ธ.ค. 2569)": "Combination not found on KEGG MEDICUS; only single-agent bempedoic acid is listed (checked 21 Dec 2026)",
  "ไม่พบผลิตภัณฑ์สูตรผสมนี้ในฐานข้อมูล MHRA (ตรวจ 21 ธ.ค. 2569)": "No product with this combination found on MHRA Products (checked 21 Dec 2026)",
+ "แนวทางไทย 2567: eGFR 45-59 ไม่เกิน 100 mg/day (nano 72.5); eGFR < 45 หรือปลูกถ่ายไต ไม่ควรใช้ (ฉลากยา: ห้ามใช้เมื่อ eGFR < 30)": "Thai CPG 2567: eGFR 45-59 maximum 100 mg/day (nano-technology 72.5); eGFR below 45 or kidney transplant, do not use (drug label: contraindicated below 30)",
+ "แนวทางไทย 2567: eGFR < 45 ไม่เกิน 600 mg/day; ฉลากยา: ห้ามใช้ในไตเสื่อมรุนแรง": "Thai CPG 2567: maximum 600 mg/day below eGFR 45; drug label: contraindicated in severe renal impairment",
  "ไม่พบทะเบียน lovastatin ในฐานข้อมูล อย. (ค้นด้วยชื่อสารสำคัญ ณ 21 ธ.ค. 2569)": "No lovastatin registration in the Thai FDA database (searched by active substance, 21 Dec 2026)",
  "ยกเลิกทะเบียนแล้ว (อย. Lipobay 1C 148/41, 149/41, 66/44 ยกเลิก 2545); ถอนทั่วโลก ส.ค. 2544 (Rhabdomyolysis)": "Registration cancelled (Thai FDA Lipobay 1C 148/41, 149/41, 66/44 cancelled 2002); withdrawn worldwide Aug 2001 (rhabdomyolysis)",
  "ยังไม่ขึ้นทะเบียนในไทย (เข้าถึงเฉพาะราย HoFH ผ่าน Named-Patient Program)": "Not registered in Thailand (access only via named-patient program for HoFH)",
@@ -2857,15 +2881,15 @@ const RCPT_RECS = [
     "l": "A"
    },
    {
-    "th": "EPA บริสุทธิ์ 4 g/วัน: TG 150-499 mg/dL หลังได้ Statin",
-    "en": "Pure EPA 4 g/day: TG 150-499 mg/dL after statin therapy",
+    "th": "EPA บริสุทธิ์ 4 g/วัน: ผู้ป่วยเสี่ยงสูงที่ TG ยัง 150-499 mg/dL หลังได้ Statin",
+    "en": "Pure EPA 4 g/day: high-risk patients with TG still 150-499 mg/dL on a statin",
     "s": "+",
     "c": "IIa",
     "l": "B"
    },
    {
-    "th": "Icosapent ethyl: เบาหวานที่มีปัจจัยเสี่ยง ≥ 2 ข้อ และ LDL-C ถึงเป้าหมายแล้ว",
-    "en": "Icosapent ethyl: diabetes with ≥ 2 risk factors and LDL-C already at target",
+    "th": "Pure EPA: เบาหวานอายุ ≥ 40 ปี ปัจจัยเสี่ยง ≥ 1 ข้อ LDL-C ถึงเป้าแล้วแต่ TG ยังสูง",
+    "en": "Pure EPA: diabetes age ≥ 40 with ≥ 1 risk factor, LDL-C at target but TG still high",
     "s": "+",
     "c": "IIa",
     "l": "B"
@@ -2906,8 +2930,8 @@ const RCPT_RECS = [
     "l": "A"
    },
    {
-    "th": "CKD ระยะ ≥ 3a อายุ ≥ 50 ปี LDL-C > 100: เป้าหมาย < 100 mg/dL หรือลด ≥ 30% ด้วย Statin ขนาดต่ำ-ปานกลาง หรือ Statin + Ezetimibe",
-    "en": "CKD stage ≥ 3a, age ≥ 50, LDL-C > 100: target < 100 mg/dL or ≥ 30% reduction with low-to-moderate statin or statin + ezetimibe",
+    "th": "CKD ระยะ ≥ 3a อายุ ≥ 50 ปี LDL-C ≥ 100: เป้าหมาย < 100 mg/dL หรือลด ≥ 30% ด้วย Statin ขนาดต่ำ-ปานกลาง หรือ Statin + Ezetimibe",
+    "en": "CKD stage ≥ 3a, age ≥ 50, LDL-C ≥ 100: target < 100 mg/dL or ≥ 30% reduction with low-to-moderate statin or statin + ezetimibe",
     "s": "++",
     "c": "I",
     "l": "A"
@@ -3977,6 +4001,7 @@ const DLD_CHANGELOG = [
     title: 'LDL simulator, guideline comparison, PREVENT risk score',
     titleEn: 'LDL simulator, guideline comparison, PREVENT risk score',
     features: [
+      'ตรวจกับแนวทางไทย 2567: เพิ่มตารางขนาดสูงสุดตามการทำงานของไตในข้อมูลยา, อายุเบาหวาน ≥ 40, เกณฑ์ LDL ≥, ข้อบ่งชี้ pure EPA, การลอง statin เดิมซ้ำ, นัดตรวจ 4-12 สัปดาห์ และแก้ตัวเลขผลข้างเคียง',
       'Treatment Wizard สร้างใหม่ตามแนวทางไทย 2567: เลือกกลุ่มผู้ป่วย, คิด % ที่ต้องลด, จำกัดขนาดตามไต, ฟอกไต/CKD/เบาหวาน/stroke, เตือน fenofibrate ในไตเสื่อม และแก้ป้าย NLEM',
       'แก้สถานะ: Praluent ในญี่ปุ่นเป็น "เคยมี"; Simva+Eze และ Bempedoic+Eze ในญี่ปุ่น และ Rosuva+Eze ในอังกฤษ เป็น "ไม่เคยมี" (ไม่พบผลิตภัณฑ์)',
       'Lovastatin แสดงเป็น "ไม่เคยขึ้นทะเบียน" ในไทย: ไม่พบทะเบียนในฐานข้อมูล อย.',
@@ -4023,6 +4048,7 @@ const DLD_CHANGELOG = [
       'หน้าใหม่ "เทียบแนวทาง" มีป้ายบอกที่มา RCPT / ESC / ACC ครอบคลุม RCPT 2024, ESC/EAS 2019+2025 และ ACC/AHA 2026; ตัวจำลองเลือกเป้าหมายตามแนวทางได้'
     ],
     featuresEn: [
+      'Checked against the Thai CPG 2567: kidney maximum-dose table added to drug details; diabetes age ≥ 40, LDL thresholds, pure EPA indications, same-statin rechallenge, 4-12 week recheck and side-effect figures corrected',
       'Treatment Wizard rebuilt on the Thai CPG 2567: patient groups, required % reduction, kidney dose limits, dialysis/CKD/diabetes/stroke paths, fenofibrate kidney warning and corrected NLEM labels',
       'Status corrections: Praluent in Japan is now past; simvastatin+ezetimibe and bempedoic acid+ezetimibe in Japan, and rosuvastatin+ezetimibe in the UK, now show as never (no product found)',
       'Lovastatin now shows as never registered in Thailand: no registration found in the Thai FDA database',

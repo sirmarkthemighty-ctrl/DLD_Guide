@@ -3529,7 +3529,7 @@ ${model === 'lab' ? `Lipid Profile: TC ${tc} mg/dL, HDL-C ${hdl} mg/dL` : model 
 High-Risk Clinical Conditions:
 - Established ASCVD: ${hasAscvd ? 'Yes (Secondary prevention)' : 'No'}${hasAscvd && hasAcs ? ' - ACS within 12 months' : ''}
 - CKD stage 3a-5 (non-dialysis): ${hasSevereCkd ? 'Yes' : 'No'}
-- DM age > 40 with ≥ 2 risk factors: ${hasDmTargetOrgan ? 'Yes' : 'No'}
+- DM age ≥ 40 with ≥ 2 risk factors: ${hasDmTargetOrgan ? 'Yes' : 'No'}
 - Familial hypercholesterolemia: ${hasFh ? 'Yes' : 'No'}
 
 10-Year Thai CV Risk Score: ${riskDisplay}%
@@ -3546,7 +3546,7 @@ ${model === 'lab' ? `ผลเลือด: Total Cholesterol ${tc} mg/dL, HDL-C
 ข้อบ่งชี้ทางคลินิกเสี่ยงสูง:
 - Established ASCVD: ${hasAscvd ? 'ใช่ (Secondary prevention)' : 'ไม่มี'}${hasAscvd && hasAcs ? ' - ACS ภายใน 12 เดือน' : ''}
 - CKD stage 3a-5 (non-dialysis): ${hasSevereCkd ? 'ใช่' : 'ไม่มี'}
-- DM age > 40 with ≥ 2 risk factors: ${hasDmTargetOrgan ? 'ใช่' : 'ไม่มี'}
+- DM age ≥ 40 with ≥ 2 risk factors: ${hasDmTargetOrgan ? 'ใช่' : 'ไม่มี'}
 - Familial hypercholesterolemia: ${hasFh ? 'ใช่' : 'ไม่มี'}
 
 ผลการประเมินความเสี่ยง Thai CV Risk 10 ปี: ${riskDisplay}%
@@ -3895,7 +3895,7 @@ ${model === 'lab' ? `ผลเลือด: Total Cholesterol ${tc} mg/dL, HDL-C
                 />
                 <div>
                   <span className="font-bold text-slate-800 dark:text-slate-200 block">
-                    {isEn ? "CKD stage 3a-5, not on dialysis (age ≥ 50, LDL-C > 100)" : "CKD ระยะ 3a-5 ที่ไม่ได้ฟอกไต (อายุ ≥ 50 ปี, LDL-C > 100)"}
+                    {isEn ? "CKD stage 3a-5, not on dialysis (age ≥ 50, LDL-C ≥ 100)" : "CKD ระยะ 3a-5 ที่ไม่ได้ฟอกไต (อายุ ≥ 50 ปี, LDL-C ≥ 100)"}
                   </span>
                 </div>
               </label>
@@ -3909,7 +3909,7 @@ ${model === 'lab' ? `ผลเลือด: Total Cholesterol ${tc} mg/dL, HDL-C
                 />
                 <div>
                   <span className="font-bold text-slate-800 dark:text-slate-200 block">
-                    {isEn ? "Diabetes age > 40 with ≥ 2 ASCVD risk factors" : "เบาหวานอายุ > 40 ปี ที่มีปัจจัยเสี่ยง ASCVD ≥ 2 ข้อ"}
+                    {isEn ? "Diabetes age ≥ 40 with ≥ 2 ASCVD risk factors" : "เบาหวานอายุ ≥ 40 ปี ที่มีปัจจัยเสี่ยง ASCVD ≥ 2 ข้อ"}
                   </span>
                   <span className="text-slate-500 dark:text-slate-400 text-[11px]">
                     {isEn ? "e.g. hypertension, smoking, dyslipidemia, family history of premature ASCVD, albuminuria" : "เช่น ตรวจพบไข่ขาวในปัสสาวะ (Microalbuminuria), เบาหวานขึ้นจอประสาทตา หรือเบาหวานมานาน > 10 ปี"}
@@ -5777,6 +5777,22 @@ function DrugDetailModal({ drug, onClose, isComparing, onToggleCompare, lang = '
                   <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/60">
                     <span className="font-bold text-slate-800 dark:text-slate-200 block mb-0.5">{lang === "en" ? "Renal Impairment:" : "ภาวะไตเสื่อม (Renal Impairment):"}</span>
                     <p className="text-slate-600 dark:text-slate-300 leading-relaxed">{formatRenalDosing(drug.renalDosing, lang)}</p>
+                    {CPG_RENAL_MAX[drug.id] && (
+                      <div className="mt-2" data-cpg-renal>
+                        <span className="block text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1">{lang === 'en' ? 'Thai CPG 2567 maximum per day (mg unless shown)' : 'ขนาดสูงสุดต่อวัน แนวทางไทย พ.ศ. 2567 (mg หากไม่ระบุหน่วย)'}</span>
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                          {['eGFR ≥ 60', 'eGFR 45-59', 'eGFR < 45', lang === 'en' ? 'Transplant' : 'ปลูกถ่ายไต'].map((label, i) => {
+                            const v = CPG_RENAL_MAX[drug.id][i];
+                            return (
+                              <div key={label} className="p-1.5 rounded-md border border-slate-200 dark:border-slate-700">
+                                <span className="block text-[10px] text-slate-500 dark:text-slate-400">{label}</span>
+                                <span className={`font-bold ${v === 'x' ? 'text-rose-600 dark:text-rose-400' : 'text-slate-800 dark:text-slate-200'}`}>{v === 'x' ? (lang === 'en' ? 'Do not use' : 'ไม่ควรใช้') : v || (lang === 'en' ? 'No data' : 'ไม่มีข้อมูล')}</span>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
                   </div>
                   <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/60">
                     <span className="font-bold text-slate-800 dark:text-slate-200 block mb-0.5">{lang === "en" ? "Hepatic Impairment:" : "ภาวะตับผิดปกติ (Hepatic Impairment):"}</span>

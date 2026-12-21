@@ -29,7 +29,7 @@ const helpers = ['trEn', 'nlemLetter', 'formatDose', 'formatLdlEffect', 'formatT
 const ctx = {};
 vm.createContext(ctx);
 vm.runInContext(dataSrc + '\n' + helpers.map(fnSource).join('\n') + `
-this.T = { wizardPlan, wizardNeed, wizardIntensity, wizardDoses, DLD_DRUGS, DLD_REG_STATUS, RISK_CATEGORIES, DLD_EN_TR, RCPT_RECS, DLD_SOURCES, GUIDELINES, COMPARE_TOPICS, COMPARE_TABLE, calculatePrevent, preventBand, calculateScore2, score2Band, simFromDrugs, ldlNearby, ESC_AVERAGE, escAverage, simGroups, LDL_AGENTS, LDL_COMBOS, LDL_MIN_REDUCTION, ldlFigure, simulateLdl, DLD_CHANGELOG, FOLLOWUP_GUIDE, FOLLOWUP_GUIDE_EN,
+this.T = { CPG_RENAL_MAX, WIZARD_CAPS, wizardPlan, wizardNeed, wizardIntensity, wizardDoses, DLD_DRUGS, DLD_REG_STATUS, RISK_CATEGORIES, DLD_EN_TR, RCPT_RECS, DLD_SOURCES, GUIDELINES, COMPARE_TOPICS, COMPARE_TABLE, calculatePrevent, preventBand, calculateScore2, score2Band, simFromDrugs, ldlNearby, ESC_AVERAGE, escAverage, simGroups, LDL_AGENTS, LDL_COMBOS, LDL_MIN_REDUCTION, ldlFigure, simulateLdl, DLD_CHANGELOG, FOLLOWUP_GUIDE, FOLLOWUP_GUIDE_EN,
   calculateThaiCvRisk, formatDose, formatLdlEffect, formatTiming, formatRenalDosing, formatNlemFull, formatNlemNote,
   formatNonStatinRole, formatPearls, formatPregnancy, formatInteraction, formatMonitoring, trEn };`, ctx);
 const T = ctx.T;
@@ -93,6 +93,13 @@ is('high doses', dose('high'), { atorvastatin: '40-80', rosuvastatin: '20' });
 is('moderate doses', dose('moderate'), { atorvastatin: '10-20', rosuvastatin: '5-10', simvastatin: '20-40', pravastatin: '40' });
 is('eGFR < 45 limits', dose('high', '3b5'), { atorvastatin: '40', rosuvastatin: '10' });
 is('HIV PI drops simvastatin', 'simvastatin' in dose('moderate', 'g60', true), false);
+
+// kidney table on drug cards agrees with the Wizard's caps
+for (const [id, cap] of Object.entries(T.WIZARD_CAPS)) {
+  const row = T.CPG_RENAL_MAX[id];
+  check('renal table matches wizard cap ' + id, ['g60', '3a', '3b5', 'kt'].every((k, i) => Number(row[i].split('-').pop()) === cap[k]), JSON.stringify(row));
+}
+check('renal table ids are drugs', Object.keys(T.CPG_RENAL_MAX).every(id => drug(id)));
 
 // ---- 3. Thai CV Risk Score (equation from Rama formular.js v2.5) ----
 const ref = { age: 55, sex: 'male', sbp: 135, dm: false, smoking: false, tc: 220, waist: 88, height: 165 };
