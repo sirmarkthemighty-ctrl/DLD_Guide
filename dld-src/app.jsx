@@ -321,7 +321,7 @@ const DLD_TRANSLATIONS = {
     legendRenalCaution: 'ปรับลดขนาดยา: ต้องปรับลดขนาดยาหรือระมัดระวังเมื่อ CrCl < 30 mL/min',
     legendRenalDanger: 'ห้ามใช้: มีข้อห้ามใช้ใน Severe CKD / eGFR < 30 mL/min',
     legendClass: 'กลุ่มยาหลัก (Drug Classes)',
-    discLink: 'เป็นเครื่องมือช่วยตัดสินใจเท่านั้น: อ่านข้อจำกัดความรับผิดชอบและเอกสารอ้างอิง',
+    discLink: 'เครื่องมือช่วยตัดสินใจ: อ่านข้อจำกัด',
     clearFilters: 'ล้างตัวกรองทั้งหมด',
     filtersBtn: 'ตัวกรอง',
     detailBtn: 'รายละเอียด',
@@ -447,7 +447,7 @@ const DLD_TRANSLATIONS = {
     legendRenalCaution: 'Dose adjustment needed: Caution or reduction required when CrCl < 30 mL/min',
     legendRenalDanger: 'Contraindicated: Contraindicated in severe renal impairment (eGFR < 30 mL/min)',
     legendClass: 'Drug Classes',
-    discLink: 'Decision support only: read disclaimer & references',
+    discLink: 'Decision support only: read the disclaimer',
     clearFilters: 'Clear All Filters',
     filtersBtn: 'Filters',
     detailBtn: 'Details',
@@ -1362,6 +1362,7 @@ function App() {
   const [thStatus, setThStatus] = useState(['current']); // 'current' | 'past' | 'never'
   const [nlemOnly, setNlemOnly] = useState(false);
   const [renalSafeOnly, setRenalSafeOnly] = useState(false);
+  const [formFilter, setFormFilter] = useState('all'); // 'all' | 'single' | 'fdc'
 
   const toggleThStatus = (k) => {
     setThStatus(prev => {
@@ -1373,7 +1374,7 @@ function App() {
       }
     });
   };
-  const [sortOrder, setSortOrder] = useState('ldlDesc'); // 'ldlDesc' | 'nameAsc' | 'nameDesc'
+  const [sortOrder, setSortOrder] = useState('classAsc'); // 'classAsc' | 'intensityDesc' | 'ldlDesc' | 'nameAsc' | 'nameDesc'
 
   const toggleCountry = (code) => {
     setSelectedCountries(prev => {
@@ -1479,6 +1480,7 @@ function App() {
       if (nlemOnly && drug.nlem === 'non-nlem') return false;
       // Renal safe only
       if (renalSafeOnly && drug.renalSafety !== 'safe') return false;
+      if (formFilter !== 'all' && (drug.classId === 'combination') !== (formFilter === 'fdc')) return false;
       // Country & FDA Status Filter (like Bronchodilator app)
       const hasMatchingStatusInCountries = selectedCountries.some(c => {
         const reg = DLD_REG_STATUS[drug.id]?.[c];
@@ -1521,13 +1523,13 @@ function App() {
       if (sortOrder === 'nameDesc') return b.name.localeCompare(a.name);
       return 0;
     });
-  }, [searchTerm, selectedClass, selectedIntensities, selectedCountries, nlemOnly, renalSafeOnly, sortOrder]);
+  }, [searchTerm, selectedClass, selectedIntensities, selectedCountries, nlemOnly, renalSafeOnly, formFilter, sortOrder]);
 
   return (
     <div id="main-app-container" className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 flex flex-col font-sans transition-colors duration-150">
       {/* Top Header (Styled like Bronchodilator app) */}
       <header className="mb-3 md:mb-4 pt-3 md:pt-4 max-w-7xl mx-auto w-full px-3.5 sm:px-6">
-        <div className="relative pr-44 sm:pr-56">
+        <div className="relative flex flex-col sm:block sm:pr-56">
           <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold text-slate-800 dark:text-white mb-1 leading-tight">
             {t.appTitle}
           </h1>
@@ -1552,7 +1554,7 @@ function App() {
           </div>
 
           {/* Top Right Controls: Version with pulsing dot, Language pill, Theme toggle */}
-          <div className="absolute top-0 right-0 flex items-center gap-1.5 md:gap-2 z-20 print:hidden" data-top-controls>
+          <div className="order-first mb-1.5 flex justify-end items-center gap-1.5 md:gap-2 z-20 print:hidden sm:absolute sm:top-0 sm:right-0 sm:mb-0" data-top-controls>
             <button
               onClick={() => setIsChangelogOpen(true)}
               className="text-[10px] font-bold text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-800 shadow-xs px-2.5 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 flex items-center gap-1.5 hover:bg-slate-50 dark:hover:bg-slate-700 hover:text-indigo-600 transition-all cursor-pointer"
@@ -1614,6 +1616,8 @@ function App() {
           setNlemOnly={setNlemOnly}
           renalSafeOnly={renalSafeOnly}
           setRenalSafeOnly={setRenalSafeOnly}
+          formFilter={formFilter}
+          setFormFilter={setFormFilter}
           sortOrder={sortOrder}
           setSortOrder={setSortOrder}
           compareList={compareList}
@@ -1625,6 +1629,7 @@ function App() {
             setSelectedIntensities([]);
             setNlemOnly(false);
             setRenalSafeOnly(false);
+            setFormFilter('all');
             setSelectedCountries([...REG_COUNTRIES]);
             setThStatus(['current']);
           }}
@@ -2234,6 +2239,8 @@ const CLASS_TAG = {
   pcsk9: ['PCSK9', 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300', 'text-rose-600 dark:text-rose-400'],
   fibrate: ['Fibrate', 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300', 'text-amber-600 dark:text-amber-400'],
   acli: ['ACL', 'bg-cyan-100 text-cyan-800 dark:bg-cyan-950 dark:text-cyan-300', 'text-cyan-600 dark:text-cyan-400'],
+  novel_biologic: ['Biologic', 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300', 'text-slate-600 dark:text-slate-300'],
+  non_statin: ['Non-statin', 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300', 'text-slate-600 dark:text-slate-300'],
   omega3: ['Omega-3', 'bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-300', 'text-teal-600 dark:text-teal-400'],
   bile_acid: ['BAS', 'bg-orange-100 text-orange-800 dark:bg-orange-950 dark:text-orange-300', 'text-orange-600 dark:text-orange-400']
 };
@@ -2295,6 +2302,15 @@ function Fact({ label, children, tone = 'text-slate-900 dark:text-white' }) {
   );
 }
 
+// Cards show the figure only; notes in brackets stay in Details
+const shortLdl = (drug, lang) => formatLdlEffect(drug.ldlEffect, lang).replace(/\s*\(.*\)\s*$/, '');
+// A role sentence that only repeats the card's LDL figures is left out
+const cardRole = (drug, lang) => {
+  const role = formatNonStatinRole(drug, lang) || formatTiming(drug.timing, lang);
+  const figures = shortLdl(drug, lang).match(/\d+/g);
+  return role && /LDL/i.test(role) && figures && figures.every(n => role.includes(n)) ? '' : role;
+};
+
 const renalNote = (drug, isEn) => ({
   safe: [isEn ? 'No renal adjustment needed / Dialysis safe' : 'ไม่ต้องปรับขนาดยาในโรคไต/ฟอกเลือด', 'border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300', CheckIcon],
   caution: [isEn ? 'Dose reduction if CrCl < 30 mL/min' : 'ปรับลดขนาดยาใน CrCl < 30 mL/min', 'border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-300', AlertTriangleIcon],
@@ -2314,21 +2330,21 @@ function DrugTileCard({ drug, isComparing, onToggleCompare, onOpenDetail, lang =
       }`}
     >
       <CardActions drug={drug} isComparing={isComparing} onToggleCompare={onToggleCompare} onOpenDetail={onOpenDetail} lang={lang} t={t} />
-      <div className="flex items-end gap-2 mb-3 md:mb-4 pt-1">
-        <div className="p-2 md:p-3 rounded-lg md:rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-100 dark:border-slate-800">
-          <DrugPicture drug={drug} className="w-11 h-11" />
-        </div>
-      </div>
-
       <div className="flex-grow">
-        <div className="flex gap-2 items-center mb-1 flex-wrap">
-          <span className={`text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider ${pill}`}>{tag}</span>
-          {drug.intensityDosing && <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide">{trEn(drug.intensityLabel, lang)}</span>}
-          <ThStatusTag drug={drug} lang={lang} />
+        <div className="flex items-start gap-3 mb-2 pr-20 sm:pr-28">
+          <div className="p-1.5 md:p-2 rounded-lg md:rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-100 dark:border-slate-800 shrink-0">
+            <DrugPicture drug={drug} className="w-11 h-11" />
+          </div>
+          <div className="min-w-0">
+            <h3 className="text-base font-extrabold text-slate-800 dark:text-white leading-tight mb-1 break-words">{drug.name}</h3>
+            <div className="flex gap-1.5 items-center flex-wrap">
+              <span className={`text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider ${pill}`}>{tag}</span>
+              <ThStatusTag drug={drug} lang={lang} />
+            </div>
+          </div>
         </div>
-        <h3 className="text-lg font-extrabold text-slate-800 dark:text-white leading-tight mb-1 mt-2">{drug.name}</h3>
-        <p className="text-sm leading-snug mb-1 break-words">
-          <span className={`font-bold ${ink}`}>{tag}</span>
+        <p className="text-xs leading-snug mb-1 break-words">
+          <span className={`font-bold ${ink}`}>{drug.intensityDosing ? trEn(drug.intensityLabel, lang) : tag}</span>
           <span className="text-slate-500 dark:text-slate-400"> : {drug.genericName}</span>
         </p>
         <p className="text-[11px] text-slate-500 dark:text-slate-400 break-words mb-2">{drug.brandNames.join(', ')}</p>
@@ -2338,16 +2354,16 @@ function DrugTileCard({ drug, isComparing, onToggleCompare, onOpenDetail, lang =
           <NlemTag drug={drug} lang={lang} />
         </div>
 
-        <div className="space-y-1.5 text-xs bg-slate-50 dark:bg-slate-800/50 p-3 rounded-lg border border-slate-100 dark:border-slate-800 mt-4">
-          <Fact label="LDL-C" tone="text-cyan-700 dark:text-cyan-300">{formatLdlEffect(drug.ldlEffect, lang)}</Fact>
+        <div className="space-y-1 text-xs bg-slate-50 dark:bg-slate-800/50 p-2.5 rounded-lg border border-slate-100 dark:border-slate-800 mt-2">
+          <Fact label="LDL-C" tone="text-cyan-700 dark:text-cyan-300">{shortLdl(drug, lang)}</Fact>
           {drug.intensityDosing ? (
             <div className="pt-1">
               <span className="block text-slate-500 dark:text-slate-400 font-medium mb-1">{isEn ? 'Statin intensity by dose' : 'ขนาดยาตามความแรง'}</span>
-              <div className="grid grid-cols-3 gap-1.5 text-center">
-                {[['low', 'Low (<30%)', 'text-emerald-700 dark:text-emerald-300'], ['moderate', 'Mod (30-49%)', 'text-amber-700 dark:text-amber-300'], ['high', 'High (≥50%)', 'text-rose-700 dark:text-rose-300']].map(([k, label, tone]) => (
-                  <div key={k} className="rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-1.5">
+              <div className="flex gap-1.5 text-center">
+                {[['low', 'Low (<30%)', 'text-emerald-700 dark:text-emerald-300'], ['moderate', 'Mod (30-49%)', 'text-amber-700 dark:text-amber-300'], ['high', 'High (≥50%)', 'text-rose-700 dark:text-rose-300']].filter(([k]) => drug.intensityDosing[k]).map(([k, label, tone]) => (
+                  <div key={k} className="flex-1 min-w-0 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-1.5">
                     <span className="block text-[10px] font-bold text-slate-500 dark:text-slate-400">{label}</span>
-                    <span className={`block text-[11px] font-extrabold break-words ${drug.intensityDosing[k] ? tone : 'text-slate-400'}`}>{drug.intensityDosing[k] ? formatDose(drug.intensityDosing[k], lang) : '—'}</span>
+                    <span className={`block text-[11px] font-extrabold break-words ${drug.intensityDosing[k] ? tone : 'text-slate-400'}`}>{formatDose(drug.intensityDosing[k], lang)}</span>
                   </div>
                 ))}
               </div>
@@ -2355,14 +2371,14 @@ function DrugTileCard({ drug, isComparing, onToggleCompare, onOpenDetail, lang =
           ) : (
             <>
               <Fact label={isEn ? 'Dose' : 'ขนาดยา'} tone="text-indigo-700 dark:text-indigo-300">{drug.nonStatinDose ? formatDose(drug.nonStatinDose, lang) : getDoseDisplay(drug, lang)}</Fact>
-              <p className="pt-1 text-[11px] leading-snug text-slate-600 dark:text-slate-400">{formatNonStatinRole(drug, lang) || formatTiming(drug.timing, lang)}</p>
+              {cardRole(drug, lang) && <p className="pt-1 text-[11px] leading-snug text-slate-600 dark:text-slate-400">{cardRole(drug, lang)}</p>}
             </>
           )}
         </div>
       </div>
 
       {renal && (
-        <div className={`mt-3 rounded-lg md:rounded-xl border p-3 flex items-center gap-2 text-xs font-bold ${renal[1]}`}>
+        <div className={`mt-2 rounded-lg border px-2.5 py-2 flex items-center gap-2 text-[11px] font-bold ${renal[1]}`}>
           <RenalIcon className="w-4 h-4 shrink-0" />
           <span>{renal[0]}</span>
         </div>
@@ -2384,7 +2400,7 @@ function DrugListCard({ drug, isComparing, onToggleCompare, onOpenDetail, lang, 
       className={`cursor-pointer rounded-xl border p-3 md:p-4 bg-white dark:bg-slate-900 hover:shadow-sm transition-all relative ${isComparing ? 'border-indigo-500 ring-2 ring-indigo-500/20' : 'border-slate-200 dark:border-slate-800'}`}
     >
       <CardActions drug={drug} isComparing={isComparing} onToggleCompare={onToggleCompare} onOpenDetail={onOpenDetail} lang={lang} t={t} />
-      <div className="flex items-center gap-3 min-w-0 pr-12 sm:pr-28">
+      <div className="flex items-center gap-3 min-w-0 pr-20 sm:pr-28">
         <div className="p-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/80 border border-slate-100 dark:border-slate-800 shrink-0">
           <DrugPicture drug={drug} className="w-11 h-11" />
         </div>
@@ -2405,7 +2421,7 @@ function DrugListCard({ drug, isComparing, onToggleCompare, onOpenDetail, lang, 
         </div>
       </div>
       <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1 mt-2 text-[11px] sm:text-xs">
-        <span><span className="text-slate-500 dark:text-slate-400">LDL-C: </span><span className="font-bold text-cyan-700 dark:text-cyan-300">{formatLdlEffect(drug.ldlEffect, lang)}</span></span>
+        <span><span className="text-slate-500 dark:text-slate-400">LDL-C: </span><span className="font-bold text-cyan-700 dark:text-cyan-300">{shortLdl(drug, lang)}</span></span>
         <span className="min-w-0 break-words"><span className="text-slate-500 dark:text-slate-400">{isEn ? 'Dose: ' : 'ขนาดยา: '}</span><span className="font-bold text-indigo-700 dark:text-indigo-300">{doses}</span></span>
       </div>
     </div>
@@ -2442,6 +2458,8 @@ function DrugDirectoryTab({
   setNlemOnly,
   renalSafeOnly,
   setRenalSafeOnly,
+  formFilter,
+  setFormFilter,
   sortOrder,
   setSortOrder,
   compareList,
@@ -2451,7 +2469,7 @@ function DrugDirectoryTab({
   lang = 'th',
   t = DLD_TRANSLATIONS.th
 }) {
-  const [filtersOpen, setFiltersOpen] = useState(true);
+  const [filtersOpen, setFiltersOpen] = useState(() => window.matchMedia('(min-width: 640px)').matches);
 
   // Active filter count for the Filters button badge (matching Bronchodilator)
   const activeFilterCount = (
@@ -2461,6 +2479,7 @@ function DrugDirectoryTab({
     (thStatus.length !== 1 || thStatus[0] !== 'current' ? 1 : 0) +
     (nlemOnly ? 1 : 0) +
     (renalSafeOnly ? 1 : 0) +
+    (formFilter !== 'all' ? 1 : 0) +
     (searchTerm ? 1 : 0)
   );
 
@@ -2509,6 +2528,13 @@ function DrugDirectoryTab({
       onRemove: () => setNlemOnly(false)
     });
   }
+  if (formFilter !== 'all') {
+    activeFilterChips.push({
+      key: 'form',
+      label: formFilter === 'fdc' ? 'FDC' : (lang === 'en' ? 'Single drug' : 'ยาเดี่ยว'),
+      onRemove: () => setFormFilter('all')
+    });
+  }
   if (renalSafeOnly) {
     activeFilterChips.push({
       key: 'renal',
@@ -2522,10 +2548,10 @@ function DrugDirectoryTab({
       {/* Sticky Pinned Clinical Tools & Controls Bar (matching Bronchodilator) */}
       <div className="sticky top-0 z-30 pt-2 pb-2 -mt-2 bg-slate-50/95 dark:bg-slate-950/95 backdrop-blur-md space-y-2 print:hidden">
         {/* Guides button row */}
-        <div className="grid grid-cols-3 sm:grid-cols-5 gap-1.5 sm:gap-2 w-full">
+        <div className="grid grid-cols-5 gap-1 sm:gap-2 w-full">
           <button
             onClick={onOpenCalculator}
-            className="flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 dark:hover:bg-rose-950/70 border border-rose-200 dark:border-rose-900 text-rose-700 dark:text-rose-300 px-1.5 py-1.5 sm:px-3 sm:py-2 rounded-xl font-bold shadow-xs transition-all active:scale-95 text-[11px] sm:text-sm leading-tight cursor-pointer"
+            className="flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 dark:hover:bg-rose-950/70 border border-rose-200 dark:border-rose-900 text-rose-700 dark:text-rose-300 px-0.5 py-1.5 sm:px-3 sm:py-2 rounded-xl font-bold shadow-xs transition-all active:scale-95 min-w-0 text-[10px] sm:text-sm leading-tight cursor-pointer"
             title={t.calculatorBtn}
             aria-label={t.calculatorBtn}
           >
@@ -2535,7 +2561,7 @@ function DrugDirectoryTab({
           </button>
           <button
             onClick={onOpenWizard}
-            className="flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:hover:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-900 text-emerald-700 dark:text-emerald-300 px-1.5 py-1.5 sm:px-3 sm:py-2 rounded-xl font-bold shadow-xs transition-all active:scale-95 text-[11px] sm:text-sm leading-tight cursor-pointer"
+            className="flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:hover:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-900 text-emerald-700 dark:text-emerald-300 px-0.5 py-1.5 sm:px-3 sm:py-2 rounded-xl font-bold shadow-xs transition-all active:scale-95 min-w-0 text-[10px] sm:text-sm leading-tight cursor-pointer"
             title={t.wizardBtn}
             aria-label={t.wizardBtn}
           >
@@ -2545,7 +2571,7 @@ function DrugDirectoryTab({
           </button>
           <button
             onClick={onOpenFollowup}
-            className="flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 bg-violet-50 hover:bg-violet-100 dark:bg-violet-950/40 dark:hover:bg-violet-950/70 border border-violet-200 dark:border-violet-900 text-violet-700 dark:text-violet-300 px-1.5 py-1.5 sm:px-3 sm:py-2 rounded-xl font-bold shadow-xs transition-all active:scale-95 text-[11px] sm:text-sm leading-tight cursor-pointer"
+            className="flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 bg-violet-50 hover:bg-violet-100 dark:bg-violet-950/40 dark:hover:bg-violet-950/70 border border-violet-200 dark:border-violet-900 text-violet-700 dark:text-violet-300 px-0.5 py-1.5 sm:px-3 sm:py-2 rounded-xl font-bold shadow-xs transition-all active:scale-95 min-w-0 text-[10px] sm:text-sm leading-tight cursor-pointer"
             title={t.followupBtn}
             aria-label={t.followupBtn}
           >
@@ -2556,7 +2582,7 @@ function DrugDirectoryTab({
           <button
             onClick={onOpenSimulator}
             data-open-simulator
-            className="flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 bg-sky-50 hover:bg-sky-100 dark:bg-sky-950/40 dark:hover:bg-sky-950/70 border border-sky-200 dark:border-sky-900 text-sky-700 dark:text-sky-300 px-1.5 py-1.5 sm:px-3 sm:py-2 rounded-xl font-bold shadow-xs transition-all active:scale-95 text-[11px] sm:text-sm leading-tight cursor-pointer"
+            className="flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 bg-sky-50 hover:bg-sky-100 dark:bg-sky-950/40 dark:hover:bg-sky-950/70 border border-sky-200 dark:border-sky-900 text-sky-700 dark:text-sky-300 px-0.5 py-1.5 sm:px-3 sm:py-2 rounded-xl font-bold shadow-xs transition-all active:scale-95 min-w-0 text-[10px] sm:text-sm leading-tight cursor-pointer"
             title={t.simBtn}
             aria-label={t.simBtn}
           >
@@ -2567,7 +2593,7 @@ function DrugDirectoryTab({
           <button
             onClick={onOpenCompare}
             data-open-compare
-            className="flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40 dark:hover:bg-amber-950/70 border border-amber-200 dark:border-amber-900 text-amber-800 dark:text-amber-300 px-1.5 py-1.5 sm:px-3 sm:py-2 rounded-xl font-bold shadow-xs transition-all active:scale-95 text-[11px] sm:text-sm leading-tight cursor-pointer"
+            className="flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40 dark:hover:bg-amber-950/70 border border-amber-200 dark:border-amber-900 text-amber-800 dark:text-amber-300 px-0.5 py-1.5 sm:px-3 sm:py-2 rounded-xl font-bold shadow-xs transition-all active:scale-95 min-w-0 text-[10px] sm:text-sm leading-tight cursor-pointer"
             title={t.cmpBtn}
             aria-label={t.cmpBtn}
           >
@@ -2856,6 +2882,15 @@ function DrugDirectoryTab({
             })}
           </div>
 
+          <div className="flex bg-slate-100 dark:bg-slate-800 p-0.5 rounded-xl border border-slate-200 dark:border-slate-700 items-center h-7 gap-0.5 shadow-2xs" data-form-group>
+            {[['all', lang === 'en' ? 'All' : 'ทั้งหมด'], ['single', lang === 'en' ? 'Single drug' : 'ยาเดี่ยว'], ['fdc', 'FDC']].map(([id, label]) => (
+              <button key={id} type="button" onClick={() => setFormFilter(id)} aria-pressed={formFilter === id} data-form={id}
+                className={`h-full px-2 rounded-lg text-[10px] font-bold whitespace-nowrap cursor-pointer ${formFilter === id ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-2xs' : 'text-slate-500 dark:text-slate-400'}`}>
+                {label}
+              </button>
+            ))}
+          </div>
+
           <div className="flex bg-slate-100 dark:bg-slate-800 p-0.5 rounded-xl border border-slate-200 dark:border-slate-700 items-center h-7 gap-0.5 shadow-2xs" data-renal-group>
             <button
               onClick={() => setRenalSafeOnly(!renalSafeOnly)}
@@ -2871,7 +2906,7 @@ function DrugDirectoryTab({
             </button>
           </div>
 
-          {(searchTerm || selectedClass !== 'all' || selectedIntensities.length > 0 || selectedCountries.length < REG_COUNTRIES.length || thStatus.length !== 1 || thStatus[0] !== 'current' || nlemOnly || renalSafeOnly) && (
+          {(formFilter !== 'all' || searchTerm || selectedClass !== 'all' || selectedIntensities.length > 0 || selectedCountries.length < REG_COUNTRIES.length || thStatus.length !== 1 || thStatus[0] !== 'current' || nlemOnly || renalSafeOnly) && (
             <button
               onClick={onClearFilters}
               className="text-rose-600 dark:text-rose-400 hover:underline font-semibold ml-auto cursor-pointer text-xs"
