@@ -16,8 +16,9 @@ It is decision support for healthcare professionals, not a substitute for the gu
   category, Thai FDA registration and availability in the US, UK, EU and Japan.
 - Risk scores: Thai CV Risk (Ramathibodi / EGAT), PREVENT (USA) and SCORE2 (Europe, ages 40-69); a starting-treatment wizard, and monitoring and
   statin muscle symptom (SAMS) protocols with RCPT 2024 recommendations.
-- LDL-lowering simulator, and a side-by-side comparison of RCPT 2024, ESC/EAS 2019 + 2025 and ACC/AHA 2026
-  (main recommendations only, each with its own risk groups).
+- LDL-lowering simulator (trial figures and ESC/EAS 2025 average reductions, by drug and statin dose), and a
+  side-by-side table of RCPT 2024, ESC/EAS 2019 + 2025 and ACC/AHA 2026 (main recommendations only, each with its
+  own risk groups).
 - Search, filters, card, list and table views, comparison, light and dark themes.
 
 Each drug's detail page lists the sources and the date they were checked, and marks what is not verified.

@@ -275,7 +275,7 @@ const DLD_TRANSLATIONS = {
     wizardShort: 'เริ่มยา',
     followupShort: 'ติดตาม',
     wizardBtn: 'แนวทางเริ่มยา (Wizard)',
-    followupBtn: 'การติดตาม & จัดการปวดกล้ามเนื้อ (SAMS)',
+    followupBtn: 'การติดตาม',
     statinIntensity: 'ความแรง Statin',
     doseRange: 'ขนาดยา',
     allClasses: 'ทุกกลุ่มยา',
@@ -401,7 +401,7 @@ const DLD_TRANSLATIONS = {
     wizardShort: 'Wizard',
     followupShort: 'Follow-up',
     wizardBtn: 'Treatment Wizard',
-    followupBtn: 'Monitoring & SAMS Protocol',
+    followupBtn: 'Follow-up',
     statinIntensity: 'Statin Intensity',
     doseRange: 'Dose Range',
     allClasses: 'All Classes',
@@ -1711,7 +1711,7 @@ function App() {
       {/* Pop-up Modal: risk scores */}
       {activeModal === 'calculator' && (
         <div className="fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 animate-in fade-in">
-          <div className="bg-white dark:bg-slate-900 w-full max-w-5xl max-h-[92vh] rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden animate-in zoom-in-95 duration-150">
+          <div className="bg-white dark:bg-slate-900 w-full max-w-5xl h-[92vh] rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden animate-in zoom-in-95 duration-150">
             <div className="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between shrink-0 bg-slate-50 dark:bg-slate-800/60">
               <div className="flex items-center space-x-2.5">
                 <div className="p-2 bg-teal-100 dark:bg-teal-900/60 text-teal-700 dark:text-teal-300 rounded-xl">
@@ -1748,7 +1748,7 @@ function App() {
       {/* Pop-up Modal: Initial Treatment Wizard */}
       {activeModal === 'wizard' && (
         <div className="fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 animate-in fade-in">
-          <div className="bg-white dark:bg-slate-900 w-full max-w-4xl max-h-[92vh] rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden animate-in zoom-in-95 duration-150">
+          <div className="bg-white dark:bg-slate-900 w-full max-w-4xl h-[92vh] rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden animate-in zoom-in-95 duration-150">
             <div className="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between shrink-0 bg-slate-50 dark:bg-slate-800/60">
               <div className="flex items-center space-x-2.5">
                 <div className="p-2 bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 rounded-xl">
@@ -1788,7 +1788,7 @@ function App() {
       {/* Pop-up Modal: LDL lowering simulator */}
       {activeModal === 'simulator' && (
         <div className="fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 animate-in fade-in">
-          <div className="bg-white dark:bg-slate-900 w-full max-w-3xl max-h-[92vh] rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden animate-in zoom-in-95 duration-150">
+          <div className="bg-white dark:bg-slate-900 w-full max-w-5xl h-[92vh] rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden animate-in zoom-in-95 duration-150">
             <div className="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0 bg-slate-50 dark:bg-slate-800/60">
               <h3 className="text-base font-bold text-slate-900 dark:text-white leading-tight">{lang === 'en' ? 'LDL Lowering Simulator' : 'จำลองการลด LDL-C'}</h3>
               <button onClick={() => setActiveModal(null)} aria-label={lang === 'en' ? 'Close' : 'ปิด'} title={lang === 'en' ? 'Close' : 'ปิด'}
@@ -1806,7 +1806,7 @@ function App() {
       {/* Pop-up Modal: guideline comparison */}
       {activeModal === 'compare' && (
         <div className="fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 animate-in fade-in">
-          <div className="bg-white dark:bg-slate-900 w-full max-w-3xl max-h-[92vh] rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden animate-in zoom-in-95 duration-150">
+          <div className="bg-white dark:bg-slate-900 w-full max-w-3xl h-[92vh] rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden animate-in zoom-in-95 duration-150">
             <div className="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0 bg-slate-50 dark:bg-slate-800/60">
               <h3 className="text-base font-bold text-slate-900 dark:text-white leading-tight">{lang === 'en' ? 'Compare Guidelines' : 'เทียบแนวทางเวชปฏิบัติ'}</h3>
               <button onClick={() => setActiveModal(null)} aria-label={lang === 'en' ? 'Close' : 'ปิด'} title={lang === 'en' ? 'Close' : 'ปิด'}
@@ -1824,7 +1824,7 @@ function App() {
       {/* Pop-up Modal: Follow-up & SAMS Protocol */}
       {activeModal === 'followup' && (
         <div className="fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 animate-in fade-in">
-          <div className="bg-white dark:bg-slate-900 w-full max-w-4xl max-h-[92vh] rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden animate-in zoom-in-95 duration-150">
+          <div className="bg-white dark:bg-slate-900 w-full max-w-4xl h-[92vh] rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden animate-in zoom-in-95 duration-150">
             <div className="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between shrink-0 bg-slate-50 dark:bg-slate-800/60">
               <div className="flex items-center space-x-2.5">
                 <div className="p-2 bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300 rounded-xl">
@@ -1832,7 +1832,7 @@ function App() {
                 </div>
                 <div>
                   <h3 className="text-base font-bold text-slate-900 dark:text-white leading-tight">
-                    {lang === 'en' ? 'Monitoring & SAMS Protocol' : 'การติดตามผล & จัดการปวดกล้ามเนื้อ (SAMS Protocol)'}
+                    {lang === 'en' ? 'Follow-up' : 'การติดตาม'}
                   </h3>
                   <p className="text-xs text-slate-500 dark:text-slate-400">
                     {lang === 'en' ? 'Lab monitoring intervals, LFT/CK thresholds, statin washout, and rechallenge strategy' : 'การนัดตรวจ Lab, เกณฑ์เฝ้าระวังตับ/CK, การพักยา และกลยุทธ์ Rechallenge'}
@@ -2304,6 +2304,10 @@ function Fact({ label, children, tone = 'text-slate-900 dark:text-white' }) {
 
 // Cards show the figure only; notes in brackets stay in Details
 const shortLdl = (drug, lang) => formatLdlEffect(drug.ldlEffect, lang).replace(/\s*\(.*\)\s*$/, '');
+// TG and HDL on cards: remarks are dropped, but brackets with a figure or a limit (a warning) stay
+const shortEffect = (str, lang) => formatLdlEffect(str, lang).replace(/\s*\([^)]*\)/g, (m) => (/[%>]/.test(m) ? m : ''));
+const effectTone = (str) => (/ห้าม/.test(str || '') ? 'text-amber-700 dark:text-amber-300' : 'text-slate-800 dark:text-slate-200');
+
 // A role sentence that only repeats the card's LDL figures is left out
 const cardRole = (drug, lang) => {
   const role = formatNonStatinRole(drug, lang) || formatTiming(drug.timing, lang);
@@ -2317,10 +2321,10 @@ const renalNote = (drug, isEn) => ({
   danger: [isEn ? 'Contraindicated in Severe CKD / eGFR < 30' : 'ห้ามใช้ใน Severe CKD / eGFR < 30', 'border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-300', AlertTriangleIcon]
 }[drug.renalSafety]);
 
-function DrugTileCard({ drug, isComparing, onToggleCompare, onOpenDetail, lang = 'th', t = DLD_TRANSLATIONS.th, regions = REG_COUNTRIES }) {
+function DrugTileCard({ drug, showClass = true, isComparing, onToggleCompare, onOpenDetail, lang = 'th', t = DLD_TRANSLATIONS.th, regions = REG_COUNTRIES }) {
   const isEn = lang === 'en';
-  const [tag, pill, ink] = classTag(drug);
-  const renal = renalNote(drug, isEn);
+  const [tag, pill] = classTag(drug);
+  const renal = drug.renalSafety === 'safe' ? null : renalNote(drug, isEn);
   const RenalIcon = renal && renal[2];
   return (
     <div
@@ -2338,15 +2342,11 @@ function DrugTileCard({ drug, isComparing, onToggleCompare, onOpenDetail, lang =
           <div className="min-w-0">
             <h3 className="text-base font-extrabold text-slate-800 dark:text-white leading-tight mb-1 break-words">{drug.name}</h3>
             <div className="flex gap-1.5 items-center flex-wrap">
-              <span className={`text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider ${pill}`}>{tag}</span>
-              <ThStatusTag drug={drug} lang={lang} />
+              {showClass && <span className={`text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider ${pill}`}>{tag}</span>}
+              {!regions.includes('th') && <ThStatusTag drug={drug} lang={lang} />}
             </div>
           </div>
         </div>
-        <p className="text-xs leading-snug mb-1 break-words">
-          <span className={`font-bold ${ink}`}>{drug.intensityDosing ? trEn(drug.intensityLabel, lang) : tag}</span>
-          <span className="text-slate-500 dark:text-slate-400"> : {drug.genericName}</span>
-        </p>
         <p className="text-[11px] text-slate-500 dark:text-slate-400 break-words mb-2">{drug.brandNames.join(', ')}</p>
 
         <div className="flex flex-wrap items-center gap-1.5 mb-2">
@@ -2356,14 +2356,16 @@ function DrugTileCard({ drug, isComparing, onToggleCompare, onOpenDetail, lang =
 
         <div className="space-y-1 text-xs bg-slate-50 dark:bg-slate-800/50 p-2.5 rounded-lg border border-slate-100 dark:border-slate-800 mt-2">
           <Fact label="LDL-C" tone="text-cyan-700 dark:text-cyan-300">{shortLdl(drug, lang)}</Fact>
+          <Fact label="HDL-C" tone={effectTone(drug.hdlEffect)}>{shortEffect(drug.hdlEffect, lang) || 'N/A'}</Fact>
+          <Fact label="TG" tone={effectTone(drug.tgEffect)}>{shortEffect(drug.tgEffect, lang) || 'N/A'}</Fact>
           {drug.intensityDosing ? (
             <div className="pt-1">
-              <span className="block text-slate-500 dark:text-slate-400 font-medium mb-1">{isEn ? 'Statin intensity by dose' : 'ขนาดยาตามความแรง'}</span>
-              <div className="flex gap-1.5 text-center">
-                {[['low', 'Low (<30%)', 'text-emerald-700 dark:text-emerald-300'], ['moderate', 'Mod (30-49%)', 'text-amber-700 dark:text-amber-300'], ['high', 'High (≥50%)', 'text-rose-700 dark:text-rose-300']].filter(([k]) => drug.intensityDosing[k]).map(([k, label, tone]) => (
-                  <div key={k} className="flex-1 min-w-0 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-1.5">
+              <span className="block text-slate-500 dark:text-slate-400 font-medium mb-1">{isEn ? 'Statin intensity by dose (mg/day)' : 'ขนาดยาตามความแรง (mg/วัน)'}</span>
+              <div className="grid grid-cols-3 gap-1.5 text-center">
+                {[['low', 'Low (<30%)', 'text-emerald-700 dark:text-emerald-300'], ['moderate', 'Mod (30-49%)', 'text-amber-700 dark:text-amber-300'], ['high', 'High (≥50%)', 'text-rose-700 dark:text-rose-300']].map(([k, label, tone]) => (
+                  <div key={k} className={`min-w-0 rounded-md border p-1.5 ${drug.intensityDosing[k] ? 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900' : 'border-slate-200/60 dark:border-slate-800 bg-slate-200/60 dark:bg-slate-800/40 opacity-60'}`} data-dose-box={drug.intensityDosing[k] ? 'on' : 'off'}>
                     <span className="block text-[10px] font-bold text-slate-500 dark:text-slate-400">{label}</span>
-                    <span className={`block text-[11px] font-extrabold break-words ${drug.intensityDosing[k] ? tone : 'text-slate-400'}`}>{formatDose(drug.intensityDosing[k], lang)}</span>
+                    <span className={`block text-[11px] font-extrabold break-words ${drug.intensityDosing[k] ? tone : 'text-slate-400'}`}>{drug.intensityDosing[k] ? formatDose(drug.intensityDosing[k], lang).replace(/\s*mg\/(วัน|day)/g, '') : '—'}</span>
                   </div>
                 ))}
               </div>
@@ -2388,9 +2390,9 @@ function DrugTileCard({ drug, isComparing, onToggleCompare, onOpenDetail, lang =
 }
 
 // List view: one card per drug, picture left, facts along the bottom
-function DrugListCard({ drug, isComparing, onToggleCompare, onOpenDetail, lang, t, regions }) {
+function DrugListCard({ drug, showClass = true, isComparing, onToggleCompare, onOpenDetail, lang, t, regions }) {
   const isEn = lang === 'en';
-  const [tag, pill, ink] = classTag(drug);
+  const [tag, pill] = classTag(drug);
   const doses = drug.intensityDosing
     ? [['Low', drug.intensityDosing.low], ['Mod', drug.intensityDosing.moderate], ['High', drug.intensityDosing.high]].filter(x => x[1]).map(([k, v]) => `${k} ${formatDose(v, lang)}`).join(' · ')
     : (drug.nonStatinDose ? formatDose(drug.nonStatinDose, lang) : getDoseDisplay(drug, lang));
@@ -2407,13 +2409,9 @@ function DrugListCard({ drug, isComparing, onToggleCompare, onOpenDetail, lang, 
         <div className="min-w-0 leading-tight">
           <div className="flex items-center gap-1.5 flex-wrap mb-0.5">
             <h3 className="font-bold text-slate-800 dark:text-white text-[13px] sm:text-sm break-words min-w-0">{drug.name}</h3>
-            <span className={`text-[10px] font-bold px-1 rounded uppercase tracking-wider ${pill}`}>{tag}</span>
-            <ThStatusTag drug={drug} lang={lang} />
+            {showClass && <span className={`text-[10px] font-bold px-1 rounded uppercase tracking-wider ${pill}`}>{tag}</span>}
+            {!regions.includes('th') && <ThStatusTag drug={drug} lang={lang} />}
           </div>
-          <p className="text-[11px] sm:text-xs mb-1 break-words">
-            <span className={`font-bold ${ink}`}>{tag}</span>
-            <span className="text-slate-500 dark:text-slate-400"> : {drug.genericName}</span>
-          </p>
           <div className="flex flex-wrap items-center gap-1.5">
             <CountryLines drug={drug} t={t} lang={lang} regions={regions} />
             <NlemTag drug={drug} lang={lang} />
@@ -2422,10 +2420,24 @@ function DrugListCard({ drug, isComparing, onToggleCompare, onOpenDetail, lang, 
       </div>
       <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1 mt-2 text-[11px] sm:text-xs">
         <span><span className="text-slate-500 dark:text-slate-400">LDL-C: </span><span className="font-bold text-cyan-700 dark:text-cyan-300">{shortLdl(drug, lang)}</span></span>
+        {[['HDL-C', drug.hdlEffect], ['TG', drug.tgEffect]].map(([label, effect]) => (
+          <span key={label}><span className="text-slate-500 dark:text-slate-400">{label}: </span><span className={`font-bold ${effectTone(effect)}`}>{shortEffect(effect, lang) || 'N/A'}</span></span>
+        ))}
         <span className="min-w-0 break-words"><span className="text-slate-500 dark:text-slate-400">{isEn ? 'Dose: ' : 'ขนาดยา: '}</span><span className="font-bold text-indigo-700 dark:text-indigo-300">{doses}</span></span>
       </div>
     </div>
   );
+}
+
+const CLASS_HEADINGS = {
+  statin: 'Statins', combination: 'Fixed-dose combinations (FDC)', ezetimibe: 'Ezetimibe', pcsk9: 'PCSK9 inhibitors / siRNA',
+  acli: 'ACL inhibitors', fibrate: 'Fibrates', omega3: 'Omega-3', bile_acid: 'Bile acid sequestrants'
+};
+// A heading goes before the first drug of each class; classes without their own heading share "Novel and other"
+function ClassHeading({ drugs, index }) {
+  const name = (d) => CLASS_HEADINGS[d.classId] || 'Novel and other';
+  if (index > 0 && name(drugs[index - 1]) === name(drugs[index])) return null;
+  return <h2 data-class-heading className="col-span-full text-sm font-extrabold text-slate-700 dark:text-slate-200 pt-1">{name(drugs[index])}</h2>;
 }
 
 function DrugDirectoryTab({
@@ -2727,7 +2739,7 @@ function DrugDirectoryTab({
 
         {/* Drug Class Filter Chips */}
         <div className="flex flex-wrap items-center gap-1.5 pt-1">
-          {DLD_DRUG_CLASSES.map(cls => (
+          {DLD_DRUG_CLASSES.filter(cls => cls.id !== 'combination').map(cls => (
             <button
               key={cls.id}
               onClick={() => setSelectedClass(cls.id)}
@@ -2968,35 +2980,41 @@ function DrugDirectoryTab({
 
       {/* VIEW MODE 1: TILE (GRID) VIEW */}
       {viewMode === 'grid' && drugs.length > 0 && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
-          {drugs.map(drug => (
-            <DrugTileCard
-              key={drug.id}
-              drug={drug}
-              lang={lang}
-              t={t}
-              regions={selectedCountries}
-              isComparing={compareList.some(d => d.id === drug.id)}
-              onToggleCompare={onToggleCompare}
-              onOpenDetail={onOpenDetail}
-            />
+        <div className="fluent-enter grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
+          {drugs.map((drug, i) => (
+            <React.Fragment key={drug.id}>
+              {sortOrder === 'classAsc' && <ClassHeading drugs={drugs} index={i} />}
+              <DrugTileCard
+                drug={drug}
+                showClass={sortOrder !== 'classAsc'}
+                lang={lang}
+                t={t}
+                regions={selectedCountries}
+                isComparing={compareList.some(d => d.id === drug.id)}
+                onToggleCompare={onToggleCompare}
+                onOpenDetail={onOpenDetail}
+              />
+            </React.Fragment>
           ))}
         </div>
       )}
 
       {/* VIEW MODE 2: LIST VIEW */}
       {viewMode === 'list' && drugs.length > 0 && (
-        <div className="space-y-3">
-          {drugs.map(drug => (
-            <DrugListCard key={drug.id} drug={drug} isComparing={compareList.some(d => d.id === drug.id)}
-              onToggleCompare={onToggleCompare} onOpenDetail={onOpenDetail} lang={lang} t={t} regions={selectedCountries} />
+        <div className="fluent-enter space-y-3">
+          {drugs.map((drug, i) => (
+            <React.Fragment key={drug.id}>
+              {sortOrder === 'classAsc' && <ClassHeading drugs={drugs} index={i} />}
+              <DrugListCard drug={drug} showClass={sortOrder !== 'classAsc'} isComparing={compareList.some(d => d.id === drug.id)}
+                onToggleCompare={onToggleCompare} onOpenDetail={onOpenDetail} lang={lang} t={t} regions={selectedCountries} />
+            </React.Fragment>
           ))}
         </div>
       )}
 
       {/* VIEW MODE 3: TABLE VIEW */}
       {viewMode === 'table' && drugs.length > 0 && (
-        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden">
+        <div className="fluent-enter bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
@@ -3065,21 +3083,14 @@ function DrugDirectoryTab({
                       <td className="py-3 px-4 align-top border-b border-slate-100 dark:border-slate-800">
                         {drug.intensityDosing ? (
                           <div className="flex flex-col gap-1 items-start">
-                            {drug.intensityDosing.low && (
-                              <span className="inline-block px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900">
-                                Low (&lt;30%)
+                            {[['low', 'Low (<30%)', 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border-emerald-200 dark:border-emerald-900'],
+                              ['moderate', 'Mod (30-49%)', 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 border-amber-200 dark:border-amber-900'],
+                              ['high', 'High (≥50%)', 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 border-rose-200 dark:border-rose-900']].map(([k, label, tone]) => (
+                              <span key={k} data-table-intensity={drug.intensityDosing[k] ? 'on' : 'off'}
+                                className={`inline-block px-1.5 py-0.5 rounded-md text-[10px] font-bold border ${drug.intensityDosing[k] ? tone : 'bg-slate-100 text-slate-400 border-slate-200 dark:bg-slate-800/40 dark:text-slate-500 dark:border-slate-800 opacity-60'}`}>
+                                {label}
                               </span>
-                            )}
-                            {drug.intensityDosing.moderate && (
-                              <span className="inline-block px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 border border-amber-200 dark:border-amber-900">
-                                Mod (30-49%)
-                              </span>
-                            )}
-                            {drug.intensityDosing.high && (
-                              <span className="inline-block px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 border border-rose-200 dark:border-rose-900">
-                                High (≥50%)
-                              </span>
-                            )}
+                            ))}
                           </div>
                         ) : (
                           <span className="text-slate-500 font-medium text-xs">{t.nonStatin}</span>
@@ -3176,6 +3187,9 @@ function DrugDirectoryTab({
 // Score selector. The Thai calculator stays mounted so its inputs survive switching.
 function RiskScoreTab(props) {
   const [score, setScore] = useState('thai');
+  // one patient for all three scores: a value changed in one shows in the others
+  const [patient, setPatient] = useState({ age: 55, sex: 'male', sbp: 135, tc: 220, hdl: 50, smoking: false, dm: false, egfr: 90, bpTx: false, statin: false, region: 'low' });
+  const set = (k, val) => setPatient(prev => ({ ...prev, [k]: val }));
   const isEn = props.lang === 'en';
   const scores = [
     { id: 'thai', name: 'Thai CV Risk', note: isEn ? 'Thailand · RCPT 2024' : 'ไทย · RCPT 2024', on: GUIDELINES[0].badge },
@@ -3193,177 +3207,250 @@ function RiskScoreTab(props) {
           </button>
         ))}
       </div>
-      <div className={score === 'thai' ? '' : 'hidden'}><ThaiCvRiskCalculatorTab {...props} /></div>
-      {score === 'prevent' && <PreventTab lang={props.lang} />}
-      {score === 'score2' && <Score2Tab lang={props.lang} />}
+      <div className={score === 'thai' ? 'fluent-enter' : 'hidden'}><ThaiCvRiskCalculatorTab {...props} patient={patient} set={set} /></div>
+      {score === 'prevent' && <div className="fluent-enter"><PreventTab {...props} patient={patient} set={set} /></div>}
+      {score === 'score2' && <div className="fluent-enter"><Score2Tab {...props} patient={patient} set={set} /></div>}
     </div>
   );
 }
 
-function Score2Tab({ lang = 'th' }) {
-  const isEn = lang === 'en';
-  const [v, setV] = useState({ age: '55', sex: 'male', tc: '213', hdl: '50', sbp: '140', smoking: false, region: 'low' });
-  const set = (k, val) => setV(prev => ({ ...prev, [k]: val }));
-  const r = calculateScore2(v);
-  const REGIONS = [['low', isEn ? 'Low risk' : 'เสี่ยงต่ำ'], ['moderate', isEn ? 'Moderate' : 'ปานกลาง'], ['high', isEn ? 'High' : 'สูง'], ['veryhigh', isEn ? 'Very high' : 'สูงมาก']];
-  const BANDS = {
-    low: { en: 'Low (< 2%): LDL-C < 116 mg/dL may be considered', th: 'ต่ำ (< 2%): อาจพิจารณาเป้า LDL-C < 116 mg/dL' },
-    moderate: { en: 'Moderate (2% to < 10%): LDL-C < 100 mg/dL should be considered', th: 'ปานกลาง (2 ถึง < 10%): ควรพิจารณาเป้า LDL-C < 100 mg/dL' },
-    high: { en: 'High (10% to < 20%): LDL-C < 70 mg/dL and ≥ 50% lowering', th: 'สูง (10 ถึง < 20%): เป้า LDL-C < 70 mg/dL และลด ≥ 50%' },
-    veryhigh: { en: 'Very high (≥ 20%): LDL-C < 55 mg/dL and ≥ 50% lowering', th: 'สูงมาก (≥ 20%): เป้า LDL-C < 55 mg/dL และลด ≥ 50%' }
-  };
-  const pill = (on) => `px-3 py-1.5 rounded-full font-bold border cursor-pointer ${on ? GUIDELINES[1].badge : 'bg-slate-100 text-slate-500 border-transparent dark:bg-slate-800 dark:text-slate-400'}`;
+// The three scores share one layout, copied from the Thai calculator: banner, inputs on the left, results on the right
+function ScoreShell({ isEn, banner, title, note, children, result, tiers, tiersTitle }) {
   return (
-    <div className="max-w-3xl space-y-4 text-xs">
-      <p className="text-slate-600 dark:text-slate-400">
-        {isEn ? 'For apparently healthy people aged 40-69 without cardiovascular disease or diabetes. Calibrated for European regions; Thailand is not one of them. For 70 and over use SCORE2-OP, which is not included here.' : 'สำหรับผู้ที่ดูสุขภาพดี อายุ 40-69 ปี ไม่มีโรคหัวใจและหลอดเลือดหรือเบาหวาน ปรับเทียบสำหรับภูมิภาคในยุโรป ไม่รวมประเทศไทย อายุ 70 ปีขึ้นไปใช้ SCORE2-OP ซึ่งยังไม่มีในแอปนี้'}
-      </p>
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="font-bold text-slate-700 dark:text-slate-300">{isEn ? 'Region' : 'ภูมิภาค'}</span>
-        {REGIONS.map(([id, label]) => <button key={id} type="button" onClick={() => set('region', id)} aria-pressed={v.region === id} data-score2-region={id} className={pill(v.region === id)}>{label}</button>)}
+    <div className="space-y-6">
+      <div className={`bg-gradient-to-r text-white p-4 sm:p-6 rounded-2xl shadow-sm ${banner}`}>
+        <h2 className="text-lg sm:text-xl font-bold flex items-center space-x-2">
+          <CalculatorIcon className="w-5 h-5 text-white/80" />
+          <span>{title}</span>
+        </h2>
+        <p className="text-xs sm:text-sm text-white/85 mt-1">{note}</p>
       </div>
-      <div className="flex flex-wrap gap-2">
-        {[['female', isEn ? 'Female' : 'หญิง'], ['male', isEn ? 'Male' : 'ชาย']].map(([id, label]) => <button key={id} type="button" onClick={() => set('sex', id)} aria-pressed={v.sex === id} className={pill(v.sex === id)}>{label}</button>)}
-        <button type="button" onClick={() => set('smoking', !v.smoking)} aria-pressed={v.smoking} className={pill(v.smoking)}>{v.smoking ? '✓ ' : ''}{isEn ? 'Current smoker' : 'สูบบุหรี่'}</button>
-      </div>
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        {[['age', isEn ? 'Age (years)' : 'อายุ (ปี)'], ['sbp', 'SBP (mmHg)'], ['tc', 'Total cholesterol (mg/dL)'], ['hdl', 'HDL-C (mg/dL)']].map(([k, label]) => {
-          const bad = r.invalid && r.invalid.includes(k);
-          return (
-            <label key={k} className="flex flex-col justify-end">
-              <span className="block font-bold text-slate-700 dark:text-slate-300 mb-1">{label}</span>
-              <input type="number" inputMode="decimal" value={v[k]} data-score2={k} aria-invalid={bad} onChange={(e) => set(k, e.target.value)}
-                className={`w-full px-3 py-2 rounded-xl border bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-base font-bold ${bad ? 'border-rose-500' : 'border-slate-200 dark:border-slate-700'}`} />
-              <span className={`text-[10px] mt-0.5 ${bad ? 'text-rose-600 dark:text-rose-400 font-bold' : 'text-slate-400'}`}>{SCORE2_RANGES[k][0]}-{SCORE2_RANGES[k][1]}</span>
-            </label>
-          );
-        })}
-      </div>
-      <div data-score2-result className="rounded-2xl border border-amber-200 dark:border-amber-900 bg-amber-50 dark:bg-amber-950/30 p-4 space-y-2 text-center">
-        {r.invalid ? (
-          <p className="font-bold text-slate-700 dark:text-slate-300">{isEn ? 'N/A: a value is outside the accepted range' : 'N/A: มีค่าที่อยู่นอกช่วงที่รับได้'}</p>
-        ) : (
-          <>
-            <div className="font-bold text-slate-700 dark:text-slate-300">{isEn ? '10-year risk of fatal and non-fatal CVD' : 'ความเสี่ยง CVD ทั้งถึงแก่ชีวิตและไม่ถึงแก่ชีวิตใน 10 ปี'}</div>
-            <div className="text-3xl font-black text-slate-900 dark:text-white">{r.risk}%</div>
-            <div className="font-bold text-slate-900 dark:text-white">{BANDS[score2Band(r.risk)][isEn ? 'en' : 'th']}</div>
-            {(v.region === 'moderate' || v.region === 'high') && <p className="font-bold text-amber-800 dark:text-amber-300">{isEn ? 'This region setting has not been checked against a published example' : 'ค่าปรับเทียบของภูมิภาคนี้ยังไม่ได้ตรวจกับตัวอย่างที่ตีพิมพ์'}</p>}
-          </>
-        )}
-      </div>
-      <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
-        <SourceBadge id="esc" />
-        <a href="https://doi.org/10.1093/eurheartj/ehab309" target="_blank" rel="noopener noreferrer" className="underline decoration-dotted">SCORE2 working group. Eur Heart J 2021;42:2439-2454</a>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="lg:col-span-7 bg-white dark:bg-slate-900 p-4 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-5">
+          <h3 className="text-sm font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-2.5">
+            {isEn ? '1. Patient Baseline Information' : '1. ข้อมูลพื้นฐานผู้ป่วย'}
+          </h3>
+          {children}
+        </div>
+        <div className="lg:col-span-5 space-y-4">
+          {result}
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 text-xs space-y-2">
+            <h4 className="font-bold text-slate-800 dark:text-slate-200">{tiersTitle}</h4>
+            <div className="space-y-1.5 text-[11px]">
+              {tiers.map(([label, value, tone]) => (
+                <div key={label} className={`flex justify-between gap-2 p-1.5 rounded-lg ${TIER_TONES[tone]}`}>
+                  <span>{label}</span>
+                  <span className="font-bold text-right">{value}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
 }
 
-function PreventTab({ lang = 'th' }) {
-  const isEn = lang === 'en';
-  const [v, setV] = useState({ age: '55', sex: 'female', tc: '220', hdl: '50', sbp: '135', egfr: '90', dm: false, smoking: false, bpTx: false, statin: false });
-  const set = (k, val) => setV(prev => ({ ...prev, [k]: val }));
-  const r = calculatePrevent(v);
-  const fields = [
-    ['age', isEn ? 'Age (years)' : 'อายุ (ปี)'],
-    ['sbp', 'SBP (mmHg)'],
-    ['tc', 'Total cholesterol (mg/dL)'],
-    ['hdl', 'HDL-C (mg/dL)'],
-    ['egfr', 'eGFR (mL/min/1.73 m²)']
-  ];
-  const flags = [
-    ['dm', isEn ? 'Diabetes' : 'เบาหวาน'],
-    ['smoking', isEn ? 'Current smoker' : 'สูบบุหรี่'],
-    ['bpTx', isEn ? 'On blood pressure medicine' : 'ได้ยาลดความดัน'],
-    ['statin', isEn ? 'On a statin' : 'ได้ statin']
-  ];
-  const BANDS = {
-    low: { en: 'Low (< 3%)', th: 'ต่ำ (< 3%)' },
-    borderline: { en: 'Borderline (3% to < 5%)', th: 'ก้ำกึ่ง (3 ถึง < 5%)', goal: true },
-    intermediate: { en: 'Intermediate (5% to < 10%)', th: 'ปานกลาง (5 ถึง < 10%)', goal: true },
-    high: { en: 'High (≥ 10%)', th: 'สูง (≥ 10%)' }
-  };
-  const band = r.invalid ? null : preventBand(r.ten.ascvd);
-  const goal = !band || band === 'low' ? null
-    : band === 'high'
-      ? (isEn ? 'When starting a statin: goal LDL-C < 70 mg/dL, non-HDL-C < 100 mg/dL' : 'เมื่อเริ่ม statin: เป้า LDL-C < 70 mg/dL, non-HDL-C < 100 mg/dL')
-      : (isEn ? 'When starting a statin: goal LDL-C < 100 mg/dL, non-HDL-C < 130 mg/dL' : 'เมื่อเริ่ม statin: เป้า LDL-C < 100 mg/dL, non-HDL-C < 130 mg/dL');
-  const stat = (label, n) => (
+const TIER_TONES = {
+  rose: 'bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-300',
+  orange: 'bg-orange-50 dark:bg-orange-950/40 text-orange-800 dark:text-orange-300',
+  amber: 'bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300',
+  emerald: 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300'
+};
+const SCORE_TONE = {
+  rose: ['text-rose-600', 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300'],
+  orange: ['text-orange-500', 'bg-orange-100 text-orange-800 dark:bg-orange-950 dark:text-orange-300'],
+  amber: ['text-amber-500', 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'],
+  emerald: ['text-emerald-600', 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300']
+};
+
+function ScoreSlider({ label, unit, value, range, onChange, dataAttr }) {
+  return (
     <div>
-      <div className="text-[10px] font-bold uppercase text-slate-500">{label}</div>
-      <div className="text-2xl font-black text-slate-900 dark:text-white leading-8">{n}%</div>
+      <div className="flex justify-between gap-2 text-xs font-semibold mb-1">
+        <span className="text-slate-700 dark:text-slate-300">{label}</span>
+        <span className={`font-bold whitespace-nowrap ${value < range[0] || value > range[1] ? 'text-rose-600 dark:text-rose-400' : 'text-teal-600 dark:text-teal-400'}`}>{value} {unit}</span>
+      </div>
+      <input type="range" min={range[0]} max={range[1]} value={value} {...dataAttr} aria-label={label}
+        onChange={(e) => onChange(Number(e.target.value))} className="w-full accent-teal-600" />
+      <div className="flex justify-between text-[10px] text-slate-400"><span>{range[0]}</span><span>{range[1]} {unit}</span></div>
     </div>
   );
+}
 
+function ScoreChoice({ label, value, options, onChange, dataKey, cols = 'grid-cols-2' }) {
   return (
-    <div className="max-w-3xl space-y-4 text-xs">
-      <p className="text-slate-600 dark:text-slate-400">
-        {isEn ? 'For adults aged 30-79 without known cardiovascular disease. Developed in US adults; not validated for Thai patients.' : 'สำหรับผู้ใหญ่อายุ 30-79 ปีที่ยังไม่มีโรคหัวใจและหลอดเลือด พัฒนาจากประชากรสหรัฐอเมริกา ยังไม่ได้ตรวจสอบความแม่นยำในคนไทย'}
-      </p>
-      <div className="flex flex-wrap gap-2">
-        {[['female', isEn ? 'Female' : 'หญิง'], ['male', isEn ? 'Male' : 'ชาย']].map(([id, label]) => (
-          <button key={id} type="button" onClick={() => set('sex', id)} aria-pressed={v.sex === id}
-            className={`px-4 py-1.5 rounded-full font-bold border cursor-pointer ${v.sex === id ? GUIDELINES[2].badge : 'bg-slate-100 text-slate-500 border-transparent dark:bg-slate-800 dark:text-slate-400'}`}>{label}</button>
-        ))}
-      </div>
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-        {fields.map(([k, label]) => {
-          const bad = r.invalid && r.invalid.includes(k);
-          const [lo, hi] = PREVENT_RANGES[k];
-          return (
-            <label key={k} className="flex flex-col justify-end">
-              <span className="block font-bold text-slate-700 dark:text-slate-300 mb-1">{label}</span>
-              <input type="number" inputMode="decimal" value={v[k]} data-prevent={k} aria-invalid={bad} onChange={(e) => set(k, e.target.value)}
-                className={`w-full px-3 py-2 rounded-xl border bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-base font-bold ${bad ? 'border-rose-500' : 'border-slate-200 dark:border-slate-700'}`} />
-              <span className={`text-[10px] mt-0.5 ${bad ? 'text-rose-600 dark:text-rose-400 font-bold' : 'text-slate-400'}`}>{lo}-{hi}</span>
-            </label>
-          );
-        })}
-      </div>
-      <div className="flex flex-wrap gap-2">
-        {flags.map(([k, label]) => (
-          <button key={k} type="button" onClick={() => set(k, !v[k])} aria-pressed={v[k]} data-prevent-flag={k}
-            className={`px-3 py-1.5 rounded-full font-bold border cursor-pointer ${v[k] ? 'bg-amber-100 text-amber-900 border-amber-300 dark:bg-amber-950 dark:text-amber-300 dark:border-amber-800' : 'bg-slate-100 text-slate-500 border-transparent dark:bg-slate-800 dark:text-slate-400'}`}>
-            {v[k] ? '✓ ' : ''}{label}
+    <div>
+      <span className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">{label}</span>
+      <div className={`grid ${cols} gap-2`}>
+        {options.map(([id, text]) => (
+          <button key={String(id)} type="button" onClick={() => onChange(id)} aria-pressed={value === id} {...(dataKey ? { [dataKey]: id } : {})}
+            className={`py-2 px-1 rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
+              value === id ? 'bg-teal-50 dark:bg-teal-950/60 border-teal-500 text-teal-700 dark:text-teal-300' : 'border-slate-200 dark:border-slate-700 text-slate-500'
+            }`}>
+            {text}
           </button>
         ))}
       </div>
-
-      <div data-prevent-result className="rounded-2xl border border-blue-200 dark:border-blue-900 bg-blue-50 dark:bg-blue-950/30 p-4 space-y-3 text-center">
-        {r.invalid ? (
-          <p className="font-bold text-slate-700 dark:text-slate-300">{isEn ? 'N/A: a value is outside the range the equation covers' : 'N/A: มีค่าที่อยู่นอกช่วงที่สมการรองรับ'}</p>
-        ) : (
-          <>
-            <div className="font-bold text-slate-700 dark:text-slate-300">{isEn ? '10-year risk' : 'ความเสี่ยงใน 10 ปี'}</div>
-            <div className="grid grid-cols-2 gap-2">{stat('ASCVD', r.ten.ascvd)}{stat(isEn ? 'Total CVD' : 'CVD ทั้งหมด', r.ten.cvd)}</div>
-            <div className="font-bold text-slate-900 dark:text-white">{BANDS[band][isEn ? 'en' : 'th']}</div>
-            {goal && <p className="text-slate-700 dark:text-slate-300">{goal}</p>}
-            {r.thirty ? (
-              <p className="text-slate-600 dark:text-slate-400 border-t border-blue-200 dark:border-blue-900 pt-2">{isEn ? '30-year' : '30 ปี'}: ASCVD {r.thirty.ascvd}% · CVD {r.thirty.cvd}%</p>
-            ) : (
-              <p className="text-slate-500 border-t border-blue-200 dark:border-blue-900 pt-2">{isEn ? '30-year: N/A above age 59' : '30 ปี: N/A เมื่ออายุเกิน 59 ปี'}</p>
-            )}
-          </>
-        )}
-      </div>
-      <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
-        <SourceBadge id="acc" />
-        <a href="https://doi.org/10.1161/CIRCULATIONAHA.123.067626" target="_blank" rel="noopener noreferrer" className="underline decoration-dotted">Khan SS et al. Circulation 2024;149:430-449</a>
-      </div>
     </div>
   );
 }
 
-function ThaiCvRiskCalculatorTab({ onSelectDrugTab, onShowToast, lang = 'th', t = DLD_TRANSLATIONS.th }) {
+function ScoreResult({ isEn, invalidText, invalid, risk, riskNote, tone, band, goals, extra, warning, source, onCopy, onSelectDrugTab, dataAttr }) {
+  const [big, badge] = SCORE_TONE[tone || 'emerald'];
+  return (
+    <div {...dataAttr} className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-xs">
+      <div className="text-xs text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider mb-1">
+        {isEn ? '10-Year Cardiovascular Risk Assessment' : 'ผลการประเมิน 10-Year Cardiovascular Risk'}
+      </div>
+      {invalid ? (
+        <p className="my-3 font-bold text-slate-700 dark:text-slate-300">{invalidText || (isEn ? 'N/A: a value in red is outside this score\'s range' : 'N/A: ค่าที่เป็นสีแดงอยู่นอกช่วงของคะแนนนี้')}</p>
+      ) : (
+        <>
+          <div className="flex items-baseline space-x-2 my-2">
+            <span className={`text-4xl sm:text-5xl font-black tracking-tight ${big}`}>{risk}%</span>
+            <span className="text-xs text-slate-400">{riskNote}</span>
+          </div>
+          <div className="mt-2 mb-4"><span className={`inline-block px-3 py-1 rounded-xl text-xs font-bold ${badge}`}>{band}</span></div>
+          <div className="space-y-3 bg-slate-50 dark:bg-slate-800/60 p-4 rounded-xl text-xs border border-slate-100 dark:border-slate-700/60">
+            {goals.map(([label, value]) => (
+              <div key={label} className="flex items-center justify-between gap-2">
+                <span className="text-slate-600 dark:text-slate-300 font-semibold">{label}</span>
+                <span className="font-black text-right text-slate-800 dark:text-slate-100">{value}</span>
+              </div>
+            ))}
+          </div>
+          {extra}
+          {warning && <p className="mt-3 font-bold text-xs text-amber-800 dark:text-amber-300">{warning}</p>}
+          <div className="mt-4 flex gap-2">
+            <button onClick={onCopy} className="flex-1 py-2 px-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 rounded-xl text-xs font-bold flex items-center justify-center space-x-1 cursor-pointer">
+              <CopyIcon className="w-3.5 h-3.5" />
+              <span>{isEn ? 'Copy to OPD Note' : 'คัดลอกลง OPD Note'}</span>
+            </button>
+            <button onClick={onSelectDrugTab} className="py-2 px-3 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-bold flex items-center justify-center space-x-1 shadow-xs cursor-pointer">
+              <PillIcon className="w-3.5 h-3.5" />
+              <span>{isEn ? 'View Formulary' : 'ดูขนาดยา'}</span>
+            </button>
+          </div>
+        </>
+      )}
+      <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">{source}</div>
+    </div>
+  );
+}
+
+function Score2Tab({ lang = 'th', onSelectDrugTab, onShowToast, patient: v, set }) {
+  const isEn = lang === 'en';
+  // SCORE2 is not for people with diabetes
+  const r = v.dm ? { invalid: ['dm'] } : calculateScore2(v);
+  const BANDS = {
+    low: ['emerald', isEn ? 'Low (< 2%)' : 'ต่ำ (< 2%)', '< 116 mg/dL', isEn ? 'No set percentage' : 'ไม่กำหนดร้อยละ'],
+    moderate: ['amber', isEn ? 'Moderate (2% to < 10%)' : 'ปานกลาง (2 ถึง < 10%)', '< 100 mg/dL', isEn ? 'No set percentage' : 'ไม่กำหนดร้อยละ'],
+    high: ['orange', isEn ? 'High (10% to < 20%)' : 'สูง (10 ถึง < 20%)', '< 70 mg/dL', '≥ 50%'],
+    veryhigh: ['rose', isEn ? 'Very high (≥ 20%)' : 'สูงมาก (≥ 20%)', '< 55 mg/dL', '≥ 50%']
+  };
+  const band = r.invalid ? null : BANDS[score2Band(r.risk)];
+  const copy = () => {
+    navigator.clipboard.writeText(`SCORE2 (${v.region} risk region): ${r.risk}% 10-year CVD risk, ${band[1]}\nAge ${v.age}, ${v.sex}, SBP ${v.sbp}, TC ${v.tc}, HDL-C ${v.hdl} mg/dL, smoker: ${v.smoking ? 'yes' : 'no'}\nTarget LDL-C ${band[2]} (ESC/EAS 2025)`);
+    onShowToast(isEn ? 'Assessment summary copied to clipboard' : 'คัดลอกสรุปผลการประเมินลงคลิปบอร์ดแล้ว');
+  };
+  return (
+    <ScoreShell isEn={isEn} banner="from-amber-700 to-orange-800"
+      title={isEn ? 'SCORE2 (Europe)' : 'SCORE2 (ยุโรป)'}
+      note={isEn ? 'Apparently healthy people aged 40-69 without cardiovascular disease or diabetes. Calibrated for European regions; Thailand is not one of them. SCORE2-OP (70 and over) is not included.' : 'ผู้ที่ดูสุขภาพดี อายุ 40-69 ปี ไม่มีโรคหัวใจและหลอดเลือดหรือเบาหวาน ปรับเทียบสำหรับภูมิภาคในยุโรป ไม่รวมประเทศไทย ยังไม่มี SCORE2-OP (อายุ 70 ปีขึ้นไป)'}
+      tiersTitle={isEn ? 'Target Goals by Risk Tier (ESC/EAS 2025)' : 'เกณฑ์เป้าหมายตามความเสี่ยง (ESC/EAS 2025)'}
+      tiers={[
+        [isEn ? 'Very high (≥ 20%)' : 'สูงมาก (≥ 20%)', isEn ? '< 55 mg/dL (≥ 50% reduction)' : '< 55 mg/dL (ลด ≥ 50%)', 'rose'],
+        [isEn ? 'High (10% to < 20%)' : 'สูง (10 ถึง < 20%)', isEn ? '< 70 mg/dL (≥ 50% reduction)' : '< 70 mg/dL (ลด ≥ 50%)', 'orange'],
+        [isEn ? 'Moderate (2% to < 10%)' : 'ปานกลาง (2 ถึง < 10%)', '< 100 mg/dL', 'amber'],
+        [isEn ? 'Low (< 2%)' : 'ต่ำ (< 2%)', '< 116 mg/dL', 'emerald']
+      ]}
+      result={<ScoreResult isEn={isEn} dataAttr={{ 'data-score2-result': true }} invalid={r.invalid} invalidText={v.dm ? (isEn ? 'N/A: SCORE2 does not apply to people with diabetes (diabetes is set in another score)' : 'N/A: SCORE2 ใช้กับผู้ที่เป็นเบาหวานไม่ได้ (ตั้งค่าเบาหวานไว้จากคะแนนอื่น)') : null} risk={r.risk}
+        riskNote={isEn ? 'fatal and non-fatal CVD' : 'CVD ทั้งถึงและไม่ถึงแก่ชีวิต'} tone={band && band[0]} band={band && band[1]}
+        goals={band ? [[isEn ? 'Target LDL-C Goal:' : 'ระดับเป้าหมาย LDL-C:', band[2]], [isEn ? 'Required Reduction:' : 'ระดับการลดลงที่ต้องการ:', band[3]]] : []}
+        warning={v.region === 'moderate' || v.region === 'high' ? (isEn ? 'This region setting has not been checked against a published example' : 'ค่าปรับเทียบของภูมิภาคนี้ยังไม่ได้ตรวจกับตัวอย่างที่ตีพิมพ์') : null}
+        onCopy={copy} onSelectDrugTab={onSelectDrugTab}
+        source={<><SourceBadge id="esc" /><a href="https://doi.org/10.1093/eurheartj/ehab309" target="_blank" rel="noopener noreferrer" className="underline decoration-dotted">SCORE2 working group. Eur Heart J 2021;42:2439-2454</a></>} />}>
+      <ScoreChoice label={isEn ? 'Risk region' : 'ภูมิภาคความเสี่ยง'} value={v.region} onChange={(x) => set('region', x)} dataKey="data-score2-region" cols="grid-cols-2 sm:grid-cols-4"
+        options={[['low', isEn ? 'Low' : 'ต่ำ'], ['moderate', isEn ? 'Moderate' : 'ปานกลาง'], ['high', isEn ? 'High' : 'สูง'], ['veryhigh', isEn ? 'Very high' : 'สูงมาก']]} />
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <ScoreChoice label={isEn ? 'Diabetes' : 'เบาหวาน'} value={v.dm} onChange={(x) => set('dm', x)} options={[[false, isEn ? 'No' : 'ไม่ใช่ (No)'], [true, isEn ? 'Yes' : 'ใช่ (Yes)']]} />
+        <ScoreSlider label={isEn ? 'Age (years)' : 'อายุ (ปี)'} unit={isEn ? 'yrs' : 'ปี'} value={v.age} range={SCORE2_RANGES.age} onChange={(x) => set('age', x)} dataAttr={{ 'data-score2': 'age' }} />
+        <ScoreChoice label={isEn ? 'Sex' : 'เพศ'} value={v.sex} onChange={(x) => set('sex', x)} options={[['male', isEn ? 'Male' : 'ชาย (Male)'], ['female', isEn ? 'Female' : 'หญิง (Female)']]} />
+        <div className="sm:col-span-2"><ScoreSlider label={isEn ? 'Systolic Blood Pressure (SBP)' : 'ความดันโลหิตตัวบน (SBP)'} unit="mmHg" value={v.sbp} range={SCORE2_RANGES.sbp} onChange={(x) => set('sbp', x)} dataAttr={{ 'data-score2': 'sbp' }} /></div>
+        <ScoreSlider label="Total Cholesterol" unit="mg/dL" value={v.tc} range={SCORE2_RANGES.tc} onChange={(x) => set('tc', x)} dataAttr={{ 'data-score2': 'tc' }} />
+        <ScoreSlider label="HDL Cholesterol" unit="mg/dL" value={v.hdl} range={SCORE2_RANGES.hdl} onChange={(x) => set('hdl', x)} dataAttr={{ 'data-score2': 'hdl' }} />
+        <ScoreChoice label={isEn ? 'Current Smoking' : 'สูบบุหรี่ปัจจุบัน'} value={v.smoking} onChange={(x) => set('smoking', x)} options={[[false, isEn ? 'Non-smoker' : 'ไม่สูบ (No)'], [true, isEn ? 'Smoker' : 'สูบบุหรี่ (Yes)']]} />
+      </div>
+    </ScoreShell>
+  );
+}
+
+function PreventTab({ lang = 'th', onSelectDrugTab, onShowToast, patient: v, set }) {
+  const isEn = lang === 'en';
+  const r = calculatePrevent(v);
+  const NONE = isEn ? 'No goal from this score' : 'ไม่มีเป้าจากคะแนนนี้';
+  const BANDS = {
+    low: ['emerald', isEn ? 'Low (< 3%)' : 'ต่ำ (< 3%)', NONE, NONE],
+    borderline: ['amber', isEn ? 'Borderline (3% to < 5%)' : 'ก้ำกึ่ง (3 ถึง < 5%)', '< 100 mg/dL', '< 130 mg/dL'],
+    intermediate: ['orange', isEn ? 'Intermediate (5% to < 10%)' : 'ปานกลาง (5 ถึง < 10%)', '< 100 mg/dL', '< 130 mg/dL'],
+    high: ['rose', isEn ? 'High (≥ 10%)' : 'สูง (≥ 10%)', '< 70 mg/dL', '< 100 mg/dL']
+  };
+  const key = r.invalid ? null : preventBand(r.ten.ascvd);
+  const band = key && BANDS[key];
+  const yesNo = (k, label) => (
+    <ScoreChoice label={label} value={v[k]} onChange={(x) => set(k, x)} dataKey={`data-prevent-${k}`} options={[[false, isEn ? 'No' : 'ไม่ใช่ (No)'], [true, isEn ? 'Yes' : 'ใช่ (Yes)']]} />
+  );
+  const copy = () => {
+    navigator.clipboard.writeText(`PREVENT: 10-year ASCVD ${r.ten.ascvd}%, total CVD ${r.ten.cvd}%, ${band[1]}\nAge ${v.age}, ${v.sex}, SBP ${v.sbp}, TC ${v.tc}, HDL-C ${v.hdl} mg/dL, eGFR ${v.egfr}, diabetes: ${v.dm ? 'yes' : 'no'}, smoker: ${v.smoking ? 'yes' : 'no'}, BP medicine: ${v.bpTx ? 'yes' : 'no'}, statin: ${v.statin ? 'yes' : 'no'}\nTarget LDL-C ${band[2]} (ACC/AHA 2026)`);
+    onShowToast(isEn ? 'Assessment summary copied to clipboard' : 'คัดลอกสรุปผลการประเมินลงคลิปบอร์ดแล้ว');
+  };
+  return (
+    <ScoreShell isEn={isEn} banner="from-blue-700 to-indigo-800"
+      title={isEn ? 'PREVENT (USA)' : 'PREVENT (สหรัฐอเมริกา)'}
+      note={isEn ? 'Adults aged 30-79 without known cardiovascular disease. Developed in US adults; not validated for Thai patients.' : 'ผู้ใหญ่อายุ 30-79 ปีที่ยังไม่มีโรคหัวใจและหลอดเลือด พัฒนาจากประชากรสหรัฐอเมริกา ยังไม่ได้ตรวจสอบความแม่นยำในคนไทย'}
+      tiersTitle={isEn ? 'Target Goals by Risk Tier (ACC/AHA 2026)' : 'เกณฑ์เป้าหมายตามความเสี่ยง (ACC/AHA 2026)'}
+      tiers={[
+        [BANDS.high[1], '< 70 mg/dL', 'rose'],
+        [BANDS.intermediate[1], '< 100 mg/dL', 'orange'],
+        [BANDS.borderline[1], '< 100 mg/dL', 'amber'],
+        [BANDS.low[1], NONE, 'emerald']
+      ]}
+      result={<ScoreResult isEn={isEn} dataAttr={{ 'data-prevent-result': true }} invalid={r.invalid} risk={r.ten && r.ten.ascvd}
+        riskNote={isEn ? '10-year ASCVD risk' : 'ความเสี่ยง ASCVD ใน 10 ปี'} tone={band && band[0]} band={band && band[1]}
+        goals={band ? [[isEn ? 'Target LDL-C Goal:' : 'ระดับเป้าหมาย LDL-C:', band[2]], [isEn ? 'Target Non-HDL-C:' : 'เป้าหมาย Non-HDL-C:', band[3]]] : []}
+        extra={r.ten && (
+          <p className="mt-3 text-xs text-slate-600 dark:text-slate-400">
+            {isEn ? '10-year total CVD' : 'CVD ทั้งหมดใน 10 ปี'}: <strong>{r.ten.cvd}%</strong><br />
+            {r.thirty ? <>{isEn ? '30-year' : '30 ปี'}: ASCVD <strong>{r.thirty.ascvd}%</strong> · CVD <strong>{r.thirty.cvd}%</strong></> : (isEn ? '30-year: N/A above age 59' : '30 ปี: N/A เมื่ออายุเกิน 59 ปี')}
+          </p>
+        )}
+        onCopy={copy} onSelectDrugTab={onSelectDrugTab}
+        source={<><SourceBadge id="acc" /><a href="https://doi.org/10.1161/CIRCULATIONAHA.123.067626" target="_blank" rel="noopener noreferrer" className="underline decoration-dotted">Khan SS et al. Circulation 2024;149:430-449</a></>} />}>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <ScoreSlider label={isEn ? 'Age (years)' : 'อายุ (ปี)'} unit={isEn ? 'yrs' : 'ปี'} value={v.age} range={PREVENT_RANGES.age} onChange={(x) => set('age', x)} dataAttr={{ 'data-prevent': 'age' }} />
+        <ScoreChoice label={isEn ? 'Sex' : 'เพศ'} value={v.sex} onChange={(x) => set('sex', x)} options={[['male', isEn ? 'Male' : 'ชาย (Male)'], ['female', isEn ? 'Female' : 'หญิง (Female)']]} />
+        <div className="sm:col-span-2"><ScoreSlider label={isEn ? 'Systolic Blood Pressure (SBP)' : 'ความดันโลหิตตัวบน (SBP)'} unit="mmHg" value={v.sbp} range={PREVENT_RANGES.sbp} onChange={(x) => set('sbp', x)} dataAttr={{ 'data-prevent': 'sbp' }} /></div>
+        <ScoreSlider label="Total Cholesterol" unit="mg/dL" value={v.tc} range={PREVENT_RANGES.tc} onChange={(x) => set('tc', x)} dataAttr={{ 'data-prevent': 'tc' }} />
+        <ScoreSlider label="HDL Cholesterol" unit="mg/dL" value={v.hdl} range={PREVENT_RANGES.hdl} onChange={(x) => set('hdl', x)} dataAttr={{ 'data-prevent': 'hdl' }} />
+        <div className="sm:col-span-2"><ScoreSlider label="eGFR" unit="mL/min/1.73 m²" value={v.egfr} range={PREVENT_RANGES.egfr} onChange={(x) => set('egfr', x)} dataAttr={{ 'data-prevent': 'egfr' }} /></div>
+        {yesNo('dm', isEn ? 'Diabetes' : 'เบาหวาน')}
+        {yesNo('smoking', isEn ? 'Current smoker' : 'สูบบุหรี่ปัจจุบัน')}
+        {yesNo('bpTx', isEn ? 'On blood pressure medicine' : 'ได้ยาลดความดัน')}
+        {yesNo('statin', isEn ? 'On a statin' : 'ได้ statin')}
+      </div>
+    </ScoreShell>
+  );
+}
+
+function ThaiCvRiskCalculatorTab({ onSelectDrugTab, onShowToast, lang = 'th', t = DLD_TRANSLATIONS.th, patient, set }) {
   const isEn = lang === 'en';
   const [model, setModel] = useState('lab'); // 'lab' | 'nonLab' | 'waist'
-  const [age, setAge] = useState(55);
-  const [sex, setSex] = useState('male');
-  const [smoking, setSmoking] = useState(false);
-  const [dm, setDm] = useState(false);
-  const [sbp, setSbp] = useState(135);
-  const [tc, setTc] = useState(220);
-  const [hdl, setHdl] = useState(45);
+  const { age, sex, smoking, dm, sbp, tc, hdl } = patient;
+  const setAge = (x) => set('age', x), setSex = (x) => set('sex', x), setSmoking = (x) => set('smoking', x),
+    setDm = (x) => set('dm', x), setSbp = (x) => set('sbp', x), setTc = (x) => set('tc', x), setHdl = (x) => set('hdl', x);
+  // a value carried over from another score may be outside this calculator's range
+  const outOfRange = age < 30 || age > 70 || sbp < 70 || sbp > 220 || (model === 'lab' && (tc < 100 || tc > 400));
   const [waist, setWaist] = useState(88);
   const [height, setHeight] = useState(165);
 
@@ -3390,7 +3477,7 @@ function ThaiCvRiskCalculatorTab({ onSelectDrugTab, onShowToast, lang = 'th', t 
     });
   }, [age, sex, sbp, dm, smoking, tc, waist, height, model]);
 
-  const riskDisplay = calculatedRisk > 30 ? '> 30' : calculatedRisk; // official calculator shows "over 30"
+  const riskDisplay = outOfRange ? 'N/A' : calculatedRisk > 30 ? '> 30' : calculatedRisk; // official calculator shows "over 30"
 
   // Determine Risk Category based on calculated score + clinical overrides
   const riskCategory = useMemo(() => {
@@ -3440,7 +3527,7 @@ ${model === 'lab' ? `ผลเลือด: Total Cholesterol ${tc} mg/dL, HDL-C
 แนวทางการรักษาแนะนำ: ${riskCategory.treatment}
 อ้างอิง: Thai Dyslipidemia Guidelines (TAS/RCPT) & Rama Thai CV Risk Score`;
 
-    navigator.clipboard.writeText(text);
+    navigator.clipboard.writeText(outOfRange ? text.replace('N/A%', 'N/A') : text);
     onShowToast(isEn ? 'Assessment summary copied to clipboard' : 'คัดลอกสรุปผลการประเมินลงคลิปบอร์ดแล้ว');
   };
 
@@ -3837,6 +3924,11 @@ ${model === 'lab' ? `ผลเลือด: Total Cholesterol ${tc} mg/dL, HDL-C
         {/* Right Column: Calculated Results & Treatment Guidance (5 Cols) */}
         <div className="lg:col-span-5 space-y-4">
           {/* Main Risk Score Card */}
+          {outOfRange && !(hasAscvd || hasDmTargetOrgan || hasFh || hasSevereHyperchol || hasSevereCkd) ? (
+            <div data-thai-na className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-xs font-bold text-sm text-slate-700 dark:text-slate-300">
+              {isEn ? 'N/A: the Thai score covers age 30-70, SBP 70-220 and total cholesterol 100-400. Adjust the value to get a result.' : 'N/A: Thai CV Risk ใช้ได้ที่อายุ 30-70 ปี, SBP 70-220 และ total cholesterol 100-400 กรุณาปรับค่า'}
+            </div>
+          ) : (
           <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-xs">
             <div className="text-xs text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider mb-1">
               {isEn ? "10-Year Cardiovascular Risk Assessment" : "ผลการประเมิน 10-Year Cardiovascular Risk"}
@@ -3849,7 +3941,7 @@ ${model === 'lab' ? `ผลเลือด: Total Cholesterol ${tc} mg/dL, HDL-C
                 riskCategory.id === 'high' || riskCategory.id === 'ldl190' ? 'text-orange-500' :
                 riskCategory.id === 'moderate' ? 'text-amber-500' : 'text-emerald-600'
               }`}>
-                {riskDisplay}%
+                {riskDisplay}{outOfRange ? '' : '%'}
               </span>
               <span className="text-xs text-slate-400">{isEn ? "10-year risk of cardiovascular events & stroke" : "โอกาสเกิดโรคหัวใจและหลอดเลือดใน 10 ปี"}</span>
             </div>
@@ -3905,6 +3997,8 @@ ${model === 'lab' ? `ผลเลือด: Total Cholesterol ${tc} mg/dL, HDL-C
             </div>
           </div>
 
+          )}
+
           {/* Quick Risk Stratification Reference Card */}
           <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 text-xs space-y-2">
             <h4 className="font-bold text-slate-800 dark:text-slate-200">{isEn ? "Target Goals by Risk Tier (RCPT 2024)" : "เกณฑ์เป้าหมายตามความเสี่ยง (TAS 2024 / ESC)"}</h4>
@@ -3940,16 +4034,77 @@ function LdlSimulatorTab({ lang = 'th', drugs = [] }) {
   const isEn = lang === 'en';
   const [baseline, setBaseline] = useState(160);
   const [riskId, setRiskId] = useState('ascvd');
-  const fromList = simFromDrugs(drugs);
+  // starts from the drugs picked in the list; more can be added or removed here
+  const [mine, setMine] = useState(drugs);
+  const [tiers, setTiers] = useState({}); // dose tier chosen per drug
+  const [statinDrug, setStatinDrug] = useState(null); // the statin the user picked, if any
+  const fromList = simFromDrugs(mine, tiers, statinDrug);
   const [ids, setIds] = useState(() => (fromList.ids.length ? fromList.ids : ['statin_high']));
   const [gl, setGl] = useState('rcpt');
+  const [showSources, setShowSources] = useState(false); // the trial list under the picker
+  const [showDetails, setShowDetails] = useState(false);
+  // the pinned result bar appears while the full result is out of view
+  const resultRef = useRef(null);
+  const [resultSeen, setResultSeen] = useState(true);
+  useEffect(() => {
+    const el = resultRef.current;
+    if (!el || !window.IntersectionObserver) return undefined;
+    const io = new IntersectionObserver(([entry]) => setResultSeen(entry.isIntersecting), { threshold: 0.25 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [gl]);
   const pickGl = (id) => { setGl(id); setRiskId(simGroups(id)[0].id); };
   const base = Math.min(Math.max(Number(baseline) || 0, 1), 1000);
   const r = simulateLdl(base, ids, riskId, gl);
   // one statin intensity and one PCSK9-directed drug at a time
-  const toggle = (agent) => setIds(prev => prev.includes(agent.id)
-    ? prev.filter(id => id !== agent.id)
-    : [...prev.filter(id => LDL_AGENTS.find(a => a.id === id).group !== agent.group), agent.id]);
+  const toggle = (agent) => {
+    const tier = Object.keys(STATIN_TIER).find(k => STATIN_TIER[k] === agent.id);
+    const current = mine.find(x => x.id === fromList.statinId);
+    if (tier && current && statinTiers(current).includes(tier)) setTiers(prev => ({ ...prev, [current.id]: tier }));
+    setIds(prev => prev.includes(agent.id)
+      ? prev.filter(id => id !== agent.id)
+      : [...prev.filter(id => LDL_AGENTS.find(a => a.id === id).group !== agent.group), agent.id]);
+  };
+  const addable = DLD_DRUGS.filter(d => simFromDrugs([d]).ids.length && !mine.some(x => x.id === d.id));
+  const groupOf = (x) => LDL_AGENTS.find(a => a.id === x).group;
+  const addDrug = (id) => {
+    const drug = DLD_DRUGS.find(d => d.id === id);
+    if (!drug) return;
+    const added = simFromDrugs([drug]).ids.filter(x => !x.startsWith('statin'));
+    const next = [...mine, drug];
+    const all = simFromDrugs(next, tiers, statinDrug).ids;
+    const statin = all.find(x => x.startsWith('statin'));
+    // the first drug replaces the default; later ones replace only an agent of the same group
+    setIds(prev => (!mine.length ? all : [
+      ...(statin ? [statin] : prev.filter(x => x.startsWith('statin'))),
+      ...prev.filter(x => !x.startsWith('statin') && !added.some(y => groupOf(y) === groupOf(x))),
+      ...added
+    ]));
+    setMine(next);
+  };
+  // two listed drugs may carry a statin, but only one of them is counted
+  const statinRows = fromList.rows.filter(x => x.agents.some(a => a.startsWith('statin')));
+  const activeStatin = ids.find(a => a.startsWith('statin'));
+  const matching = statinRows.filter(x => x.agents.includes(activeStatin));
+  const counted = activeStatin ? (matching.find(x => x.drug.id === fromList.statinId) || matching[0]) : null;
+  const isCounted = ({ drug, agents }) => agents.length > 0 && agents.every(a => ids.includes(a))
+    && (!agents.some(a => a.startsWith('statin')) || (counted && counted.drug.id === drug.id));
+  const useDrug = ({ drug, agents }) => {
+    const groups = agents.map(groupOf);
+    setIds(prev => [...prev.filter(x => !groups.includes(groupOf(x))), ...agents]);
+    if (agents.some(a => a.startsWith('statin'))) setStatinDrug(drug.id);
+  };
+  const pickDose = (drug, tier) => {
+    setTiers(prev => ({ ...prev, [drug.id]: tier }));
+    useDrug({ drug, agents: simFromDrugs([drug], { [drug.id]: tier }).ids });
+  };
+  const removeDrug = (id) => {
+    const next = mine.filter(d => d.id !== id);
+    const pick = statinDrug === id ? null : statinDrug;
+    setStatinDrug(pick);
+    setMine(next);
+    setIds(simFromDrugs(next, tiers, pick).ids);
+  };
   const unknown = isEn ? 'Unknown' : 'ไม่ทราบ';
   const span = (v) => Math.round(v[0]) === Math.round(v[1]) ? String(Math.round(v[0])) : `${Math.round(v[0])}-${Math.round(v[1])}`;
   const pct = (v) => (v ? `−${span(v)}%` : unknown);
@@ -3958,6 +4113,10 @@ function LdlSimulatorTab({ lang = 'th', drugs = [] }) {
     ? pct(a.alone)
     : `${isEn ? 'on statin' : 'ร่วมกับ statin'} ${pct(a.on)} · ${isEn ? 'alone' : 'ยาเดี่ยว'} ${pct(a.alone)}`;
   const picked = LDL_AGENTS.filter(a => ids.includes(a.id));
+  // the guideline's average for this exact regimen, if its figure shows one
+  const avg = escAverage(ids);
+  const avgLdl = avg === null ? null : Math.round(base * (1 - avg / 100));
+  const avgMet = avg !== null && avgLdl < r.target && avg >= r.minPct;
   const noNumber = isEn ? 'Unknown (no trial numbers)' : 'ไม่ทราบ (ไม่มีตัวเลขจากการศึกษา)';
 
   const verdict = {
@@ -3976,27 +4135,87 @@ function LdlSimulatorTab({ lang = 'th', drugs = [] }) {
     </div>
   );
   const sources = (trials) => trials.map(t => (
-    <a key={t.text} href={`https://doi.org/${t.doi}`} target="_blank" rel="noopener noreferrer" className="block mt-0.5 text-[11px] text-slate-500 dark:text-slate-400 underline decoration-dotted break-words">{t.text}</a>
+    <div key={t.text} className="mt-1">
+      <a href={`https://doi.org/${t.doi}`} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-[11px] text-slate-500 dark:text-slate-400 underline decoration-dotted break-words">{t.text} ↗</a>
+    </div>
   ));
 
+  // no trial figure: the headline falls back to the guideline average, and says so
+  const useAvg = !r.projected && avg !== null;
+  const needsNearby = r.status === 'unknown' && avg === null;
+  const headline = useAvg
+    ? (avgMet ? (isEn ? '✓ Target reached on the ESC average (no trial figure)' : '✓ ถึงเป้าตามค่าเฉลี่ย ESC (ไม่มีตัวเลขจากการศึกษา)')
+      : (isEn ? 'Target not reached on the ESC average (no trial figure)' : 'ยังไม่ถึงเป้าตามค่าเฉลี่ย ESC (ไม่มีตัวเลขจากการศึกษา)'))
+    : verdict;
+  const headTone = useAvg ? 'bg-amber-50 border-amber-200 dark:bg-amber-950/40 dark:border-amber-900' : tone;
+  const headLdl = r.projected ? span(r.projected) : useAvg ? `~${avgLdl}` : unknown;
+  const headPct = r.kind === 'total' || r.kind === 'none' ? `${span(r.range)}%` : useAvg ? `~${avg}%` : unknown;
+  const drugRow = (row) => {
+    const { drug, agents } = row;
+    const used = isCounted(row);
+    const doses = statinTiers(drug);
+    return (
+      <div key={drug.id} className="flex items-start gap-1">
+        <div className="flex-1 min-w-0 flex flex-wrap items-center gap-1.5" data-sim-doses={drug.id}>
+          <button type="button" disabled={!agents.length} onClick={() => useDrug(row)} data-sim-drug={drug.id} data-counted={used}
+            className={`font-bold text-left text-slate-900 dark:text-white enabled:cursor-pointer ${used || !agents.length ? '' : 'opacity-60'}`}>
+            {drug.name}
+          </button>
+          {doses.length > 1 && doses.map(k => {
+            const on = used && agents.includes(STATIN_TIER[k]);
+            return (
+              <button key={k} type="button" onClick={() => pickDose(drug, k)} aria-pressed={on} data-sim-dose={k}
+                className={`px-1.5 py-0.5 rounded-md border text-[11px] font-bold cursor-pointer ${on ? 'bg-teal-600 border-teal-600 text-white' : 'border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300'}`}>
+                {formatDose(drug.intensityDosing[k], lang).replace(/\/(วัน|day)/g, '')}
+              </button>
+            );
+          })}
+          {!agents.length && <span className="w-full text-[11px] text-slate-500">{isEn ? 'Not in the simulator (no trial figure)' : 'ไม่มีในตัวจำลอง (ไม่มีตัวเลขจากการศึกษา)'}</span>}
+          {agents.length > 0 && !used && (
+            <span className="w-full text-[11px] font-bold text-amber-700 dark:text-amber-300">
+              {agents.some(a => a.startsWith('statin')) && counted ? (isEn ? 'Not counted · one statin at a time' : 'ไม่นับ · ใช้ Statin ได้ครั้งละหนึ่ง') : (isEn ? 'Not counted · tap to use' : 'ไม่นับ · แตะเพื่อใช้')}
+            </span>
+          )}
+        </div>
+        <button type="button" onClick={() => removeDrug(drug.id)} data-sim-remove={drug.id} aria-label={`${isEn ? 'Remove' : 'ลบ'} ${drug.name}`}
+          className="shrink-0 p-1 rounded-lg text-slate-400 hover:text-rose-600 cursor-pointer">
+          <XIcon className="w-3.5 h-3.5" />
+        </button>
+      </div>
+    );
+  };
+  const addSelect = (
+        <select value="" onChange={(e) => addDrug(e.target.value)} data-sim-add aria-label={isEn ? 'Add a drug' : 'เพิ่มยา'}
+          className="w-full px-3 py-2 rounded-xl border border-indigo-200 dark:border-indigo-800 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-bold cursor-pointer">
+          <option value="">{isEn ? '+ Add a drug' : '+ เพิ่มยา'}</option>
+          {[...new Set(addable.map(d => d.classId))].map(cls => (
+            <optgroup key={cls} label={CLASS_HEADINGS[cls] || 'Other'}>
+              {addable.filter(d => d.classId === cls).map(d => <option key={d.id} value={d.id}>{d.name}</option>)}
+            </optgroup>
+          ))}
+        </select>
+  );
+
   return (
-    <div className="max-w-3xl mx-auto space-y-4 text-xs">
-      <div className="flex flex-wrap items-center gap-1.5">
-        <span className="font-bold text-slate-700 dark:text-slate-300">{isEn ? 'Targets by' : 'เป้าหมายตาม'}</span>
+    <div className="max-w-5xl mx-auto space-y-4 text-xs">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end" data-sim-inputs>
+      <div className="sm:col-span-2 lg:col-span-5">
+        <span className="block font-bold text-slate-700 dark:text-slate-300 mb-1">{isEn ? 'Targets by' : 'เป้าหมายตาม'}</span>
+        <div className="flex flex-wrap items-center gap-1.5 lg:min-h-[2.6rem]">
         {GUIDELINES.map(g => (
           <button key={g.id} type="button" onClick={() => pickGl(g.id)} aria-pressed={g.id === gl} data-sim-gl={g.id}
             className={`px-3 py-1 rounded-full font-bold border cursor-pointer ${g.id === gl ? g.badge : 'bg-slate-100 text-slate-500 border-transparent dark:bg-slate-800 dark:text-slate-400'}`}>
             {g.name}
           </button>
         ))}
+        </div>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <label className="block">
+        <label className="block lg:col-span-3">
           <span className="block font-bold text-slate-700 dark:text-slate-300 mb-1">{isEn ? 'Baseline LDL-C before treatment (mg/dL)' : 'LDL-C เริ่มต้นก่อนรักษา (mg/dL)'}</span>
           <input type="number" inputMode="numeric" min="1" max="1000" value={baseline} onChange={(e) => setBaseline(e.target.value)}
             className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-base font-bold" />
         </label>
-        <label className="block">
+        <label className="block lg:col-span-4">
           <span className="block font-bold text-slate-700 dark:text-slate-300 mb-1">{isEn ? 'Risk group' : 'กลุ่มความเสี่ยง'}</span>
           <select value={riskId} onChange={(e) => setRiskId(e.target.value)}
             className="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-semibold">
@@ -4005,34 +4224,161 @@ function LdlSimulatorTab({ lang = 'th', drugs = [] }) {
         </label>
       </div>
 
-      {fromList.rows.length > 0 && (
-        <div data-sim-selected className="rounded-xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50/60 dark:bg-indigo-950/30 p-3 space-y-1.5">
-          <div className="font-bold text-slate-700 dark:text-slate-300">{isEn ? 'Your selected drugs (tap to simulate one alone)' : 'ยาที่เลือกไว้ (แตะเพื่อจำลองยาตัวเดียว)'}</div>
-          {fromList.rows.map(({ drug, agents }) => (
-            <button key={drug.id} type="button" disabled={!agents.length} onClick={() => setIds(agents)}
-              className="w-full flex flex-wrap justify-between gap-x-2 text-left rounded-lg px-2 py-1 enabled:cursor-pointer enabled:hover:bg-indigo-100 dark:enabled:hover:bg-indigo-950">
-              <span className="font-bold text-slate-900 dark:text-white">{drug.name}</span>
-              <span className="text-slate-600 dark:text-slate-400">LDL: {formatLdlEffect(drug.ldlEffect, lang)}</span>
-              {!agents.length && <span className="w-full text-[11px] text-slate-500">{isEn ? 'Not in the simulator (no trial figure)' : 'ไม่มีในตัวจำลอง (ไม่มีตัวเลขจากการศึกษา)'}</span>}
-            </button>
-          ))}
-          <div className="text-[11px] text-slate-500">{isEn ? 'A statin is simulated at its highest intensity; change it below.' : 'Statin จำลองที่ความแรงสูงสุดของยานั้น เปลี่ยนได้ด้านล่าง'}</div>
+      {/* One view. Phone: add, result, drugs, table. Computer: drugs on the left, result then table on the right. */}
+      <div className="flex flex-col gap-4 lg:grid lg:grid-cols-12 lg:items-start">
+      <div className="contents lg:block lg:col-span-7 lg:space-y-4">
+      {/* Add a drug sits under the view switch, as in the table view */}
+      <div className="order-1">{addSelect}</div>
+      <div data-sim-selected className="order-3 space-y-3">
+        <fieldset className="space-y-1.5" data-sim-group="statin">
+          <legend className="font-bold text-slate-700 dark:text-slate-300 mb-1">{isEn ? 'Statin (pick one)' : 'Statin (เลือกได้หนึ่ง)'}</legend>
+          <div className="grid grid-cols-3 gap-1.5">
+            {LDL_AGENTS.filter(a => a.group === 'statin').map(a => {
+              const on = ids.includes(a.id);
+              return (
+                <button key={a.id} type="button" onClick={() => toggle(a)} aria-pressed={on} aria-label={a.name} data-sim-agent={a.id}
+                  className={`rounded-xl border px-1 py-1.5 text-center cursor-pointer ${on ? 'bg-teal-50 border-teal-500 text-teal-800 dark:bg-teal-950/60 dark:text-teal-300' : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-teal-300'}`}>
+                  <span className="block font-bold">{a.name.replace('-intensity statin', '')}</span>
+                  <span className="block font-black">{own(a)}</span>
+                </button>
+              );
+            })}
+          </div>
+          {statinRows.length > 0 && (
+            <div className="rounded-xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50/60 dark:bg-indigo-950/30 p-2 space-y-1.5">
+              {statinRows.map(drugRow)}
+              {statinRows.length > 1 && (
+                <p data-sim-statin-note className="rounded-lg bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-200 px-2 py-1 text-[11px] font-bold">
+                  {counted
+                    ? (isEn ? `${statinRows.length} statins are listed. Only ${counted.drug.name} is counted. Tap another to switch.` : `มี Statin ${statinRows.length} ตัว นับเฉพาะ ${counted.drug.name} แตะตัวอื่นเพื่อสลับ`)
+                    : (isEn ? 'Only one statin can be counted. Tap one to use it.' : 'นับ Statin ได้ครั้งละหนึ่งตัว แตะเพื่อเลือก')}
+                </p>
+              )}
+                  </div>
+          )}
+        </fieldset>
+        <fieldset data-sim-group="other">
+          <legend className="font-bold text-slate-700 dark:text-slate-300 mb-1">{isEn ? 'Add-on drugs' : 'ยาเสริม'}</legend>
+          <div className="rounded-xl border border-slate-200 dark:border-slate-700 divide-y divide-slate-100 dark:divide-slate-800">
+            {LDL_AGENTS.filter(a => a.group !== 'statin').map(a => {
+              const on = ids.includes(a.id);
+              const named = fromList.rows.filter(x => x.agents.includes(a.id));
+              return (
+                <div key={a.id} onClick={() => toggle(a)} data-sim-card={a.id}
+                  className={`flex items-center gap-2 px-2.5 py-1.5 cursor-pointer first:rounded-t-xl last:rounded-b-xl ${on ? 'bg-teal-50 dark:bg-teal-950/50' : ''}`}>
+                  <input type="checkbox" checked={on} onChange={() => {}} onClick={(e) => { e.stopPropagation(); toggle(a); }} aria-label={a.name} data-sim-agent={a.id}
+                    className="w-4 h-4 shrink-0 accent-teal-600 cursor-pointer" />
+                  <div className="flex-1 min-w-0">
+                    <div className="font-bold text-slate-900 dark:text-white">{a.name.replace(/ \(.*\)$/, '')}</div>
+                    {named.map(({ drug }) => (
+                      <span key={drug.id} className="inline-flex items-center mr-1 rounded-full border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-800 dark:text-indigo-200 text-[11px] font-bold">
+                        <span className={a.name.startsWith(drug.name) ? 'sr-only' : 'pl-2 py-0.5'} data-sim-chip={drug.id}>{drug.name}</span>
+                        <button type="button" onClick={(e) => { e.stopPropagation(); removeDrug(drug.id); }} data-sim-remove={drug.id} aria-label={`${isEn ? 'Remove' : 'ลบ'} ${drug.name}`} className="px-1.5 py-0.5 cursor-pointer hover:text-rose-600">
+                          <XIcon className="w-3 h-3" />
+                        </button>
+                      </span>
+                    ))}
+                  </div>
+                  <div className="shrink-0 text-right text-[11px] text-slate-500 dark:text-slate-400 leading-tight">
+                    <div><span className="text-sm font-black text-teal-700 dark:text-teal-300">{pct(a.on)}</span> {isEn ? 'with statin' : 'ร่วม statin'}</div>
+                    <div>{isEn ? 'alone' : 'ยาเดี่ยว'} {pct(a.alone)}</div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </fieldset>
+        {fromList.rows.filter(x => !x.agents.length).map(drugRow)}
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-[11px] text-slate-500 flex-1 min-w-0">{statinRows.length > 0 && (isEn ? '% is the trial figure for the intensity, not for each dose.' : '% เป็นตัวเลขของระดับความแรง ไม่ใช่ของแต่ละขนาดยา')}</span>
+          <button type="button" onClick={() => setShowSources(v => !v)} aria-expanded={showSources} data-sim-sources
+            className="px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700 text-[11px] font-semibold text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+            {isEn ? 'Sources' : 'แหล่งอ้างอิง'} {showSources ? '▴' : '▾'}
+          </button>
         </div>
-      )}
+        {showSources && (
+          <div className="rounded-xl border border-slate-200 dark:border-slate-700 p-2.5 space-y-2" data-sim-source-list>
+            {LDL_AGENTS.map(a => (
+              <div key={a.id}>
+                <div className="font-bold text-slate-700 dark:text-slate-300">{a.name}</div>
+                {sources(a.trials)}
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
 
-      {/* Result */}
-      <div data-sim-result className={`rounded-2xl border p-4 ${tone}`}>
-        {picked.length > 1 && <div className="mb-2 text-center font-bold text-slate-700 dark:text-slate-300">{isEn ? 'Combination (trial figures only)' : 'สูตรร่วม (เฉพาะตัวเลขจากการศึกษา)'}</div>}
+      <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed order-4">
+        {isEn
+          ? 'Trial averages in the trial patients; response differs, so recheck lipids 4-12 weeks after any change. Combinations without a direct trial figure are shown as unknown.'
+          : 'เป็นค่าเฉลี่ยจากผู้ป่วยในการศึกษา ผู้ป่วยแต่ละรายตอบสนองต่างกัน ควรตรวจไขมันซ้ำ 4-12 สัปดาห์หลังปรับยา สูตรร่วมที่ไม่มีตัวเลขจากการศึกษาจะแสดงว่าไม่ทราบ'}
+      </p>
+      </div>
+      <div className="contents lg:block lg:col-span-5 lg:space-y-4">
+      {/* Result first: one headline; everything else is under Details */}
+      <div data-sim-result key={gl} ref={resultRef} className={`fluent-enter rounded-2xl border p-4 order-2 ${headTone}`}>
         <div className="grid grid-cols-3 gap-2 text-center">
-          {cell(isEn ? 'Projected LDL-C' : 'LDL-C ที่คาดว่าจะได้', r.projected ? span(r.projected) : unknown)}
-          {cell(isEn ? 'Lowering' : 'ลดลง', r.kind === 'total' || r.kind === 'none' ? `${span(r.range)}%` : unknown)}
+          {cell(isEn ? 'Projected LDL-C' : 'LDL-C ที่คาดว่าจะได้', headLdl)}
+          {cell(isEn ? 'Lowering' : 'ลดลง', headPct)}
           <div>
             {cell(isEn ? 'Target' : 'เป้าหมาย', `<${r.target}`)}
             {r.minPct > 0 && <div className="text-[10px] text-slate-500">{isEn ? `and ≥ ${r.minPct}% lowering` : `และลด ≥ ${r.minPct}%`}</div>}
             <SourceBadge id={gl} />
           </div>
         </div>
-        <p className="mt-2 text-center font-bold text-slate-900 dark:text-white">{verdict}</p>
+        {(() => {
+          const top = Math.max(base, r.target, 1);
+          const at = (v) => `${Math.max(0, Math.min(100, (v / top) * 100))}%`;
+          const range = r.projected || (useAvg ? [avgLdl, avgLdl] : null);
+          return (
+            <div className="mt-3" data-sim-chart role="img" aria-label={`LDL-C ${base} → ${headLdl}, ${isEn ? 'target' : 'เป้า'} <${r.target}`}>
+              <div className="relative h-5 rounded-md bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                {range && <div className={`absolute inset-y-0 left-0 ${useAvg ? 'bg-amber-500' : 'bg-teal-600'}`} style={{ width: at(range[0]) }} />}
+                {range && range[1] > range[0] && <div className="absolute inset-y-0 bg-teal-400/70" style={{ left: at(range[0]), width: `calc(${at(range[1])} - ${at(range[0])})` }} />}
+                <div className="absolute inset-y-0 w-0.5 bg-rose-600 dark:bg-rose-400" style={{ left: at(r.target) }} data-sim-target-line />
+              </div>
+              <div className="flex justify-between gap-2 mt-1 text-[10px] font-bold text-slate-600 dark:text-slate-400">
+                <span>{isEn ? 'Projected' : 'คาดว่า'} {headLdl}</span>
+                <span className="text-rose-700 dark:text-rose-400">│ {isEn ? 'Target' : 'เป้า'} {r.target}</span>
+                <span>{isEn ? 'Start' : 'เริ่มต้น'} {base}</span>
+              </div>
+            </div>
+          );
+        })()}
+        <p className="mt-2 text-center font-bold text-slate-900 dark:text-white">{headline}</p>
+        <div className="text-center mt-2">
+          <button type="button" onClick={() => setShowDetails(v => !v)} aria-expanded={showDetails} data-sim-details
+            className="px-3 py-1 rounded-lg border border-slate-300 dark:border-slate-600 font-bold text-slate-600 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-800 cursor-pointer">
+            {isEn ? 'Details' : 'รายละเอียด'} {showDetails ? '▴' : '▾'}
+          </button>
+        </div>
+        {showDetails && (
+          <div>
+            {picked.length > 1 && <div className="mt-2 text-center font-bold text-slate-700 dark:text-slate-300">{isEn ? 'Combination (trial figures only)' : 'สูตรร่วม (เฉพาะตัวเลขจากการศึกษา)'}</div>}
+        {picked.length > 1 && <div className="text-center">{sources(r.trials)}</div>}
+        {avg !== null && (
+          <div data-sim-esc className="mt-3 rounded-xl border border-amber-200 dark:border-amber-900 bg-amber-50 dark:bg-amber-950/30 p-3 text-center space-y-1">
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              <SourceBadge id="esc" />
+              <span className="font-bold text-slate-700 dark:text-slate-300">{isEn ? 'Guideline average for this regimen' : 'ค่าเฉลี่ยจากแนวทางสำหรับสูตรนี้'}</span>
+            </div>
+            <div className="text-base font-black text-slate-900 dark:text-white">~{avg}% → LDL-C ~{avgLdl} mg/dL</div>
+            <div className="font-semibold text-slate-700 dark:text-slate-300">
+              {avgMet ? (isEn ? `Would reach the target below ${r.target}` : `คาดว่าถึงเป้า < ${r.target}`) : (isEn ? `Would not reach the target below ${r.target}` : `คาดว่ายังไม่ถึงเป้า < ${r.target}`)}
+              {r.minPct > 0 && (isEn ? ` and ≥ ${r.minPct}%` : ` และลด ≥ ${r.minPct}%`)}
+            </div>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">{isEn ? 'An approximate average from Figure 2, from untreated LDL-C. Individual response varies; recheck lipids in 4-6 weeks.' : 'ค่าเฉลี่ยโดยประมาณจาก Figure 2 เทียบกับ LDL-C ก่อนรักษา แต่ละรายตอบสนองต่างกัน ควรตรวจไขมันซ้ำใน 4-6 สัปดาห์'}</p>
+          </div>
+        )}
+        {picked.length > 0 && (
+          <ul data-sim-separate className="mt-3 pt-2 border-t border-slate-200 dark:border-slate-700 space-y-0.5 text-slate-700 dark:text-slate-300">
+            {picked.map(a => <li key={a.id} className="flex flex-wrap justify-between gap-x-2"><span>{a.name}</span><span className="font-bold">{own(a)}</span></li>)}
+          </ul>
+        )}
+          </div>
+        )}
+        {(showDetails || needsNearby) && (
+          <div>
         {r.kind === 'addon' && (
           <p data-sim-addon className="mt-1 text-center text-slate-700 dark:text-slate-300">
             {isEn
@@ -4040,38 +4386,151 @@ function LdlSimulatorTab({ lang = 'th', drugs = [] }) {
               : `ตัวเลขจากการศึกษา: ลดเพิ่มอีก ${span(r.range)}% จากยาที่ใช้อยู่ ไม่มีตัวเลขผลรวมจาก LDL-C ก่อนรักษา`}
           </p>
         )}
-        {picked.length > 1 && <div className="text-center">{sources(r.trials)}</div>}
-        {picked.length > 0 && (
-          <ul data-sim-separate className="mt-3 pt-2 border-t border-slate-200 dark:border-slate-700 space-y-0.5 text-slate-700 dark:text-slate-300">
-            {picked.map(a => <li key={a.id} className="flex flex-wrap justify-between gap-x-2"><span>{a.name}</span><span className="font-bold">{own(a)}</span></li>)}
-          </ul>
+        {ldlNearby(ids).length > 0 && (
+          <div data-sim-nearby className="mt-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-3 space-y-2">
+            <p className="font-bold text-slate-800 dark:text-slate-200">{isEn ? 'No trial figure for this selection. Related combinations that have one:' : 'ไม่มีตัวเลขของสูตรที่เลือก สูตรใกล้เคียงที่มีผลการศึกษา:'}</p>
+            {ldlNearby(ids).map(c => {
+              const nameOf = (id) => LDL_AGENTS.find(x => x.id === id).name;
+              const statins = c.statin === 'any' ? (isEn ? 'Any statin' : 'Statin ใดก็ได้')
+                : c.statin.length === 3 ? (isEn ? 'Any statin' : 'Statin ใดก็ได้')
+                : c.statin.map(id => nameOf(id).replace('-intensity statin', '')).join(' / ') + '-intensity statin';
+              return (
+                <div key={c.statin + c.add.join()} className="border-t border-slate-100 dark:border-slate-800 pt-2">
+                  <div className="flex flex-wrap justify-between gap-x-2">
+                    <span className="font-semibold text-slate-900 dark:text-white">{[statins, ...c.add.map(nameOf)].join(' + ')}</span>
+                    <span className="font-black text-teal-700 dark:text-teal-300">{c.kind === 'total' ? (isEn ? 'total' : 'รวม') : (isEn ? 'further' : 'ลดเพิ่ม')} −{span(c.range)}%</span>
+                  </div>
+                  {sources(c.trials)}
+                </div>
+              );
+            })}
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">{isEn ? 'These are different regimens from yours. "Total" is from untreated LDL-C; "further" is on top of the statin.' : 'เป็นสูตรที่ต่างจากที่เลือก "รวม" คือเทียบกับ LDL-C ก่อนรักษา "ลดเพิ่ม" คือลดเพิ่มจาก statin ที่ใช้อยู่'}</p>
+          </div>
+        )}
+          </div>
         )}
       </div>
-
-      {/* Drug picker with each drug's own figures and trials */}
-      <div className="space-y-1.5">
-        {LDL_AGENTS.map(a => {
-          const on = ids.includes(a.id);
-          return (
-            <div key={a.id} className={`rounded-xl border p-2.5 ${on ? 'bg-teal-50 border-teal-300 dark:bg-teal-950/50 dark:border-teal-800' : 'bg-white border-slate-200 dark:bg-slate-900 dark:border-slate-700'}`}>
-              <button type="button" onClick={() => toggle(a)} aria-pressed={on} data-sim-agent={a.id} className="w-full flex flex-wrap items-center justify-between gap-x-2 text-left cursor-pointer">
-                <span className="font-bold text-sm text-slate-900 dark:text-white">{on ? '✓ ' : '+ '}{a.name}</span>
-                <span className="font-black text-teal-700 dark:text-teal-300">{own(a)}</span>
-              </button>
-              {sources(a.trials)}
-            </div>
-          );
-        })}
+      <div className="order-5">
+        <h3 className="text-sm font-extrabold text-slate-900 dark:text-white mb-1">{isEn ? 'Regimen table' : 'ตารางสูตรยา'}</h3>
+        <LdlComboTable isEn={isEn} base={base} ids={ids} onPick={setIds} />
       </div>
+      </div>
+      {!resultSeen && (
+        <div data-sim-bar aria-live="polite" className="order-6 lg:col-span-12 sticky -bottom-4 sm:-bottom-5 z-10 rounded-xl bg-white dark:bg-slate-900 shadow-2xl">
+          <div className={`rounded-xl border px-3 py-2 ${headTone}`}>
+          <div className="flex items-center justify-between gap-2 font-bold text-slate-900 dark:text-white">
+            <span>LDL-C <span className="text-lg font-black">{headLdl}</span></span>
+            <span>{headPct}</span>
+            <span>{isEn ? 'Target' : 'เป้า'} &lt;{r.target}</span>
+          </div>
+          <div className="text-[11px] font-semibold text-slate-700 dark:text-slate-300 text-center">{headline}</div>
+          </div>
+        </div>
+      )}
+      </div>
+    </div>
+  );
+}
 
-      <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-        {isEn
-          ? 'Trial averages in the trial patients; response differs, so recheck lipids 4-12 weeks after any change. Combinations without a direct trial figure are shown as unknown. Targets follow RCPT 2024.'
-          : 'เป็นค่าเฉลี่ยจากผู้ป่วยในการศึกษา ผู้ป่วยแต่ละรายตอบสนองต่างกัน ควรตรวจไขมันซ้ำ 4-12 สัปดาห์หลังปรับยา สูตรร่วมที่ไม่มีตัวเลขจากการศึกษาจะแสดงว่าไม่ทราบ เป้าหมายตาม RCPT 2024'}
+// Every regimen with a trial figure or an ESC/EAS average, side by side. Tapping a row loads it in the simulator.
+const COMBO_ROWS = [...new Set([...Object.keys(ESC_AVERAGE), 'statin_low', 'inclisiran', 'ezetimibe,statin_low', 'ezetimibe,statin_mod',
+  'bempedoic,statin_mod', 'pcsk9_mab,statin_mod', 'inclisiran,statin_mod', 'inclisiran,statin_high'])].map(k => k.split(','));
+const COMBO_SHORT = { statin_low: 'Low statin', statin_mod: 'Moderate statin', statin_high: 'High statin', ezetimibe: 'Ezetimibe', bempedoic: 'Bempedoic acid', pcsk9_mab: 'PCSK9 mAb', inclisiran: 'Inclisiran' };
+const COMBO_ORDER = Object.keys(COMBO_SHORT);
+
+function LdlComboTable({ isEn, base, ids, onPick }) {
+  const [open, setOpen] = useState(false); // the other regimens stay folded until asked for
+  const current = [...ids].sort().join();
+  const hasRow = COMBO_ROWS.some(r => [...r].sort().join() === current);
+  const span = (v) => (Math.round(v[0]) === Math.round(v[1]) ? Math.round(v[0]) : `${Math.round(v[0])}-${Math.round(v[1])}`);
+  const order = (list) => [...list].sort((a, b) => COMBO_ORDER.indexOf(a) - COMBO_ORDER.indexOf(b));
+  const rank = (list) => order(list).map(x => COMBO_ORDER.indexOf(x)).join('');
+  const groups = [[isEn ? 'One drug' : 'ยาเดี่ยว', 1], [isEn ? 'Two drugs' : 'ยา 2 ชนิด', 2], [isEn ? 'Three or four drugs' : 'ยา 3-4 ชนิด', 3]];
+  const LINE = 'border border-slate-300 dark:border-slate-600 px-1.5 py-1.5';
+  return (
+    <div className="fluent-enter space-y-2">
+      {current && !hasRow && <p data-sim-norow className="font-bold text-amber-800 dark:text-amber-300">{isEn ? 'No row in this table matches your selection.' : 'ไม่มีแถวที่ตรงกับยาที่เลือก'}</p>}
+      {open && (
+        <button type="button" onClick={() => setOpen(false)} data-sim-less
+          className="w-full py-2 rounded-xl border border-slate-200 dark:border-slate-700 font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+          {isEn ? 'Hide other regimens ▴' : 'ซ่อนสูตรอื่น ▴'}
+        </button>
+      )}
+      <table className={`w-full table-fixed border-collapse ${hasRow || open ? '' : 'hidden'}`} data-sim-table>
+        <thead>
+          <tr className="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+            <th className={`${LINE} text-left w-[46%]`}>{isEn ? 'Regimen' : 'สูตรยา'}</th>
+            <th className={`${LINE} text-left`}>{isEn ? 'Trial figure' : 'จากการศึกษา'}</th>
+            <th className={`${LINE} text-left`}>{isEn ? 'ESC/EAS average' : 'ค่าเฉลี่ย ESC/EAS'}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {hasRow && (() => {
+            const r = COMBO_ROWS.find(x => [...x].sort().join() === current);
+            const fig = ldlFigure(r), avg = escAverage(r);
+            return (
+              <tr data-sim-mine className="align-top bg-teal-100 dark:bg-teal-900/60 outline outline-2 -outline-offset-2 outline-teal-500">
+                <td className={`${LINE} break-words font-bold text-slate-900 dark:text-white`}>
+                  <div className="text-[10px] text-teal-800 dark:text-teal-300">✓ {isEn ? 'Your selection' : 'ที่เลือกอยู่'}</div>
+                  {order(r).map(x => COMBO_SHORT[x]).join(' + ')}
+                </td>
+                <td className={`${LINE} text-sm font-black text-slate-900 dark:text-white`}>{fig.kind === 'total' || fig.kind === 'addon' ? `−${span(fig.range)}%` : (isEn ? 'no trial' : 'ไม่มี')}
+                  {fig.kind === 'addon' && <div className="text-[10px] font-normal">{isEn ? 'further, on statin' : 'ลดเพิ่มจาก statin'}</div>}</td>
+                <td className={`${LINE} text-sm font-black text-slate-900 dark:text-white`}>{avg !== null ? `~${avg}%` : (isEn ? 'not shown' : 'ไม่มี')}
+                  {avg !== null && <div className="text-[10px] font-normal">LDL ~{Math.round(base * (1 - avg / 100))}</div>}</td>
+              </tr>
+            );
+          })()}
+          {open && groups.map(([title, size]) => (
+            <React.Fragment key={size}>
+              <tr><th colSpan={3} className="pt-3 pb-1 text-left text-sm font-extrabold text-slate-900 dark:text-white">{title}</th></tr>
+              {COMBO_ROWS.filter(r => Math.min(r.length, 3) === size).sort((a, b) => a.length - b.length || rank(a).localeCompare(rank(b))).map(r => {
+                const fig = ldlFigure(r);
+                const avg = escAverage(r);
+                const on = [...r].sort().join() === current;
+                return (
+                  <tr key={r.join()} onClick={() => onPick(r)} data-sim-row={r.join()} data-on={on}
+                    className={`align-top cursor-pointer ${on ? 'bg-teal-100 dark:bg-teal-900/60 outline outline-2 -outline-offset-2 outline-teal-500' : 'hover:bg-slate-50 dark:hover:bg-slate-800/50'}`}>
+                    <td className={`${LINE} break-words`}>
+                      <button type="button" className="text-left font-bold text-slate-900 dark:text-white cursor-pointer">{order(r).map(x => COMBO_SHORT[x]).join(' + ')}</button>
+                      {on && <div className="mt-0.5 text-[10px] font-bold text-teal-800 dark:text-teal-300">✓ {isEn ? 'Your selection' : 'ที่เลือกอยู่'}</div>}
+                    </td>
+                    <td className={`${LINE} bg-teal-50/50 dark:bg-teal-950/20`}>
+                      {fig.kind === 'total' || fig.kind === 'addon' ? (
+                        <>
+                          <div className="text-sm font-black text-slate-900 dark:text-white">−{span(fig.range)}%</div>
+                          {fig.kind === 'addon' && <div className="text-[10px] text-slate-600 dark:text-slate-400">{isEn ? 'further, on statin' : 'ลดเพิ่มจาก statin'}</div>}
+                        </>
+                      ) : <span className="text-[11px] text-slate-400">{isEn ? 'no trial' : 'ไม่มี'}</span>}
+                    </td>
+                    <td className={`${LINE} bg-amber-50/70 dark:bg-amber-950/20`}>
+                      {avg !== null ? (
+                        <>
+                          <div className="text-sm font-black text-slate-900 dark:text-white">~{avg}%</div>
+                          <div className="text-[10px] text-slate-600 dark:text-slate-400">LDL ~{Math.round(base * (1 - avg / 100))}</div>
+                        </>
+                      ) : <span className="text-[11px] text-slate-400">{isEn ? 'not shown' : 'ไม่มี'}</span>}
+                    </td>
+                  </tr>
+                );
+              })}
+            </React.Fragment>
+          ))}
+        </tbody>
+      </table>
+      <button type="button" onClick={() => setOpen(v => !v)} aria-expanded={open} data-sim-more
+        className="w-full py-2 rounded-xl border border-slate-200 dark:border-slate-700 font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+        {open ? (isEn ? 'Hide other regimens ▴' : 'ซ่อนสูตรอื่น ▴') : (isEn ? `Show all ${COMBO_ROWS.length} regimens ▾` : `ดูสูตรยาทั้งหมด ${COMBO_ROWS.length} สูตร ▾`)}
+      </button>
+      <p className="text-[11px] text-slate-500 dark:text-slate-400">
+        {isEn ? `Trial figures are from individual studies; "further" is on top of a statin. ESC/EAS averages are from Figure 2 of the 2025 focused update; LDL is estimated from your baseline of ${base} mg/dL. Tap a row to select it.`
+          : `ตัวเลขจากการศึกษาแต่ละฉบับ "ลดเพิ่ม" คือเพิ่มจาก statin ค่าเฉลี่ย ESC/EAS จาก Figure 2 ของ 2025 focused update LDL ประมาณจากค่าเริ่มต้น ${base} mg/dL แตะแถวเพื่อเลือกสูตรนั้น`}
       </p>
     </div>
   );
 }
+
+
 
 // ==========================================
 // GUIDELINE COMPARISON
@@ -4084,9 +4543,82 @@ function SourceBadge({ id }) {
 function GuidelineCompareTab({ lang = 'th' }) {
   const isEn = lang === 'en';
   const [topicId, setTopicId] = useState('ldl');
+  const [view, setView] = useState('table');
   const topic = COMPARE_TOPICS.find(x => x.id === topicId);
+  const switcher = (
+    <div className="inline-flex p-0.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800">
+      {[['text', isEn ? 'Text' : 'ข้อความ'], ['table', isEn ? 'Table' : 'ตาราง']].map(([id, label]) => (
+        <button key={id} type="button" onClick={() => setView(id)} aria-pressed={view === id} data-cmp-view={id}
+          className={`px-3 py-1 rounded-lg font-bold cursor-pointer ${view === id ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-2xs' : 'text-slate-500 dark:text-slate-400'}`}>
+          {label}
+        </button>
+      ))}
+    </div>
+  );
+  if (view === 'table') {
+    const TINT = { rcpt: 'bg-emerald-50/70 dark:bg-emerald-950/20', esc: 'bg-amber-50/70 dark:bg-amber-950/20', acc: 'bg-blue-50/70 dark:bg-blue-950/20' };
+    const jump = (id) => document.querySelector(`[data-cmp-section="${id}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return (
+      <div key="table" className="fluent-enter max-w-3xl mx-auto space-y-3 text-xs">
+        <div className="flex flex-wrap items-center gap-2">
+          {switcher}
+          <div className="flex flex-wrap gap-1.5">
+            {COMPARE_TABLE.map(sec => (
+              <button key={sec.id} type="button" onClick={() => jump(sec.id)} data-cmp-jump={sec.id}
+                className="px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700 text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+                {(isEn ? sec.en : sec.th).replace(' (mg/dL)', '')}
+              </button>
+            ))}
+          </div>
+        </div>
+        <table className="w-full table-fixed border-collapse" data-cmp-table>
+          <thead>
+            <tr>
+              {GUIDELINES.map(g => <th key={g.id} className="sticky -top-4 sm:-top-5 z-10 bg-white dark:bg-slate-900 p-1 py-2 align-bottom text-left border-b-2 border-slate-300 dark:border-slate-600"><SourceBadge id={g.id} /></th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {COMPARE_TABLE.map(sec => (
+              <React.Fragment key={sec.id}>
+                <tr><th colSpan={3} data-cmp-section={sec.id} className="scroll-mt-10 pt-4 pb-1.5 text-left text-sm font-extrabold text-slate-900 dark:text-white">{isEn ? sec.en : sec.th}</th></tr>
+                {sec.rows.map(row => (
+                  <React.Fragment key={row.en}>
+                    <tr><th colSpan={3} className="border border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-800 px-1.5 py-1 text-left font-bold text-slate-700 dark:text-slate-200">{isEn ? row.en : row.th}</th></tr>
+                    <tr className="align-top">
+                      {row.cells.map((c, i) => {
+                        const gid = GUIDELINES[i].id;
+                        const [value, note] = c ? (isEn ? c.en : c.th) : [];
+                        return (
+                          <td key={gid} className={`border border-slate-300 dark:border-slate-600 px-1.5 py-1.5 break-words leading-snug ${TINT[gid]} ${c && c.strict ? 'ring-2 ring-inset ring-rose-400 dark:ring-rose-500' : ''}`}>
+                            {c ? (
+                              <>
+                                <div className="text-sm sm:text-base font-black text-slate-900 dark:text-white">{value}</div>
+                                {note && <div className="text-[11px] text-slate-600 dark:text-slate-400">{note}</div>}
+                                <div className="flex flex-wrap gap-1 mt-1">
+                                  {c.grade && <span className="px-1 rounded border border-slate-300 dark:border-slate-600 text-[10px] font-bold text-slate-500 dark:text-slate-400 whitespace-nowrap">{c.grade}</span>}
+                                  {c.strict && <span className="px-1 rounded bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 text-[10px] font-bold">{isEn ? 'Strictest' : 'เข้มสุด'}</span>}
+                                </div>
+                              </>
+                            ) : <span className="text-[11px] text-slate-400 dark:text-slate-500">{isEn ? 'not listed' : 'ไม่มีในสรุป'}</span>}
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  </React.Fragment>
+                ))}
+              </React.Fragment>
+            ))}
+          </tbody>
+        </table>
+        <p className="text-[11px] text-slate-500 dark:text-slate-400">
+          {isEn ? '"Not listed" = not in this app\'s summary; it does not mean the guideline says nothing. Each guideline defines its risk groups differently, so "Strictest" is marked only where they cover the same patients. COR = ACC/AHA class of recommendation.' : '"ไม่มีในสรุป" = ไม่มีในสรุปของแอปนี้ ไม่ได้แปลว่าแนวทางไม่ได้กล่าวถึง แต่ละแนวทางแบ่งกลุ่มเสี่ยงต่างกัน จึงทำเครื่องหมาย "เข้มสุด" เฉพาะแถวที่ครอบคลุมผู้ป่วยกลุ่มเดียวกัน COR = class ของ ACC/AHA'}
+        </p>
+      </div>
+    );
+  }
   return (
     <div className="max-w-3xl mx-auto space-y-3 text-xs">
+      {switcher}
       <div className="flex flex-wrap gap-1.5">
         {COMPARE_TOPICS.map(x => (
           <button key={x.id} type="button" onClick={() => setTopicId(x.id)} aria-pressed={x.id === topicId} data-cmp-topic={x.id}
@@ -4095,6 +4627,7 @@ function GuidelineCompareTab({ lang = 'th' }) {
           </button>
         ))}
       </div>
+      <div key={topicId} className="fluent-enter space-y-3">
       {GUIDELINES.map(g => {
         const rows = topic.rows[g.id];
         return (
@@ -4111,6 +4644,7 @@ function GuidelineCompareTab({ lang = 'th' }) {
           </section>
         );
       })}
+      </div>
     </div>
   );
 }
@@ -4173,7 +4707,7 @@ function TreatmentWizardTab({ onOpenDrugDetail, lang = 'th', t = DLD_TRANSLATION
 
       {/* STEP 1: Emergency & High Risk Screen */}
       {currentStep === 1 && (
-        <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-4 animate-in fade-in">
+        <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-4 fluent-enter">
           <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center space-x-2">
             <span className="w-6 h-6 rounded-full bg-teal-100 text-teal-700 dark:bg-teal-900 dark:text-teal-300 inline-flex items-center justify-center text-xs font-bold">1</span>
             <span>{isEn ? "Step 1: Emergency Screening & High-Risk Red Flags" : "ตรวจสอบภาวะฉุกเฉินหรือความผิดปกติระดับวิกฤต (Red Flags)"}</span>
@@ -4316,7 +4850,7 @@ function TreatmentWizardTab({ onOpenDrugDetail, lang = 'th', t = DLD_TRANSLATION
 
       {/* STEP 2: Baseline Labs & Constraints */}
       {currentStep === 2 && (
-        <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-5 animate-in fade-in">
+        <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-5 fluent-enter">
           <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center space-x-2">
             <span className="w-6 h-6 rounded-full bg-teal-100 text-teal-700 dark:bg-teal-900 dark:text-teal-300 inline-flex items-center justify-center text-xs font-bold">2</span>
             <span>{isEn ? "Step 2: Baseline LDL-C & Organ Safety Assessment" : "ระบุระดับ LDL ปัจจุบันและการทำงานของไต"}</span>
@@ -4434,7 +4968,7 @@ function TreatmentWizardTab({ onOpenDrugDetail, lang = 'th', t = DLD_TRANSLATION
 
       {/* STEP 3: Recommended Regimen */}
       {currentStep === 3 && (
-        <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-5 animate-in fade-in">
+        <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-5 fluent-enter">
           <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
             <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center space-x-2">
               <span className="w-6 h-6 rounded-full bg-teal-600 text-white inline-flex items-center justify-center text-xs font-bold">3</span>
@@ -4653,7 +5187,7 @@ function FollowupMonitoringTab({ lang = 'th', t = DLD_TRANSLATIONS.th }) {
 
       {/* SECTION 1: SAMS PROTOCOL */}
       {activeSection === 'sams' && (
-        <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-5 animate-in fade-in">
+        <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-5 fluent-enter">
           <div>
             <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center space-x-2">
               <ShieldAlertIcon className="w-5 h-5 text-amber-500" />
@@ -4697,7 +5231,7 @@ function FollowupMonitoringTab({ lang = 'th', t = DLD_TRANSLATIONS.th }) {
 
       {/* SECTION 2: TIMELINE */}
       {activeSection === 'timeline' && (
-        <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-5 animate-in fade-in">
+        <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-5 fluent-enter">
           <div>
             <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center space-x-2">
               <ActivityIcon className="w-5 h-5 text-teal-600" />
@@ -4730,7 +5264,7 @@ function FollowupMonitoringTab({ lang = 'th', t = DLD_TRANSLATIONS.th }) {
 
       {/* SECTION 3: ESCALATION & RULE OF 6% */}
       {activeSection === 'escalation' && (
-        <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-5 animate-in fade-in">
+        <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-5 fluent-enter">
           <div>
             <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center space-x-2">
               <ArrowUpDownIcon className="w-5 h-5 text-teal-600" />
@@ -4780,7 +5314,7 @@ function FollowupMonitoringTab({ lang = 'th', t = DLD_TRANSLATIONS.th }) {
 
       {/* SECTION 4: DRUG INTERACTIONS */}
       {activeSection === 'interactions' && (
-        <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-5 animate-in fade-in">
+        <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-5 fluent-enter">
           <div>
             <h3 className="text-base font-bold text-rose-600 dark:text-rose-400 flex items-center space-x-2">
               <AlertTriangleIcon className="w-5 h-5" />
@@ -4896,6 +5430,10 @@ function LegendModal({ t, lang = 'th', onClose }) {
 
         {/* Scrollable Body */}
         <div className="p-3 sm:p-5 flex-grow overflow-y-auto space-y-3.5 bg-white dark:bg-slate-900 text-xs">
+          {section(isTh ? 'โรคไตบนการ์ดยา' : 'Kidney notes on drug cards',
+            <p className="text-slate-600 dark:text-slate-300 font-medium leading-snug">{isTh ? 'การ์ดที่ไม่มีกล่องเตือนเรื่องไต หมายถึงไม่ต้องปรับขนาดยาในโรคไต' : 'A card with no kidney warning box means no renal dose adjustment is needed.'}</p>
+          )}
+
           {/* Regulatory Approval Section */}
           {section(t.legendReg, <>
             {row(
@@ -4991,7 +5529,7 @@ function DrugCompareModal({ compareList, onClose, onRemove, onClear, onOpenDetai
   const isEn = lang === 'en';
   return (
     <div className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 animate-in fade-in">
-      <div className="bg-white dark:bg-slate-900 w-full max-w-6xl max-h-[92vh] rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden">
+      <div className="bg-white dark:bg-slate-900 w-full max-w-6xl h-[92vh] rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden">
         {/* Modal Header */}
         <div className="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0">
           <div>
@@ -5204,7 +5742,7 @@ function DrugDetailModal({ drug, onClose, isComparing, onToggleCompare, lang = '
 
   return (
     <div className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 animate-in fade-in">
-      <div className="bg-white dark:bg-slate-900 w-full max-w-3xl max-h-[92vh] rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden">
+      <div className="bg-white dark:bg-slate-900 w-full max-w-3xl h-[92vh] rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden">
         {/* Header */}
         <div className="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex items-start justify-between gap-3 shrink-0">
           <div className="min-w-0 flex-1">
@@ -5288,7 +5826,7 @@ function DrugDetailModal({ drug, onClose, isComparing, onToggleCompare, lang = '
         {/* Modal Content */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-6 text-xs space-y-4">
           {modalTab === 'overview' && (
-            <div className="space-y-4 animate-in fade-in">
+            <div className="space-y-4 fluent-enter">
               {/* Stat Cards */}
               <div className="grid grid-cols-3 gap-3">
                 <div className="p-3 bg-teal-50 dark:bg-teal-950/40 rounded-xl border border-teal-200 dark:border-teal-800/80 text-center">
@@ -5339,7 +5877,7 @@ function DrugDetailModal({ drug, onClose, isComparing, onToggleCompare, lang = '
           )}
 
           {modalTab === 'regulatory' && (
-            <div className="space-y-4 animate-in fade-in">
+            <div className="space-y-4 fluent-enter">
               <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
                 <div className="flex items-center justify-between flex-wrap gap-2">
                   <div>
@@ -5461,7 +5999,7 @@ function DrugDetailModal({ drug, onClose, isComparing, onToggleCompare, lang = '
           )}
 
           {modalTab === 'dosing' && (
-            <div className="space-y-4 animate-in fade-in">
+            <div className="space-y-4 fluent-enter">
               {/* Dose Range per Intensity Breakdown for Statins */}
               {drug.intensityDosing && (
                 <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/40 space-y-2.5">
@@ -5522,7 +6060,7 @@ function DrugDetailModal({ drug, onClose, isComparing, onToggleCompare, lang = '
           )}
 
           {modalTab === 'safety' && (
-            <div className="space-y-4 animate-in fade-in">
+            <div className="space-y-4 fluent-enter">
               {/* Pregnancy Warning */}
               <div className="p-3 bg-rose-50 dark:bg-rose-950/40 rounded-xl border border-rose-300 dark:border-rose-900 text-rose-900 dark:text-rose-200 font-bold flex items-center space-x-2">
                 <ShieldAlertIcon className="w-4 h-4 text-rose-600 shrink-0" />
@@ -5562,7 +6100,7 @@ function DrugDetailModal({ drug, onClose, isComparing, onToggleCompare, lang = '
           )}
 
           {modalTab === 'monitoring' && (
-            <div className="space-y-4 animate-in fade-in">
+            <div className="space-y-4 fluent-enter">
               <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/40 space-y-2">
                 <div className="font-bold text-sm text-slate-900 dark:text-white">{lang === "en" ? "Laboratory Monitoring Recommendations" : "การตรวจติดตามทางห้องปฏิบัติการ (Monitoring Recommendations)"}</div>
                 <ul className="space-y-1.5 list-disc list-inside text-slate-700 dark:text-slate-300">

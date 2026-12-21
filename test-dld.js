@@ -29,7 +29,7 @@ const helpers = ['trEn', 'nlemLetter', 'formatDose', 'formatLdlEffect', 'formatT
 const ctx = {};
 vm.createContext(ctx);
 vm.runInContext(dataSrc + '\n' + helpers.map(fnSource).join('\n') + `
-this.T = { DLD_DRUGS, DLD_REG_STATUS, RISK_CATEGORIES, DLD_EN_TR, RCPT_RECS, DLD_SOURCES, GUIDELINES, COMPARE_TOPICS, calculatePrevent, preventBand, calculateScore2, score2Band, simFromDrugs, simGroups, LDL_AGENTS, LDL_COMBOS, LDL_MIN_REDUCTION, ldlFigure, simulateLdl, DLD_CHANGELOG, FOLLOWUP_GUIDE, FOLLOWUP_GUIDE_EN,
+this.T = { DLD_DRUGS, DLD_REG_STATUS, RISK_CATEGORIES, DLD_EN_TR, RCPT_RECS, DLD_SOURCES, GUIDELINES, COMPARE_TOPICS, COMPARE_TABLE, calculatePrevent, preventBand, calculateScore2, score2Band, simFromDrugs, ldlNearby, ESC_AVERAGE, escAverage, simGroups, LDL_AGENTS, LDL_COMBOS, LDL_MIN_REDUCTION, ldlFigure, simulateLdl, DLD_CHANGELOG, FOLLOWUP_GUIDE, FOLLOWUP_GUIDE_EN,
   calculateThaiCvRisk, formatDose, formatLdlEffect, formatTiming, formatRenalDosing, formatNlemFull, formatNlemNote,
   formatNonStatinRole, formatPearls, formatPregnancy, formatInteraction, formatMonitoring, trEn };`, ctx);
 const T = ctx.T;
@@ -175,10 +175,26 @@ check('ESC very high risk is 55, ACC ASCVD not very high is 70', T.simGroups('es
 {
   const pick = (...ids) => T.simFromDrugs(ids.map(id => T.DLD_DRUGS.find(d => d.id === id))).ids.join();
   check('atorvastatin + ezetimibe', pick('atorvastatin', 'ezetimibe') === 'statin_high,ezetimibe');
-  check('two statins keep the first', pick('pravastatin', 'rosuvastatin').split(',').length === 1);
+  check('two statins count the stronger one, whichever was picked first', pick('pravastatin', 'rosuvastatin') === 'statin_high' && pick('atorvastatin', 'rosuvastatin') === 'statin_high'
+    && T.simFromDrugs(['atorvastatin', 'rosuvastatin'].map(id => T.DLD_DRUGS.find(d => d.id === id))).statinId === 'rosuvastatin');
+  const two = ['atorvastatin', 'pravastatin'].map(id => T.DLD_DRUGS.find(d => d.id === id));
+  check('a picked statin and dose win over the stronger one', T.simFromDrugs(two, {}, 'pravastatin').statinId === 'pravastatin' && T.simFromDrugs(two, { atorvastatin: 'moderate' }).ids.join() === 'statin_mod');
   check('FDC splits', pick('rosuva_eze') === 'statin_high,ezetimibe' && pick('bempedoic_eze') === 'bempedoic,ezetimibe');
   check('fibrate has no agent', pick('fenofibrate') === '');
 }
+
+check('compare table: three cells per row, both languages, no Thai in English', T.COMPARE_TABLE.every(sec => sec.rows.every(r => r.th && r.en && r.cells.length === 3 && r.cells.every(c => c === null || (c.th[0] && c.en[0] && !hasThai(c.en.join(' ')))))));
+check('only one row marks a strictest target, and it is the lowest', T.COMPARE_TABLE.flatMap(s => s.rows).filter(r => r.cells.some(c => c && c.strict)).map(r => r.en).join() === 'Established ASCVD');
+
+{
+  const near = T.ldlNearby(['statin_low', 'ezetimibe']);
+  check('low statin + ezetimibe lists moderate and high statin + ezetimibe first', near[0].add.join() === 'ezetimibe' && near[1].add.join() === 'ezetimibe' && near.slice(0, 2).map(c => c.statin[0]).sort().join() === 'statin_high,statin_mod');
+  check('a selection with a figure lists nothing', T.ldlNearby(['statin_high', 'ezetimibe']).length === 0);
+}
+
+check('ESC averages: every key is a sorted set of real agents, one statin at most', Object.keys(T.ESC_AVERAGE).every(k => { const ids = k.split(','); return [...ids].sort().join() === k && ids.every(i => T.LDL_AGENTS.some(a => a.id === i)) && ids.filter(i => i.startsWith('statin')).length <= 1; }));
+check('ESC averages match Figure 2 at both ends', Object.keys(T.ESC_AVERAGE).length === 14 && T.escAverage(['statin_mod']) === 30 && T.escAverage(['statin_high', 'pcsk9_mab', 'ezetimibe', 'bempedoic']) === 86);
+check('ESC average absent for a regimen the figure does not show', T.escAverage(['statin_low', 'ezetimibe']) === null && T.escAverage(['inclisiran']) === null);
 
 // ---- 6. source hygiene ----
 // a literal backslash-n typed inside JSX text renders on screen (this happened in 22 places)

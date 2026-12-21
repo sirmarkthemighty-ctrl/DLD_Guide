@@ -1401,8 +1401,11 @@ function score2Band(risk) {
 }
 
 // Drugs picked in the list, translated into the simulator's agents
-function simFromDrugs(drugs) {
-  const statin = (d) => (d.intensity === 'high' ? 'statin_high' : d.intensity === 'low' ? 'statin_low' : 'statin_mod');
+const STATIN_TIER = { low: 'statin_low', moderate: 'statin_mod', high: 'statin_high' };
+const statinTiers = (d) => (d.id !== 'cerivastatin' && d.intensityDosing ? ['low', 'moderate', 'high'].filter(k => d.intensityDosing[k]) : []);
+// tiers: the dose chosen per drug id (highest intensity otherwise); chosen: the statin the user picked
+function simFromDrugs(drugs, tiers = {}, chosen = null) {
+  const statin = (d) => STATIN_TIER[tiers[d.id] || (d.intensity === 'high' ? 'high' : d.intensity === 'low' ? 'low' : 'moderate')];
   const agentsOf = (d) => {
     if (d.id === 'cerivastatin') return [];
     if (d.classId === 'statin') return [statin(d)];
@@ -1413,13 +1416,19 @@ function simFromDrugs(drugs) {
     return [];
   };
   const rows = drugs.map(d => ({ drug: d, agents: agentsOf(d) }));
-  // one statin and one PCSK9-directed drug at a time: the first picked wins
-  const ids = [];
+  // one statin counts: the user's pick, else the one lowering LDL-C most (intensity first, then the top of its range)
+  const statinOf = (r) => r.agents.find(a => a.startsWith('statin'));
+  const rank = (r) => ['statin_low', 'statin_mod', 'statin_high'].indexOf(statinOf(r)) * 1000
+    + Math.max(0, ...(String(r.drug.ldlEffect).match(/\d+/g) || []).slice(0, 2).map(Number));
+  const statinRows = rows.filter(statinOf);
+  const counted = statinRows.find(r => r.drug.id === chosen) || [...statinRows].sort((a, b) => rank(b) - rank(a))[0];
+  // one statin and one PCSK9-directed drug at a time
+  const ids = counted ? [statinOf(counted)] : [];
   for (const id of rows.flatMap(r => r.agents)) {
     const group = LDL_AGENTS.find(a => a.id === id).group;
     if (!ids.some(x => LDL_AGENTS.find(a => a.id === x).group === group)) ids.push(id);
   }
-  return { rows, ids };
+  return { rows, ids, statinId: counted ? counted.drug.id : null };
 }
 
 const RISK_CATEGORIES = {
@@ -2619,6 +2628,29 @@ function ldlFigure(ids) {
   return c ? { kind: c.kind, range: c.range, trials: c.trials } : { kind: 'unknown', trials: [] };
 }
 
+// When a selection has no trial figure: the combinations with one that share its add-on drugs, closest first
+function ldlNearby(ids) {
+  if (ldlFigure(ids).kind !== 'unknown') return [];
+  const picked = LDL_AGENTS.filter(a => ids.includes(a.id));
+  const adds = picked.filter(a => a.group !== 'statin').map(a => a.id);
+  const statin = picked.find(a => a.group === 'statin');
+  const score = (c) => c.add.filter(x => adds.includes(x)).length * 10 - c.add.filter(x => !adds.includes(x)).length
+    + (statin && c.statin !== 'any' && c.statin.includes(statin.id) ? 1 : 0);
+  return LDL_COMBOS.filter(c => c.add.some(x => adds.includes(x))).sort((a, b) => score(b) - score(a));
+}
+
+// Average LDL-C reduction by regimen, read from Figure 2 of the 2025 ESC/EAS focused update
+// (doi 10.1093/eurheartj/ehaf190). Approximate class averages, shown beside trial figures, never instead of them.
+// Keys are the agent ids, sorted. The figure has no low-intensity statin and no inclisiran.
+const ESC_AVERAGE = {
+  'statin_mod': 30, 'statin_high': 50, 'ezetimibe': 20, 'bempedoic': 23, 'pcsk9_mab': 60,
+  'bempedoic,ezetimibe': 38, 'ezetimibe,statin_high': 60, 'bempedoic,statin_high': 58,
+  'bempedoic,ezetimibe,statin_high': 68, 'ezetimibe,pcsk9_mab': 70, 'bempedoic,ezetimibe,pcsk9_mab': 75,
+  'pcsk9_mab,statin_high': 75, 'ezetimibe,pcsk9_mab,statin_high': 80,
+  'bempedoic,ezetimibe,pcsk9_mab,statin_high': 86
+};
+const escAverage = (ids) => ESC_AVERAGE[[...ids].sort().join()] || null;
+
 // Projected LDL-C and target status; only a 'total' figure (or no drug) can be projected from untreated LDL-C
 const SIM_EXTRA = {
  "esc": [
@@ -2985,6 +3017,529 @@ const ACC_ROWS = {
   }
  ]
 };
+// Side-by-side table, a short form of the rows below. A cell is [value, condition] in each language;
+// null = not in this app's summary. "strict" marks the lowest target, only where the groups really match.
+const COMPARE_TABLE = [
+ {
+  "id": "ldl",
+  "th": "เป้าหมาย LDL-C (mg/dL)",
+  "en": "LDL-C targets (mg/dL)",
+  "rows": [
+   {
+    "th": "มี ASCVD",
+    "en": "Established ASCVD",
+    "cells": [
+     {
+      "th": [
+       "< 70",
+       "< 55 ถ้าทำได้ · ACS < 55"
+      ],
+      "en": [
+       "< 70",
+       "< 55 if feasible · ACS < 55"
+      ]
+     },
+     {
+      "th": [
+       "< 55",
+       "และลด ≥ 50%"
+      ],
+      "en": [
+       "< 55",
+       "and ≥ 50% lowering"
+      ],
+      "grade": "I · A",
+      "strict": true
+     },
+     {
+      "th": [
+       "< 55",
+       "เสี่ยงสูงมาก; อื่น ๆ < 70 และลด ≥ 50%"
+      ],
+      "en": [
+       "< 55",
+       "very high risk; others < 70 and ≥ 50% lowering"
+      ]
+     }
+    ]
+   },
+   {
+    "th": "เกิดเหตุการณ์ซ้ำ",
+    "en": "Recurrent event",
+    "cells": [
+     null,
+     {
+      "th": [
+       "< 40",
+       "อาจตั้งเป้านี้"
+      ],
+      "en": [
+       "< 40",
+       "may be considered"
+      ],
+      "grade": "IIb · B"
+     },
+     null
+    ]
+   },
+   {
+    "th": "LDL-C ≥ 190 / FH",
+    "en": "LDL-C ≥ 190 / FH",
+    "cells": [
+     {
+      "th": [
+       "< 100",
+       "LDL ≥ 190; ถ้าเป็น FH < 70"
+      ],
+      "en": [
+       "< 100",
+       "LDL ≥ 190; FH < 70"
+      ]
+     },
+     {
+      "th": [
+       "< 70",
+       "FH; มี ASCVD หรือปัจจัยเสี่ยงอื่น < 55"
+      ],
+      "en": [
+       "< 70",
+       "FH; with ASCVD or another risk factor < 55"
+      ]
+     },
+     {
+      "th": [
+       "< 100",
+       "มี HeFH/ปัจจัยเสี่ยง/CAC < 70"
+      ],
+      "en": [
+       "< 100",
+       "with HeFH, risk factors or CAC < 70"
+      ]
+     }
+    ]
+   },
+   {
+    "th": "เบาหวาน",
+    "en": "Diabetes",
+    "cells": [
+     {
+      "th": [
+       "< 70",
+       "ปัจจัยเสี่ยง ≥ 2; 0-1 ข้อ < 100"
+      ],
+      "en": [
+       "< 70",
+       "≥ 2 risk factors; 0-1 < 100"
+      ]
+     },
+     {
+      "th": [
+       "< 70",
+       "เสี่ยงสูง; เสี่ยงสูงมาก < 55"
+      ],
+      "en": [
+       "< 70",
+       "high risk; very high risk < 55"
+      ]
+     },
+     {
+      "th": [
+       "< 100",
+       "อายุ 40-75; ปัจจัยเสี่ยงหลายข้อ < 70"
+      ],
+      "en": [
+       "< 100",
+       "aged 40-75; multiple risk factors < 70"
+      ]
+     }
+    ]
+   },
+   {
+    "th": "CKD (ไม่ฟอกไต)",
+    "en": "CKD (no dialysis)",
+    "cells": [
+     {
+      "th": [
+       "< 100",
+       "ระยะ ≥ 3a อายุ ≥ 50 หรือลด ≥ 30%"
+      ],
+      "en": [
+       "< 100",
+       "stage ≥ 3a, age ≥ 50, or ≥ 30% lowering"
+      ]
+     },
+     {
+      "th": [
+       "< 70",
+       "eGFR 30-59; eGFR < 30 ให้ < 55"
+      ],
+      "en": [
+       "< 70",
+       "eGFR 30-59; eGFR < 30: < 55"
+      ]
+     },
+     {
+      "th": [
+       "< 55",
+       "ระยะ ≥ 3 ร่วมกับ ASCVD"
+      ],
+      "en": [
+       "< 55",
+       "stage ≥ 3 with ASCVD"
+      ]
+     }
+    ]
+   },
+   {
+    "th": "ป้องกันปฐมภูมิตามคะแนนเสี่ยง",
+    "en": "Primary prevention by risk score",
+    "cells": [
+     {
+      "th": [
+       "< 100",
+       "Thai CV ≥ 10%; < 10% ก็ < 100 ถ้าให้ยา"
+      ],
+      "en": [
+       "< 100",
+       "Thai CV ≥ 10%; < 10%: < 100 if treated"
+      ]
+     },
+     {
+      "th": [
+       "< 70",
+       "SCORE2 10-20%; ≥ 20% < 55; 2-10% < 100; < 2% < 116"
+      ],
+      "en": [
+       "< 70",
+       "SCORE2 10-20%; ≥ 20%: < 55; 2-10%: < 100; < 2%: < 116"
+      ]
+     },
+     {
+      "th": [
+       "< 70",
+       "PREVENT ≥ 10%; 3-10% < 100"
+      ],
+      "en": [
+       "< 70",
+       "PREVENT ≥ 10%; 3-10%: < 100"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "addon",
+  "th": "ยาเสริม",
+  "en": "Add-on therapy",
+  "rows": [
+   {
+    "th": "ยาเสริมตัวแรก",
+    "en": "First add-on",
+    "cells": [
+     {
+      "th": [
+       "Ezetimibe",
+       ""
+      ],
+      "en": [
+       "Ezetimibe",
+       ""
+      ],
+      "grade": "I · A"
+     },
+     {
+      "th": [
+       "Ezetimibe",
+       ""
+      ],
+      "en": [
+       "Ezetimibe",
+       ""
+      ],
+      "grade": "I · B"
+     },
+     {
+      "th": [
+       "Ezetimibe / PCSK9 mAb",
+       "เสี่ยงสูงมาก: อย่างใดอย่างหนึ่งหรือทั้งสอง"
+      ],
+      "en": [
+       "Ezetimibe / PCSK9 mAb",
+       "very high risk: one or both"
+      ],
+      "grade": "COR 2a"
+     }
+    ]
+   },
+   {
+    "th": "PCSK9 mAb",
+    "en": "PCSK9 mAb",
+    "cells": [
+     {
+      "th": [
+       "LDL ≥ 70",
+       "ASCVD บน statin + ezetimibe"
+      ],
+      "en": [
+       "LDL ≥ 70",
+       "ASCVD on statin + ezetimibe"
+      ],
+      "grade": "I · A"
+     },
+     {
+      "th": [
+       "ไม่ถึงเป้า",
+       "ทุติยภูมิ เสี่ยงสูงมาก บน statin + ezetimibe"
+      ],
+      "en": [
+       "Above goal",
+       "secondary, very high risk, on statin + ezetimibe"
+      ],
+      "grade": "I · A"
+     },
+     {
+      "th": [
+       "เสี่ยงสูงมาก",
+       "ASCVD"
+      ],
+      "en": [
+       "Very high risk",
+       "ASCVD"
+      ],
+      "grade": "COR 2a"
+     }
+    ]
+   },
+   {
+    "th": "Bempedoic acid",
+    "en": "Bempedoic acid",
+    "cells": [
+     {
+      "th": [
+       "มีผลข้างเคียง",
+       "จาก statin: ร่วมกับ ezetimibe"
+      ],
+      "en": [
+       "Adverse effects",
+       "from statin: with ezetimibe"
+      ],
+      "grade": "IIb · B"
+     },
+     {
+      "th": [
+       "ใช้ statin ไม่ได้",
+       "หรือเสริมในเสี่ยงสูง/สูงมาก (IIa · C)"
+      ],
+      "en": [
+       "Statin intolerance",
+       "or add in high or very high risk (IIa · C)"
+      ],
+      "grade": "I · B"
+     },
+     {
+      "th": [
+       "เสี่ยงสูงมาก",
+       "ASCVD"
+      ],
+      "en": [
+       "Very high risk",
+       "ASCVD"
+      ],
+      "grade": "COR 2a"
+     }
+    ]
+   },
+   {
+    "th": "Inclisiran",
+    "en": "Inclisiran",
+    "cells": [
+     null,
+     null,
+     {
+      "th": [
+       "เสี่ยงสูงมาก",
+       "เมื่อใช้ PCSK9 mAb ไม่ได้"
+      ],
+      "en": [
+       "Very high risk",
+       "when a PCSK9 mAb is not an option"
+      ],
+      "grade": "COR 2a"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tg",
+  "th": "ไตรกลีเซอไรด์",
+  "en": "Triglycerides",
+  "rows": [
+   {
+    "th": "TG สูง",
+    "en": "High TG",
+    "cells": [
+     {
+      "th": [
+       "TG > 500",
+       "ให้ fibrate"
+      ],
+      "en": [
+       "TG > 500",
+       "fibrate"
+      ],
+      "grade": "I · A"
+     },
+     {
+      "th": [
+       "TG > 200",
+       "ถึงเป้า LDL แล้ว: อาจให้ fenofibrate/bezafibrate"
+      ],
+      "en": [
+       "TG > 200",
+       "at LDL goal: fenofibrate or bezafibrate may be used"
+      ],
+      "grade": "IIb"
+     },
+     {
+      "th": [
+       "TG 150-999",
+       "ASCVD: ลด LDL ให้เข้มขึ้น"
+      ],
+      "en": [
+       "TG 150-999",
+       "ASCVD: intensify LDL lowering"
+      ],
+      "grade": "COR 1"
+     }
+    ]
+   },
+   {
+    "th": "EPA ขนาดสูง",
+    "en": "High-dose EPA",
+    "cells": [
+     {
+      "th": [
+       "TG 150-499",
+       "หลังได้ statin: 4 g/วัน"
+      ],
+      "en": [
+       "TG 150-499",
+       "after statin: 4 g/day"
+      ],
+      "grade": "IIa · B"
+     },
+     {
+      "th": [
+       "TG 135-499",
+       "เสี่ยงสูง: icosapent ethyl 4 g/วัน"
+      ],
+      "en": [
+       "TG 135-499",
+       "high risk: icosapent ethyl 4 g/day"
+      ],
+      "grade": "IIa · B"
+     },
+     null
+    ]
+   }
+  ]
+ },
+ {
+  "id": "lpa",
+  "th": "Lp(a) และไต",
+  "en": "Lp(a) and dialysis",
+  "rows": [
+   {
+    "th": "ตรวจ Lp(a)",
+    "en": "Measuring Lp(a)",
+    "cells": [
+     null,
+     {
+      "th": [
+       "1 ครั้ง",
+       "ผู้ใหญ่ทุกคน"
+      ],
+      "en": [
+       "Once",
+       "every adult"
+      ],
+      "grade": "IIa · C"
+     },
+     {
+      "th": [
+       "1 ครั้ง",
+       "ผู้ใหญ่ทุกคน"
+      ],
+      "en": [
+       "Once",
+       "every adult"
+      ],
+      "grade": "COR 1"
+     }
+    ]
+   },
+   {
+    "th": "Lp(a) สูง",
+    "en": "High Lp(a)",
+    "cells": [
+     null,
+     {
+      "th": [
+       "> 50 mg/dL",
+       "105 nmol/L"
+      ],
+      "en": [
+       "> 50 mg/dL",
+       "105 nmol/L"
+      ],
+      "grade": "IIa · B"
+     },
+     {
+      "th": [
+       "≥ 50 mg/dL",
+       "125 nmol/L"
+      ],
+      "en": [
+       "≥ 50 mg/dL",
+       "125 nmol/L"
+      ]
+     }
+    ]
+   },
+   {
+    "th": "ฟอกไต",
+    "en": "Dialysis",
+    "cells": [
+     {
+      "th": [
+       "ไม่เริ่ม statin",
+       ""
+      ],
+      "en": [
+       "No new statin",
+       ""
+      ],
+      "grade": "III · B"
+     },
+     {
+      "th": [
+       "ไม่เริ่ม statin",
+       "ถ้าไม่มี ASCVD"
+      ],
+      "en": [
+       "No new statin",
+       "if no ASCVD"
+      ],
+      "grade": "III · A"
+     },
+     null
+    ]
+   }
+  ]
+ }
+];
 const COMPARE_TOPICS = [
   { id: 'ldl', th: 'เป้าหมาย LDL-C', en: 'LDL-C targets', rows: { rcpt: Object.values(RISK_CATEGORIES).map(c => ({ th: `${c.nameTh}: ${c.targetLdl}`, en: `${c.nameEn}: ${c.targetLdlEn}` })), esc: ESC_ROWS.ldl, acc: ACC_ROWS.ldl } },
   { id: 'addon', th: 'ยาเสริม', en: 'Add-on therapy', rows: { rcpt: rcptGroup('addon'), esc: ESC_ROWS.addon, acc: ACC_ROWS.addon } },
@@ -3009,8 +3564,31 @@ const DLD_CHANGELOG = [
       'ปุ่ม "คะแนนความเสี่ยง" เลือกได้ระหว่าง Thai CV Risk, PREVENT (สหรัฐอเมริกา) และ SCORE2 (ยุโรป อายุ 40-69 ปี)',
       'เลือกยาในรายการแล้วกดปุ่ม "จำลองการลด LDL" ข้างปุ่มเปรียบเทียบ จะแสดงค่าของยาที่เลือกไว้',
       'เพิ่มปุ่มสนับสนุน (PromptPay)',
+      'ข้อมูลผู้ป่วยใช้ร่วมกันทั้งสามคะแนนความเสี่ยง',
+      'เพิ่มหรือลบยาได้จากในตัวจำลอง LDL',
+      'ตัวจำลอง LDL: แสดงค่าเฉลี่ยจาก ESC/EAS 2025 (Figure 2) แยกจากตัวเลขจากการศึกษา',
+      'ตัวจำลอง LDL: เพิ่มมุมมองตารางสูตรยาและ % ที่ลด LDL (เลือกยาแบบเดียวกับหน้าจำลอง)',
+      'ตัวจำลอง LDL: นับ Statin ที่ลด LDL ได้มากกว่าก่อน และเลือกขนาดยาของ Statin ได้',
+      'ตัวจำลอง LDL: รวมรายการยาเป็นรายการเดียว แสดงผลลัพธ์ก่อน และพับรายละเอียด',
+      'ตัวจำลอง LDL: ส่วนเลือกยาแบบกะทัดรัด',
+      'ตัวจำลอง LDL: ผลจำลองและตารางอยู่ในหน้าเดียวกัน',
+      'ตัวจำลอง LDL: ตารางแสดงสูตรที่เลือกก่อน สูตรอื่นพับไว้',
+      'ตัวจำลอง LDL: สองคอลัมน์บนคอมพิวเตอร์ แถบแสดง LDL เทียบเป้า และช่องกรอกอยู่แถวเดียว',
+      'ตัวจำลอง LDL: บอกชัดว่ายาใดไม่ถูกนับ (Statin ครั้งละหนึ่ง) และไฮไลต์แถวที่ตรงในตาราง',
+      'ตัวจำลอง LDL: เมื่อไม่มีตัวเลขของสูตรที่เลือก จะแสดงสูตรใกล้เคียงที่มีผลการศึกษา',
+      'การ์ดยาแสดงผลต่อ TG และ HDL-C',
+      'ตารางเทียบแนวทางอ่านง่ายขึ้น: หัวตารางค้างอยู่ด้านบน ตัวเลขเป้าหมายเด่น สีประจำแนวทาง และปุ่มข้ามไปหัวข้อ',
+      'เปลี่ยนชื่อปุ่มติดตาม & SAMS เป็น การติดตาม',
+      'ตัดปุ่ม FDCs ในแถวกลุ่มยาออก ใช้ตัวกรอง ยาเดี่ยว / FDC แทน',
+      'ตัวจำลอง LDL: พับแหล่งอ้างอิง จัดกลุ่ม Statin ให้เลือกได้หนึ่ง และมีแถบผลลัพธ์ติดด้านล่าง',
+      'ตัวจำลอง LDL: มีช่องติ๊กเลือกยา และแตะทั้งกล่องได้โดยไม่เปิดลิงก์โดยไม่ตั้งใจ',
+      'PREVENT และ SCORE2 ใช้รูปแบบเดียวกับ Thai CV Risk: ข้อมูลผู้ป่วยด้านซ้าย ผลด้านขวา',
       'ตัวกรองใหม่: ยาเดี่ยว / FDC',
       'เรียงตามกลุ่มยาเป็นค่าเริ่มต้น',
+      'เทียบแนวทาง: เพิ่มมุมมองตารางที่เทียบทั้งสามแนวทางข้างกัน (เปิดมาเป็นตาราง)',
+      'หน้าต่างป๊อปอัปมีขนาดคงที่เมื่อสลับมุมมอง และมีการเคลื่อนไหวแบบ Fluent',
+      'การ์ดยาตัดข้อความซ้ำ มีหัวข้อกลุ่มยา และแสดงกล่องโรคไตเฉพาะเมื่อมีข้อควรระวัง',
+      'การ์ด Statin แสดงช่อง Low / Mod / High ครบ ช่องที่ไม่มีขนาดยาเป็นสีเทา และตัดข้อความความแรงที่ซ้ำออก',
       'การ์ดยาใช้รูปแบบเดียวกับ Bronchodilator Guide',
       'หน้าจอมือถือกระชับขึ้น: ตัวกรองพับไว้ หัวเรื่องและการ์ดสั้นลง เครื่องมือเรียงแถวเดียว',
       'เครื่องมือใหม่ "จำลองการลด LDL": เลือก Statin ตามความแรง, Ezetimibe, Bempedoic acid, PCSK9 antibody หรือ Inclisiran; เมื่อเลือกหลายตัวจะแสดงตัวเลขจากการศึกษาเท่านั้น ถ้าไม่มีจะแสดงว่าไม่ทราบ',
@@ -3023,8 +3601,31 @@ const DLD_CHANGELOG = [
       'The "Risk Score" button offers Thai CV Risk, PREVENT (USA) or SCORE2 (Europe, ages 40-69)',
       'Selected drugs carry into the LDL simulator with their values, from a button beside Compare',
       'Donate button (PromptPay)',
+      'Patient values are shared by all three risk scores',
+      'Drugs can be added or removed inside the LDL simulator',
+      'LDL simulator: ESC/EAS 2025 average reductions (Figure 2), shown separately from trial figures',
+      'LDL simulator: a table view of regimens and their LDL-C reduction, with the same drug picker',
+      'LDL simulator: the stronger statin is counted first, and statin doses can be chosen',
+      'LDL simulator: one drug list, the result first, extra detail folded away',
+      'LDL simulator: a compact drug picker',
+      'LDL simulator: the result and the table share one view',
+      'LDL simulator: the table shows your regimen first, with the others folded',
+      'LDL simulator: two columns on computers, an LDL-to-target bar, and inputs on one row',
+      'LDL simulator: uncounted drugs are labelled (one statin at a time) and the matching table row is highlighted',
+      'LDL simulator: when a selection has no trial figure, related combinations that have one are listed',
+      'Drug cards show TG and HDL-C changes',
+      'Easier comparison table: pinned header, large targets, guideline tints and jump buttons',
+      'The Monitoring & SAMS button is now Follow-up',
+      'Removed the FDCs class button; use the single drug / FDC filter',
+      'LDL simulator: folded sources, statins as one choice, and a result bar pinned at the bottom',
+      'LDL simulator: checkboxes, and tapping a box no longer opens a source link by mistake',
+      'PREVENT and SCORE2 use the Thai CV Risk layout: inputs on the left, results on the right',
       'New filter: single drug / FDC',
       'Drugs are sorted by class by default',
+      'Compare guidelines: a table view showing all three side by side, shown first',
+      'Pop-ups keep one size while switching views, with Fluent motion',
+      'Less repeated text on cards, class headings, and a kidney box only when there is a warning',
+      'Statin cards show all Low / Mod / High boxes, greyed when there is no dose; repeated intensity text removed',
       'Drug cards restyled to match the Bronchodilator Guide',
       'Tighter phone layout: filters start closed, shorter header and cards, tools in one row',
       'New "LDL simulator" tool: pick a statin by intensity, ezetimibe, bempedoic acid, a PCSK9 antibody or inclisiran; combinations show trial figures only, otherwise unknown',

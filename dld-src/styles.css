@@ -43,16 +43,36 @@ html.frame-clipped .fixed.inset-0 > * { max-height: 100%; }
 }
 .animate-in {
   animation-name: tw-enter;
-  animation-duration: 180ms;
-  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-duration: var(--fluent-gentle);
+  animation-timing-function: var(--fluent-decelerate);
   animation-fill-mode: both;
 }
 .fade-in { --tw-enter-opacity: 0; }
-.zoom-in-95 { --tw-enter-scale: 0.95; }
+.zoom-in-95 { --tw-enter-scale: 0.92; }
 .slide-in-from-top-2 { --tw-enter-translate-y: -0.5rem; }
 .slide-in-from-bottom-2 { --tw-enter-translate-y: 0.5rem; }
 .slide-in-from-bottom-4 { --tw-enter-translate-y: 1rem; }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-in { animation: none; }
+}
+
+/* Motion: Microsoft Fluent 2 duration and curve tokens */
+:root {
+  --fluent-fast: 150ms;      /* durationFast */
+  --fluent-gentle: 250ms;    /* durationGentle */
+  --fluent-slow: 300ms;      /* durationSlow */
+  --fluent-decelerate: cubic-bezier(0, 0, 0, 1);        /* curveDecelerateMid: things entering */
+  --fluent-easy: cubic-bezier(0.33, 0, 0.67, 1);        /* curveEasyEase: state changes */
+}
+:where(button, a, select, input) {
+  transition-property: color, background-color, border-color, box-shadow, transform, opacity;
+  transition-duration: var(--fluent-fast);
+  transition-timing-function: var(--fluent-easy);
+}
+@keyframes fluent-enter { from { opacity: 0; transform: translateY(8px); } }
+.fluent-enter { animation: fluent-enter var(--fluent-slow) var(--fluent-decelerate) both; }
+@media (prefers-reduced-motion: reduce) {
+  .fluent-enter { animation: none; }
+  :where(button, a, select, input) { transition: none; }
 }
