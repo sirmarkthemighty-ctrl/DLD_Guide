@@ -1861,6 +1861,264 @@ const COUNTRY_COLORS = {
   jp: { on: 'bg-violet-600 text-white shadow-xs', off: 'text-violet-700 dark:text-violet-300 hover:bg-violet-50 dark:hover:bg-violet-950/40', chip: 'border-violet-300 bg-violet-50 text-violet-800 dark:border-violet-800 dark:bg-violet-950/60 dark:text-violet-300' },
 };
 
+// Licence holders, read 21 Dec 2026. TH: Thai FDA register (holder of the main brand). US: Drugs@FDA sponsor.
+// EU: European Commission Union Register (centrally authorised, checked against EMA EPAR pages); "IE:" = Irish HPRA holder of a nationally authorised product; "FR:" = holder in the French public medicines database. UK: emc or MHRA SmPC section 7. JP: package insert
+// listing on KEGG MEDICUS. A missing entry shows as N/A: it was not read, not assumed.
+const DLD_HOLDERS = {
+  "atorvastatin": {
+    "th": {
+      "th": "บริษัท เวียร์ทริศ (ประเทศไทย) จำกัด",
+      "en": "Viatris (Thailand)"
+    },
+    "us": "Upjohn",
+    "uk": "Viatris Products Limited",
+    "jp": "Viatris Pharmaceuticals Japan (ヴィアトリス製薬)",
+    "eu": "IE: Viatris Healthcare Limited"
+  },
+  "rosuvastatin": {
+    "th": {
+      "th": "บริษัท แอสตร้าเซนเนก้า (ประเทศไทย) จำกัด",
+      "en": "AstraZeneca (Thailand)"
+    },
+    "us": "AstraZeneca",
+    "uk": "AstraZeneca UK Limited",
+    "jp": "AstraZeneca K.K. (アストラゼネカ)",
+    "eu": "IE: Grunenthal Pharma Limited"
+  },
+  "simvastatin": {
+    "th": {
+      "th": "บริษัท ออร์กานอน (ประเทศไทย) จำกัด",
+      "en": "Organon (Thailand)"
+    },
+    "us": "Organon",
+    "uk": "Organon Pharma (UK) Limited",
+    "jp": "Organon K.K. (オルガノン)",
+    "eu": "IE: Organon Pharma (Ireland) Limited"
+  },
+  "pitavastatin": {
+    "th": {
+      "th": "บริษัท ไบโอแลป จำกัด; บริษัท ไบโอฟาร์ม เคมิคัลส์ จำกัด",
+      "en": "Biolab; Biopharm Chemicals"
+    },
+    "us": "Kowa Co",
+    "jp": "Kowa (興和)",
+    "eu": "IE: Kowa Pharmaceutical Europe GmbH",
+    "uk": "Kowa Pharmaceutical Europe Co. Ltd"
+  },
+  "pravastatin": {
+    "th": {
+      "th": "บริษัท ไดอิจิ ซังเคียว (ประเทศไทย) จำกัด",
+      "en": "Daiichi Sankyo (Thailand)"
+    },
+    "us": "Bristol Myers Squibb",
+    "jp": "Daiichi Sankyo (第一三共)",
+    "uk": {
+      "th": "ยาสามัญหลายบริษัท (ทะเบียน Lipostat ถูกยกเลิกแล้ว)",
+      "en": "Several generic makers (the Lipostat licence is cancelled)"
+    },
+    "eu": "FR: Sanofi Winthrop Industrie (Vasten, repealed 2024)"
+  },
+  "fluvastatin": {
+    "th": {
+      "th": "บริษัท โนวาร์ตีส (ประเทศไทย) จำกัด",
+      "en": "Novartis (Thailand)"
+    },
+    "us": "Novartis",
+    "jp": "Sun Pharma Japan (サンファーマ)",
+    "eu": "IE: Ethyx Pharmaceuticals",
+    "uk": "Novartis Ireland Limited"
+  },
+  "ezetimibe": {
+    "th": {
+      "th": "บริษัท ออร์กานอน (ประเทศไทย) จำกัด",
+      "en": "Organon (Thailand)"
+    },
+    "us": "Organon",
+    "jp": "Organon K.K. (オルガノン)",
+    "eu": "IE: Organon Pharma (Ireland) Limited",
+    "uk": "Organon Pharma (UK) Limited"
+  },
+  "atorva_eze": {
+    "th": {
+      "th": "บริษัท ออร์กานอน (ประเทศไทย) จำกัด",
+      "en": "Organon (Thailand)"
+    },
+    "us": "Organon",
+    "jp": "Organon K.K. (オルガノン)",
+    "eu": "IE: Organon Pharma (Ireland) Limited",
+    "uk": "Organon Pharma (UK) Limited"
+  },
+  "rosuva_eze": {
+    "th": {
+      "th": "บริษัท แซนดอส (ประเทศไทย) จำกัด",
+      "en": "Sandoz (Thailand)"
+    },
+    "us": "Althera Pharms",
+    "jp": "Organon K.K. (オルガノン)",
+    "eu": "FR: Sanofi Winthrop Industrie (Suvreza)"
+  },
+  "fenofibrate": {
+    "th": {
+      "th": "บริษัท แอ๊บบอต ลาบอแรตอรีส จำกัด",
+      "en": "Abbott Laboratories (Thailand)"
+    },
+    "us": "AbbVie",
+    "eu": "IE: Viatris Healthcare Limited",
+    "uk": "Viatris Products Limited",
+    "jp": "Viatris (ヴィアトリス製薬, Tricor); ASKA (あすか製薬, Lipidil)"
+  },
+  "gemfibrozil": {
+    "th": {
+      "th": "บริษัท โอลิค (ประเทศไทย) จำกัด; บริษัท ไฟเซอร์ (ประเทศไทย) จำกัด",
+      "en": "Olic (Thailand); Pfizer (Thailand)"
+    },
+    "us": "Pfizer Pharms",
+    "eu": "IE: Pfizer Healthcare Ireland Unlimited Company",
+    "uk": "Pfizer Limited"
+  },
+  "evolocumab": {
+    "th": {
+      "th": "บริษัท แอมเจน (ประเทศไทย) จำกัด",
+      "en": "Amgen (Thailand)"
+    },
+    "us": "Amgen Inc",
+    "eu": "Amgen Europe B.V.",
+    "jp": "Amgen K.K. (アムジェン)",
+    "uk": "Amgen Limited"
+  },
+  "alirocumab": {
+    "th": {
+      "th": "บริษัท ซาโนฟี่-อเวนตีส (ประเทศไทย) จำกัด",
+      "en": "Sanofi-Aventis (Thailand)"
+    },
+    "us": "Regeneron Pharmaceuticals",
+    "eu": "Sanofi Winthrop Industrie",
+    "uk": "Aventis Pharma Limited (Sanofi)"
+  },
+  "inclisiran": {
+    "th": {
+      "th": "บริษัท โนวาร์ตีส (ประเทศไทย) จำกัด",
+      "en": "Novartis (Thailand)"
+    },
+    "us": "Novartis",
+    "eu": "Novartis Europharm Limited",
+    "jp": "Novartis Pharma K.K. (ノバルティスファーマ)",
+    "uk": "Novartis Pharmaceuticals UK Limited"
+  },
+  "bempedoic": {
+    "th": {
+      "th": "บริษัท ไดอิจิ ซังเคียว (ประเทศไทย) จำกัด",
+      "en": "Daiichi Sankyo (Thailand)"
+    },
+    "us": "Esperion Therapeutics",
+    "eu": "Daiichi Sankyo Europe GmbH",
+    "jp": "Otsuka Pharmaceutical (大塚製薬)",
+    "uk": "Daiichi Sankyo UK Ltd"
+  },
+  "icosapent": {
+    "th": {
+      "th": "บริษัท ไทยเมจิฟาร์มาซิวติคัล จำกัด",
+      "en": "Thai Meiji Pharmaceutical"
+    },
+    "us": "Amarin Pharms",
+    "eu": "Recordati Industria Chimica e Farmaceutica S.p.A.",
+    "jp": "Mochida Pharmaceutical (持田製薬)",
+    "uk": "Recordati Industria Chimica e Farmaceutica S.p.A."
+  },
+  "cholestyramine": {
+    "th": {
+      "th": "บริษัท โอลิค (ประเทศไทย) จำกัด; บริษัท บริสตอล-ไมเยอร์ส สควิบบ์ ฟาร์มา (ประเทศไทย) จำกัด",
+      "en": "Olic (Thailand); Bristol-Myers Squibb (Thailand)"
+    },
+    "us": "Bristol Myers",
+    "jp": "Sanofi K.K. (サノフィ)",
+    "eu": "IE: CHEPLAPHARM Arzneimittel GmbH",
+    "uk": "Neon Healthcare Limited"
+  },
+  "simva_eze": {
+    "th": {
+      "th": "บริษัท ออร์กานอน (ประเทศไทย) จำกัด",
+      "en": "Organon (Thailand)"
+    },
+    "us": "Organon",
+    "eu": "IE: Organon Pharma (Ireland) Limited",
+    "uk": "Organon Pharma (UK) Limited"
+  },
+  "bempedoic_eze": {
+    "th": {
+      "th": "บริษัท ไดอิจิ ซังเคียว (ประเทศไทย) จำกัด",
+      "en": "Daiichi Sankyo (Thailand)"
+    },
+    "us": "Esperion Therapeutics",
+    "eu": "Daiichi Sankyo Europe GmbH",
+    "uk": "Daiichi Sankyo UK Ltd"
+  },
+  "omega3_ee": {
+    "th": {
+      "th": "บริษัท แอ๊บบอต ลาบอแรตอรีส จำกัด",
+      "en": "Abbott Laboratories (Thailand)"
+    },
+    "us": "Waylis Therapeutics",
+    "jp": "Takeda Pharmaceutical (武田薬品工業)",
+    "eu": "IE: BASF AS",
+    "uk": "BASF AS"
+  },
+  "bezafibrate": {
+    "th": {
+      "th": "บริษัท สีลมการแพทย์ จำกัด",
+      "en": "Silom Medical"
+    },
+    "jp": "Kissei Pharmaceutical (キッセイ薬品工業)",
+    "uk": {
+      "th": "พบเฉพาะยานำเข้าคู่ขนาน (parallel import) บน MHRA",
+      "en": "Only parallel-imported packs found on MHRA"
+    },
+    "eu": "FR: Arrow Génériques (Befizal)"
+  },
+  "colesevelam": {
+    "us": "Cosette",
+    "eu": "CHEPLAPHARM Arzneimittel GmbH",
+    "uk": "Neon Healthcare Ltd"
+  },
+  "lovastatin": {
+    "us": "Merck"
+  },
+  "cerivastatin": {
+    "th": {
+      "th": "บริษัท ไบเออร์ไทย จำกัด",
+      "en": "Bayer Thai"
+    },
+    "us": "Bayer Pharms"
+  },
+  "niacin_er": {
+    "th": {
+      "th": "บริษัท เมอร์ค จำกัด; บริษัท แอ๊บบอต ลาบอแรตอรีส จำกัด",
+      "en": "Merck (Thailand); Abbott Laboratories (Thailand)"
+    },
+    "us": "AbbVie",
+    "eu": "Merck Sharp & Dohme (Tredaptive, withdrawn)"
+  },
+  "evinacumab": {
+    "us": "Regeneron Pharmaceuticals",
+    "eu": "Ultragenyx Germany GmbH",
+    "jp": "Ultragenyx Japan",
+    "uk": "Ultragenyx Germany GmbH"
+  },
+  "lomitapide": {
+    "us": "Chiesi",
+    "uk": "Chiesi Limited",
+    "eu": "Chiesi Farmaceutici S.p.A.",
+    "jp": "Recordati Rare Diseases Japan"
+  },
+  "ciprofibrate": {
+    "uk": {
+      "th": "พบเฉพาะยานำเข้าคู่ขนาน (parallel import) บน MHRA",
+      "en": "Only parallel-imported packs found on MHRA"
+    },
+    "eu": "FR: Sanofi Winthrop Industrie (Lipanor)"
+  }
+};
+
 const DLD_REG_STATUS = {
   atorvastatin: {
     th: { s: 'current', p: ['Lipitor', 'Lipostat', 'Xarator', 'Atorvin', 'Atorvastatin Sandoz'], fda: 'ขึ้นทะเบียนแล้ว (อย. Lipitor 1C 72/63 - 75/63)', date: '1998' },
@@ -1893,7 +2151,7 @@ const DLD_REG_STATUS = {
   pravastatin: {
     th: { s: 'current', p: ['Mevalotin', 'Pravastatin Sandoz', 'Vogdia'], fda: 'ขึ้นทะเบียนแล้ว (อย. Mevalotin Protect 1C 115/56, 116/56)', date: '1991' },
     us: { s: 'current', p: ['Pravachol'], fda: 'FDA Approved (NDA 019898)', date: 'Oct 1991' },
-    uk: { s: 'current', p: ['Lipostat'], fda: 'MHRA Authorized', date: '1990' },
+    uk: { s: 'current', p: ['Pravastatin (generic)'], fda: 'MHRA Authorized', date: '1990' },
     eu: { s: 'current', p: ['Pravachol', 'Mevalotin', 'Elisor'], fda: 'EMA Authorized', date: '1990' },
     jp: { s: 'current', p: ['Mevalotin (メバロチン錠)'], fda: 'PMDA Approved (Original Sankyo)', date: '1989' }
   },
@@ -1920,8 +2178,8 @@ const DLD_REG_STATUS = {
   },
   rosuva_eze: {
     th: { s: 'current', p: ['Ezuvas', 'Lypstaplus'], fda: 'ขึ้นทะเบียนแล้ว (อย. Ezuvas 2C 2/67, 3/67, 4/67)', date: '2021' },
-    us: { s: 'past', p: ['Roszet'], fda: 'FDA Approved (NDA 214062); listed as discontinued in Drugs@FDA (checked 12/2026)', date: 'Mar 2021' },
-    uk: { s: 'current', p: ['Rosuvastatin/Ezetimibe'], fda: 'MHRA Authorized', date: '2021' },
+    us: { s: 'past', p: ['Roszet'], fda: 'FDA Approved (NDA 213072); listed as discontinued in Drugs@FDA (checked 12/2026)', date: 'Mar 2021' },
+    uk: { s: 'never', p: [], fda: 'ไม่พบผลิตภัณฑ์สูตรผสมนี้ในฐานข้อมูล MHRA (ตรวจ 21 ธ.ค. 2569)', date: 'None' },
     eu: { s: 'current', p: ['Lipocomb', 'Rosumibe', 'Delipost'], fda: 'EMA MRP Authorized', date: '2014' },
     jp: { s: 'current', p: ['Rosuzet (ロスゼット配合錠)'], fda: 'PMDA Approved', date: 'May 2020' }
   },
@@ -1930,7 +2188,7 @@ const DLD_REG_STATUS = {
     us: { s: 'current', p: ['Tricor', 'Trilipix', 'Antara', 'Fenoglide'], fda: 'FDA Approved (NDA 021656)', date: 'Feb 1998' },
     uk: { s: 'current', p: ['Lipantil', 'Supralip'], fda: 'MHRA Authorized', date: '1994' },
     eu: { s: 'current', p: ['Lipanthyl', 'Secalip'], fda: 'EMA Authorized', date: '1990' },
-    jp: { s: 'current', p: ['Lipanthyl (リパンシールカプセル)'], fda: 'PMDA Approved', date: '2011' }
+    jp: { s: 'current', p: ['Tricor (トライコア錠)', 'Lipidil (リピディル錠)'], fda: 'PMDA Approved', date: '2011' }
   },
   gemfibrozil: {
     th: { s: 'current', p: ['Lopid', 'Gemfibrozil GPO'], fda: 'ขึ้นทะเบียนแล้ว (อย. Lopid 1A 420/40, 421/40; Lopid O.D. 1C 308/51)', date: '1986' },
@@ -1947,11 +2205,11 @@ const DLD_REG_STATUS = {
     jp: { s: 'current', p: ['Repatha (レパーサ皮下注)'], fda: 'PMDA Approved', date: 'Jan 2016' }
   },
   alirocumab: {
-    th: { s: 'current', p: ['Praluent Pen'], fda: 'ขึ้นทะเบียนแล้ว (อย. Praluent 1C 15001/62, 15002/62, 44/60; ปลด SMP 2564)', date: '2017' },
-    us: { s: 'current', p: ['Praluent Pen'], fda: 'FDA Approved (BLA 125510)', date: 'Jul 2015' },
+    th: { s: 'current', p: ['Praluent Pen'], fda: 'ขึ้นทะเบียนแล้ว (อย. Praluent 1C 15001/62, 15002/62, 44/60) ได้รับอนุมัติตั้งแต่ 18 พ.ค. 2564; ปลด SMP = พ้นการติดตามความปลอดภัย', date: '18 May 2021' },
+    us: { s: 'current', p: ['Praluent Pen'], fda: 'FDA Approved (BLA 125559)', date: 'Jul 2015' },
     uk: { s: 'current', p: ['Praluent'], fda: 'MHRA Authorized', date: '2015' },
     eu: { s: 'current', p: ['Praluent'], fda: 'EMA Centralised (EU/1/15/1031)', date: 'Sep 2015', url: 'https://www.ema.europa.eu/en/medicines/human/EPAR/praluent' } ,
-    jp: { s: 'current', p: ['Praluent (プラレント皮下注)'], fda: 'PMDA Approved', date: 'Feb 2016' }
+    jp: { s: 'past', p: ['Praluent'], fda: 'หยุดจำหน่ายในญี่ปุ่นตั้งแต่ปี 2563 จากคำตัดสินคดีสิทธิบัตร', date: '2016' }
   },
   inclisiran: {
     th: { s: 'current', p: ['Sybrava'], fda: 'ขึ้นทะเบียนแล้ว (อย. Sybrava 1C 15001/66)', date: '2023' },
@@ -1965,7 +2223,7 @@ const DLD_REG_STATUS = {
     us: { s: 'current', p: ['Nexletol', 'Nexlizet'], fda: 'FDA Approved (NDA 211616)', date: 'Feb 2020' },
     uk: { s: 'current', p: ['Nilemdo', 'Nustendi'], fda: 'MHRA Authorized', date: 'Dec 2020' },
     eu: { s: 'current', p: ['Nilemdo', 'Nustendi'], fda: 'EMA Centralised (EU/1/20/1449)', date: 'Apr 2020', url: 'https://www.ema.europa.eu/en/medicines/human/EPAR/nilemdo' },
-    jp: { s: 'current', p: ['Nexletol (ネクスレトール錠)'], fda: 'PMDA Approved (Otsuka)', date: 'Sep 2024' }
+    jp: { s: 'current', p: ['Nexletol (ネクセトール錠)'], fda: 'PMDA Approved (Otsuka)', date: 'Sep 2024' }
   },
   icosapent: {
     th: { s: 'current', p: ['Epadel S900'], fda: 'ขึ้นทะเบียนแล้ว (อย. Epadel S900 1C 83/63)', date: '2023' },
@@ -1986,14 +2244,14 @@ const DLD_REG_STATUS = {
     us: { s: 'current', p: ['Vytorin'], fda: 'FDA Approved (NDA 021687)', date: 'Jul 2004' },
     uk: { s: 'current', p: ['Inegy'], fda: 'MHRA Authorized', date: '2004' },
     eu: { s: 'current', p: ['Inegy', 'Goltor'], fda: 'EMA MRP Authorized', date: '2004' },
-    jp: { s: 'current', p: ['Atozet / Vytorin'], fda: 'PMDA Approved', date: '2013' }
+    jp: { s: 'never', p: [], fda: 'ไม่พบผลิตภัณฑ์สูตรผสมนี้ใน KEGG MEDICUS (ตรวจ 21 ธ.ค. 2569)', date: 'None' }
   },
   bempedoic_eze: {
     th: { s: 'current', p: ['Nexlizet'], fda: 'ขึ้นทะเบียนแล้ว (อย. Nexlizet 2C 15025/67)', date: '2024' },
     us: { s: 'current', p: ['Nexlizet'], fda: 'FDA Approved (NDA 211617)', date: 'Feb 2020' },
     uk: { s: 'current', p: ['Nustendi'], fda: 'MHRA Authorized', date: '2020' },
     eu: { s: 'current', p: ['Nustendi'], fda: 'EMA Authorized (EMA/H/C/004924)', date: 'Mar 2020' },
-    jp: { s: 'current', p: ['Nexlizet / Nilemdo FDC'], fda: 'PMDA Approved (Otsuka)', date: 'Sep 2024' }
+    jp: { s: 'never', p: [], fda: 'ไม่พบสูตรผสมนี้ใน KEGG MEDICUS มีเฉพาะ bempedoic acid ชนิดเดี่ยว (ตรวจ 21 ธ.ค. 2569)', date: 'None' }
   },
   omega3_ee: {
     th: { s: 'current', p: ['Omacor'], fda: 'ขึ้นทะเบียนแล้ว (อย. Omacor 1C 84/55)', date: '2005' },
@@ -2003,7 +2261,7 @@ const DLD_REG_STATUS = {
     jp: { s: 'current', p: ['Lotriga (ロトリガ粒状カプセル)'], fda: 'PMDA Approved (Takeda)', date: 'Nov 2012' }
   },
   bezafibrate: {
-    th: { s: 'past', p: ['Bezalip', 'Bezalip Retard'], fda: 'ยกเลิกทะเบียนแล้ว (อย. Bezalip 1C 44/58, 164/54; Bezalip Retard 1C 45/58, 159/51 ยกเลิก 2550-2562) · MIMS ไทยยังแสดงยี่ห้อ Bezamil, Polyzalip, Raset (ยังไม่ได้ตรวจกับ อย.)', date: '1985' },
+    th: { s: 'past', p: ['Bezalip', 'Bezalip Retard'], fda: 'ยกเลิกทะเบียนแล้ว (อย. Bezalip 1C 44/58, 164/54; Bezalip Retard 1C 45/58, 159/51 ยกเลิก 2550-2562) · ตรวจ อย. 21 ธ.ค. 2569: ทะเบียนทั้ง 30 รายการยกเลิกแล้ว (MIMS ยังแสดงยี่ห้อ Bezamil, Polyzalip, Raset)', date: '1985' },
     us: { s: 'never', p: [], fda: 'ไม่เคยได้รับการขึ้นทะเบียนในสหรัฐฯ (US FDA นิยมใช้ Fenofibrate)', date: 'None' },
     uk: { s: 'current', p: ['Bezalip', 'Bezalip-Mono'], fda: 'MHRA Authorized', date: '1982' },
     eu: { s: 'current', p: ['Bezalip', 'Cedur'], fda: 'EMA Authorized', date: '1980' },
@@ -2024,7 +2282,7 @@ const DLD_REG_STATUS = {
     jp: { s: 'never', p: [], fda: 'ไม่มีทะเบียนในญี่ปุ่น', date: 'None' }
   },
   lovastatin: {
-    th: { s: 'past', p: ['Mevacor', 'Lovastatin GPO'], fda: 'ไม่พบ Mevacor ในฐานข้อมูล อย. (ค้นด้วยชื่อการค้า ณ 3 พ.ย. 2569); ปัจจุบันไม่มีสต๊อกหลัก', date: '1990' },
+    th: { s: 'never', p: [], fda: 'ไม่พบทะเบียน lovastatin ในฐานข้อมูล อย. (ค้นด้วยชื่อสารสำคัญ ณ 21 ธ.ค. 2569)', date: 'None' },
     us: { s: 'current', p: ['Mevacor', 'Altoprev'], fda: 'FDA Approved 1st Statin (NDA 019643)', date: 'Aug 1987' },
     uk: { s: 'past', p: ['Mevacor'], fda: 'MHRA Discontinued', date: '1990' },
     eu: { s: 'past', p: ['Mevacor'], fda: 'Discontinued in EU', date: '1989' },
@@ -2038,7 +2296,7 @@ const DLD_REG_STATUS = {
     jp: { s: 'past', p: ['Baycol (バイコール錠)'], fda: 'Withdrawn 2001 (Takeda / Bayer)', date: '1999 †' }
   },
   niacin_er: {
-    th: { s: 'past', p: ['Niaspan'], fda: 'ยกเลิกทะเบียนแล้ว (อย. Niaspan 1C 39/49 - 42/49 ยกเลิก 2551) · เฉพาะ Niaspan; MIMS ไทยยังแสดง Nicotinic Acid ของ Greater Pharma (ยังไม่ได้ตรวจกับ อย.)', date: '2003' },
+    th: { s: 'past', p: ['Niaspan'], fda: 'ยกเลิกทะเบียนแล้ว (อย. Niaspan 1C 39/49 - 42/49 ยกเลิก 2551) · ตรวจ อย. 21 ธ.ค. 2569: Nicotinic Acid ของ Greater Pharma (1A 2567/28) หมดอายุ ไม่พบยาเดี่ยวที่ทะเบียนคงอยู่', date: '2003' },
     us: { s: 'current', p: ['Niaspan'], fda: 'FDA Approved (NDA 020381)', date: 'Jul 1997' },
     uk: { s: 'past', p: ['Niaspan'], fda: 'Withdrawn following HPS2-THRIVE', date: '2013 †' },
     eu: { s: 'past', p: ['Tredaptive / Niaspan'], fda: 'EMA Suspension 2013', date: '2013 †' },
@@ -2062,13 +2320,14 @@ const DLD_REG_STATUS = {
 
 // English translations for Thai-only clinical strings (whole-string lookup used by the format* helpers in EN mode)
 const DLD_EN_TR = {
+ "ขึ้นทะเบียนแล้ว (อย. Praluent 1C 15001/62, 15002/62, 44/60) ได้รับอนุมัติตั้งแต่ 18 พ.ค. 2564; ปลด SMP = พ้นการติดตามความปลอดภัย": "Registered (Thai FDA Praluent 1C 15001/62, 15002/62, 44/60). This drug has been approved since 18 May 2021 (B.E. 2564); released from safety monitoring (SMP)",
  "Fusidic acid ชนิดให้ทางระบบ: ห้ามใช้ร่วมกับ Statin และเว้น 7 วันหลังหยุด Fusidic acid (เสี่ยง Rhabdomyolysis)": "Systemic fusidic acid: do not give with a statin, and wait 7 days after stopping it (rhabdomyolysis risk)",
  "Cyclosporine: ไม่แนะนำให้ใช้ร่วมกัน (ฉลาก US; MIMS ระบุเป็นข้อห้ามใช้)": "Cyclosporine: combination not recommended (US label; MIMS lists it as contraindicated)",
  "ไม่ต้องปรับขนาดยาในไตเสื่อมระดับเล็กน้อยถึงรุนแรง; ยังไม่มีการศึกษาใน ESRD; ไม่ควรฟอกเลือดภายใน 72 ชม. หลังฉีด": "No dose adjustment in mild to severe renal impairment; not studied in end-stage kidney disease; avoid haemodialysis for at least 72 hours after a dose",
  "24 g/day (MIMS: ได้ถึง 36 g/day ตามผลิตภัณฑ์)": "24 g/day (MIMS: up to 36 g/day, varies by product)",
  "3.75 g (6 เม็ด) ต่อวัน (MIMS: 4.375 g ตามผลิตภัณฑ์)": "3.75 g (6 tablets) per day (MIMS: 4.375 g, varies by product)",
- "ยกเลิกทะเบียนแล้ว (อย. Bezalip 1C 44/58, 164/54; Bezalip Retard 1C 45/58, 159/51 ยกเลิก 2550-2562) · MIMS ไทยยังแสดงยี่ห้อ Bezamil, Polyzalip, Raset (ยังไม่ได้ตรวจกับ อย.)": "Registration cancelled (Thai FDA Bezalip 1C 44/58, 164/54; Bezalip Retard 1C 45/58, 159/51 cancelled 2007-2019). MIMS Thailand still lists Bezamil, Polyzalip and Raset (not verified with Thai FDA)",
- "ยกเลิกทะเบียนแล้ว (อย. Niaspan 1C 39/49 - 42/49 ยกเลิก 2551) · เฉพาะ Niaspan; MIMS ไทยยังแสดง Nicotinic Acid ของ Greater Pharma (ยังไม่ได้ตรวจกับ อย.)": "Registration cancelled (Thai FDA Niaspan 1C 39/49 - 42/49 cancelled 2008). Applies to Niaspan only; MIMS Thailand still lists Nicotinic Acid Greater Pharma (not verified with Thai FDA)",
+ "ยกเลิกทะเบียนแล้ว (อย. Bezalip 1C 44/58, 164/54; Bezalip Retard 1C 45/58, 159/51 ยกเลิก 2550-2562) · ตรวจ อย. 21 ธ.ค. 2569: ทะเบียนทั้ง 30 รายการยกเลิกแล้ว (MIMS ยังแสดงยี่ห้อ Bezamil, Polyzalip, Raset)": "Registration cancelled (Thai FDA Bezalip 1C 44/58, 164/54; Bezalip Retard 1C 45/58, 159/51 cancelled 2007-2019). Thai FDA checked 21 Dec 2026: all 30 registrations are cancelled (MIMS still lists Bezamil, Polyzalip and Raset)",
+ "ยกเลิกทะเบียนแล้ว (อย. Niaspan 1C 39/49 - 42/49 ยกเลิก 2551) · ตรวจ อย. 21 ธ.ค. 2569: Nicotinic Acid ของ Greater Pharma (1A 2567/28) หมดอายุ ไม่พบยาเดี่ยวที่ทะเบียนคงอยู่": "Registration cancelled (Thai FDA Niaspan 1C 39/49 - 42/49 cancelled 2008). Thai FDA checked 21 Dec 2026: Greater Pharma Nicotinic Acid (1A 2567/28) has expired; no current single-ingredient registration found",
  "โดยทั่วไปให้หยุดยาเมื่อตั้งครรภ์ และไม่ใช้ขณะให้นมบุตร (ESC: ห้ามใช้ยาลดไขมัน; ACC/AHA 2026 และฉลาก US ปัจจุบัน: ไม่ถือเป็นข้อห้ามเด็ดขาด พิจารณาเป็นรายบุคคล)": "Generally stop in pregnancy and do not use while breastfeeding (ESC: no lipid-lowering drugs; ACC/AHA 2026 and current US labels: no longer an absolute contraindication, decide case by case)",
  "ไม่ถูกดูดซึมเข้าร่างกาย; ESC: พิจารณาใช้ได้ใน Severe FH (ฉลาก US ไม่ระบุ Pregnancy Category) ระวังการดูดซึมวิตามินที่ละลายในไขมันลดลง": "Not absorbed; ESC: may be considered in severe FH (the US label gives no pregnancy category). Watch for reduced fat-soluble vitamin absorption",
  "ไม่ถูกดูดซึมเข้าร่างกาย คาดว่าทารกไม่ได้รับยา (ฉลาก US); ระวังการดูดซึมวิตามินที่ละลายในไขมันลดลง": "Not absorbed, so fetal exposure is not expected (US label). Watch for reduced fat-soluble vitamin absorption",
@@ -2355,7 +2614,6 @@ const DLD_EN_TR = {
  "ขึ้นทะเบียนแล้ว (อย. Lipanthyl 200 micronized 1C 206/53)": "Registered (Thai FDA Lipanthyl 200 micronized 1C 206/53)",
  "ขึ้นทะเบียนแล้ว (อย. Lopid 1A 420/40, 421/40; Lopid O.D. 1C 308/51)": "Registered (Thai FDA Lopid 1A 420/40, 421/40; Lopid O.D. 1C 308/51)",
  "ขึ้นทะเบียนแล้ว (อย. Repatha 1C 4/62)": "Registered (Thai FDA Repatha 1C 4/62)",
- "ขึ้นทะเบียนแล้ว (อย. Praluent 1C 15001/62, 15002/62, 44/60; ปลด SMP 2564)": "Registered (Thai FDA Praluent 1C 15001/62, 15002/62, 44/60; SMP lifted 2021)",
  "ขึ้นทะเบียนแล้ว (อย. Sybrava 1C 15001/66)": "Registered (Thai FDA Sybrava 1C 15001/66)",
  "ขึ้นทะเบียนแล้ว (อย. Nexletol 1C 15011/67)": "Registered (Thai FDA Nexletol 1C 15011/67)",
  "ขึ้นทะเบียนแล้ว (อย. Epadel S900 1C 83/63)": "Registered (Thai FDA Epadel S900 1C 83/63)",
@@ -2365,7 +2623,11 @@ const DLD_EN_TR = {
  "ขึ้นทะเบียนแล้ว (อย. Omacor 1C 84/55)": "Registered (Thai FDA Omacor 1C 84/55)",
  "ไม่พบ Lipanor ในฐานข้อมูล อย. (ค้นด้วยชื่อการค้า ณ 3 พ.ย. 2569)": "Lipanor not found in the Thai FDA database (searched by trade name on 3 Nov 2026)",
  "เคยนำเข้าเฉพาะคราว (ไม่มีทะเบียนปกติ)": "Previously imported on a case-by-case basis (no regular registration)",
- "ไม่พบ Mevacor ในฐานข้อมูล อย. (ค้นด้วยชื่อการค้า ณ 3 พ.ย. 2569); ปัจจุบันไม่มีสต๊อกหลัก": "Mevacor not found in the Thai FDA database (searched by trade name on 3 Nov 2026); no main stock currently",
+ "หยุดจำหน่ายในญี่ปุ่นตั้งแต่ปี 2563 จากคำตัดสินคดีสิทธิบัตร": "Sales stopped in Japan in 2020 after a patent ruling",
+ "ไม่พบผลิตภัณฑ์สูตรผสมนี้ใน KEGG MEDICUS (ตรวจ 21 ธ.ค. 2569)": "No product with this combination found on KEGG MEDICUS (checked 21 Dec 2026)",
+ "ไม่พบสูตรผสมนี้ใน KEGG MEDICUS มีเฉพาะ bempedoic acid ชนิดเดี่ยว (ตรวจ 21 ธ.ค. 2569)": "Combination not found on KEGG MEDICUS; only single-agent bempedoic acid is listed (checked 21 Dec 2026)",
+ "ไม่พบผลิตภัณฑ์สูตรผสมนี้ในฐานข้อมูล MHRA (ตรวจ 21 ธ.ค. 2569)": "No product with this combination found on MHRA Products (checked 21 Dec 2026)",
+ "ไม่พบทะเบียน lovastatin ในฐานข้อมูล อย. (ค้นด้วยชื่อสารสำคัญ ณ 21 ธ.ค. 2569)": "No lovastatin registration in the Thai FDA database (searched by active substance, 21 Dec 2026)",
  "ยกเลิกทะเบียนแล้ว (อย. Lipobay 1C 148/41, 149/41, 66/44 ยกเลิก 2545); ถอนทั่วโลก ส.ค. 2544 (Rhabdomyolysis)": "Registration cancelled (Thai FDA Lipobay 1C 148/41, 149/41, 66/44 cancelled 2002); withdrawn worldwide Aug 2001 (rhabdomyolysis)",
  "ยังไม่ขึ้นทะเบียนในไทย (เข้าถึงเฉพาะราย HoFH ผ่าน Named-Patient Program)": "Not registered in Thailand (access only via named-patient program for HoFH)",
  "ยังไม่ขึ้นทะเบียนในไทย (ใช้เฉพาะทางในผู้ป่วย HoFH)": "Not registered in Thailand (specialist use in HoFH patients)",
@@ -3601,6 +3863,10 @@ const DLD_CHANGELOG = [
     title: 'LDL simulator, guideline comparison, PREVENT risk score',
     titleEn: 'LDL simulator, guideline comparison, PREVENT risk score',
     features: [
+      'แก้สถานะ: Praluent ในญี่ปุ่นเป็น "เคยมี"; Simva+Eze และ Bempedoic+Eze ในญี่ปุ่น และ Rosuva+Eze ในอังกฤษ เป็น "ไม่เคยมี" (ไม่พบผลิตภัณฑ์)',
+      'Lovastatin แสดงเป็น "ไม่เคยขึ้นทะเบียน" ในไทย: ไม่พบทะเบียนในฐานข้อมูล อย.',
+      'แสดงผู้รับอนุญาตแยกตามประเทศ (N/A = ยังไม่ได้ตรวจ) และแก้เลขที่คำขอ US ของ Praluent, Roszet กับชื่อ Nexletol ภาษาญี่ปุ่น',
+      'ประเทศและสถานะ อย. แสดงแบบเดียวกับ Bronchodilator guide: เริ่มที่ประเทศไทย แสดงชื่อการค้าแยกตามประเทศที่เลือก และปิดได้',
       'เทียบกับ MIMS ไทย: เพิ่มคำเตือน Fusidic acid และ Cyclosporine, หมายเหตุขนาดยาสูงสุด และหมายเหตุทะเบียนยา',
       'ตรวจเนื้อหาเทียบฉลาก FDA สหรัฐฯ และแนวทาง: แก้คำแนะนำในสตรีมีครรภ์ ปฏิกิริยาระหว่างยา การปรับยาในโรคไต และผลต่อไขมันของยาหลายตัว',
       'การติดตาม: เพิ่มการตรวจ AST/ALT ก่อนเริ่มยา และตรวจไขมันทุก 3-12 เดือนเมื่อถึงเป้าหมาย',
@@ -3642,6 +3908,10 @@ const DLD_CHANGELOG = [
       'หน้าใหม่ "เทียบแนวทาง" มีป้ายบอกที่มา RCPT / ESC / ACC ครอบคลุม RCPT 2024, ESC/EAS 2019+2025 และ ACC/AHA 2026; ตัวจำลองเลือกเป้าหมายตามแนวทางได้'
     ],
     featuresEn: [
+      'Status corrections: Praluent in Japan is now past; simvastatin+ezetimibe and bempedoic acid+ezetimibe in Japan, and rosuvastatin+ezetimibe in the UK, now show as never (no product found)',
+      'Lovastatin now shows as never registered in Thailand: no registration found in the Thai FDA database',
+      'Licence holder shown per country (N/A = not yet read); corrected US application numbers for Praluent and Roszet, and the Japanese name of Nexletol',
+      'Countries and FDA status now work as in the Bronchodilator guide: Thailand by default, one line of trade names per selected country, with a switch to hide it',
       'Checked against MIMS Thailand: added fusidic acid and cyclosporine warnings, maximum-dose notes and registration notes',
       'Content audit against US labels and guidelines: corrected pregnancy advice, interactions, kidney dosing and several lipid effects',
       'Follow-up: added baseline AST/ALT, and lipid testing every 3-12 months at goal',

@@ -374,6 +374,9 @@ const DLD_TRANSLATIONS = {
     thRegTitle: 'สถานะทะเบียนในประเทศที่เลือก ปัจจุบัน: มีจำหน่าย เคยมี: ถอนทะเบียน/หมดอายุ (†) ไม่เคยมี: ไม่เคยขึ้นทะเบียน (⊘)',
     thRegOpts: { current: 'ปัจจุบัน', past: 'เคยมี', never: 'ไม่เคยมี' },
     countriesAll: 'ทั้งหมด',
+    thGone: 'เคยขึ้นทะเบียน',
+    namesToggle: 'ผู้รับอนุญาต',
+    noCountry: 'เลือกประเทศอย่างน้อยหนึ่งประเทศ',
     countriesAllTitle: 'เลือกดูทุกประเทศ (TH, US, UK, EU, JP)',
     countryCodes: { th: 'TH', us: 'US', uk: 'UK', eu: 'EU', jp: 'JP' },
     countryNames: { th: 'ไทย (อย.)', us: 'สหรัฐฯ (US FDA)', uk: 'สหราชอาณาจักร (MHRA)', eu: 'สหภาพยุโรป (EMA)', jp: 'ญี่ปุ่น (PMDA)' },
@@ -500,6 +503,9 @@ const DLD_TRANSLATIONS = {
     thRegTitle: 'Registration status in the selected countries. Currently: registered now. Past: registered before, now cancelled, expired, withdrawn or discontinued (†). Never: no registration found in that country (⊘).',
     thRegOpts: { current: 'Currently', past: 'Past', never: 'Never' },
     countriesAll: 'All',
+    thGone: 'previously registered',
+    namesToggle: 'Licence holder',
+    noCountry: 'Select at least one country',
     countriesAllTitle: 'Select all countries',
     countryCodes: { th: 'TH', us: 'US', uk: 'UK', eu: 'EU', jp: 'JP' },
     countryNames: { th: 'Thailand (Thai FDA)', us: 'United States (US FDA)', uk: 'United Kingdom (MHRA)', eu: 'European Union (EMA)', jp: 'Japan (PMDA)' },
@@ -1276,7 +1282,7 @@ const StatusChip = ({ drug, r, t, lang = 'th' }) => {
         title={`${name}: ${t.regStatusText?.past || 'Previously approved'} (${trEn(reg.fda, lang) || ''})`}
         className="shrink-0 text-[10px] font-bold rounded border px-1.5 py-0.5 leading-none whitespace-nowrap border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-800 dark:bg-amber-950/70 dark:text-amber-300 shadow-2xs"
       >
-        {code} †
+        {code} † {t.thGone}
       </span>
     );
   }
@@ -1296,18 +1302,34 @@ const StatusChip = ({ drug, r, t, lang = 'th' }) => {
   );
 };
 
-const CountryLines = ({ drug, t, lang = 'th', regions = REG_COUNTRIES, showAll = false, className = '' }) => {
+const holderIn = (id, r, lang) => {
+  const h = DLD_HOLDERS[id]?.[r];
+  if (!h) return 'N/A';
+  return typeof h === 'string' ? h : (lang === 'en' ? h.en : h.th);
+};
+// Same layout as the Bronchodilator guide: one line per country selected in the filter where the drug is or
+// was registered (status chip, trade names there, NLEM on the Thailand line). The other chips share a last row:
+// a selected country with no registration (grey) and any unselected country where it is or was registered.
+const CountryLines = ({ drug, t, lang = 'th', regions = ['th'], showAll = false, showNames = true, nlem = false, className = '' }) => {
   if (!drug) return null;
-  const list = REG_COUNTRIES.filter(r => {
-    if (showAll || !regions || regions.length === 0) return true;
-    const reg = DLD_REG_STATUS[drug?.id]?.[r] || { s: 'never' };
-    return reg.s !== 'never' || regions.includes(r);
-  });
+  const all = REG_COUNTRIES.map(r => [r, DLD_REG_STATUS[drug.id]?.[r] || { s: 'never' }]);
+  const lined = !showAll && showNames ? all.filter(([r, reg]) => regions.includes(r) && reg.s !== 'never') : [];
+  const rest = all.filter(([r, reg]) => !lined.some(([x]) => x === r) && (showAll || reg.s !== 'never' || regions.includes(r)));
+  const tag = (r, reg) => (nlem && r === 'th' && reg.s !== 'never' && regions.includes('th') ? <NlemTag drug={drug} lang={lang} /> : null);
   return (
-    <div className={`flex flex-wrap items-center gap-1 min-w-0 ${className}`}>
-      {list.map(r => (
-        <StatusChip key={r} drug={drug} r={r} t={t} lang={lang} />
+    <div className={`flex flex-col gap-1 min-w-0 ${className}`} data-countries>
+      {lined.map(([r, reg]) => (
+        <p key={r} className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 min-w-0 text-[11px] text-slate-500 dark:text-slate-400 font-medium leading-snug" data-holder-line={r}>
+          <StatusChip drug={drug} r={r} t={t} lang={lang} />
+          <span className="break-words min-w-0" data-holder-name>{holderIn(drug.id, r, lang)}</span>
+          {tag(r, reg)}
+        </p>
       ))}
+      {rest.length > 0 && (
+        <div className="flex flex-wrap items-center gap-1 min-w-0" data-country-rest>
+          {rest.map(([r, reg]) => <React.Fragment key={r}><StatusChip drug={drug} r={r} t={t} lang={lang} />{tag(r, reg)}</React.Fragment>)}
+        </div>
+      )}
     </div>
   );
 };
@@ -1357,7 +1379,7 @@ function App() {
   const toggleAllIntensities = () => {
     setSelectedIntensities([]);
   };
-  const [selectedCountries, setSelectedCountries] = useState(['th', 'us', 'uk', 'eu', 'jp']);
+  const [selectedCountries, setSelectedCountries] = useState(['th']);
   const TH_STATUSES = ['current', 'past', 'never'];
   const [thStatus, setThStatus] = useState(['current']); // 'current' | 'past' | 'never'
   const [nlemOnly, setNlemOnly] = useState(false);
@@ -1378,23 +1400,20 @@ function App() {
 
   const toggleCountry = (code) => {
     setSelectedCountries(prev => {
-      if (prev.includes(code)) {
-        if (prev.length === 1) return prev; // keep at least one
-        return prev.filter(c => c !== code);
-      } else {
-        return [...prev, code];
-      }
+      if (prev.includes(code)) return prev.filter(c => c !== code);
+      return REG_COUNTRIES.filter(c => c === code || prev.includes(c));
     });
   };
 
   const toggleAllCountries = () => {
     if (selectedCountries.length === REG_COUNTRIES.length) {
-      setSelectedCountries(['th']); // default to Thailand
+      setSelectedCountries([]);
     } else {
       setSelectedCountries([...REG_COUNTRIES]);
     }
   };
 
+  const [showNames, setShowNames] = useState(true);
   const [compareList, setCompareList] = useState([]);
   const [isCompareOpen, setIsCompareOpen] = useState(false);
   const [isLegendOpen, setIsLegendOpen] = useState(false);
@@ -1477,7 +1496,7 @@ function App() {
         if (!matchesIntensity) return false;
       }
       // NLEM only
-      if (nlemOnly && drug.nlem === 'non-nlem') return false;
+      if (nlemOnly && selectedCountries.includes('th') && drug.nlem === 'non-nlem') return false;
       // Renal safe only
       if (renalSafeOnly && drug.renalSafety !== 'safe') return false;
       if (formFilter !== 'all' && (drug.classId === 'combination') !== (formFilter === 'fdc')) return false;
@@ -1609,6 +1628,9 @@ function App() {
           selectedCountries={selectedCountries}
           onToggleCountry={toggleCountry}
           onToggleAllCountries={toggleAllCountries}
+          resetCountries={() => setSelectedCountries(['th'])}
+          showNames={showNames}
+          onToggleNames={() => setShowNames(v => !v)}
           thStatus={thStatus}
           onToggleThStatus={toggleThStatus}
           TH_STATUSES={TH_STATUSES}
@@ -1630,7 +1652,7 @@ function App() {
             setNlemOnly(false);
             setRenalSafeOnly(false);
             setFormFilter('all');
-            setSelectedCountries([...REG_COUNTRIES]);
+            setSelectedCountries(['th']);
             setThStatus(['current']);
           }}
         />
@@ -2321,7 +2343,7 @@ const renalNote = (drug, isEn) => ({
   danger: [isEn ? 'Contraindicated in Severe CKD / eGFR < 30' : 'ห้ามใช้ใน Severe CKD / eGFR < 30', 'border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-300', AlertTriangleIcon]
 }[drug.renalSafety]);
 
-function DrugTileCard({ drug, showClass = true, isComparing, onToggleCompare, onOpenDetail, lang = 'th', t = DLD_TRANSLATIONS.th, regions = REG_COUNTRIES }) {
+function DrugTileCard({ drug, showNames = true, showClass = true, isComparing, onToggleCompare, onOpenDetail, lang = 'th', t = DLD_TRANSLATIONS.th, regions = REG_COUNTRIES }) {
   const isEn = lang === 'en';
   const [tag, pill] = classTag(drug);
   const renal = drug.renalSafety === 'safe' ? null : renalNote(drug, isEn);
@@ -2349,10 +2371,8 @@ function DrugTileCard({ drug, showClass = true, isComparing, onToggleCompare, on
         </div>
         <p className="text-[11px] text-slate-500 dark:text-slate-400 break-words mb-2">{drug.brandNames.join(', ')}</p>
 
-        <div className="flex flex-wrap items-center gap-1.5 mb-2">
-          <CountryLines drug={drug} t={t} lang={lang} regions={regions} />
-          <NlemTag drug={drug} lang={lang} />
-        </div>
+        <CountryLines drug={drug} t={t} lang={lang} regions={regions} showNames={showNames} nlem className="mb-2" />
+        {!regions.includes('th') && <NlemTag drug={drug} lang={lang} />}
 
         <div className="space-y-1 text-xs bg-slate-50 dark:bg-slate-800/50 p-2.5 rounded-lg border border-slate-100 dark:border-slate-800 mt-2">
           <Fact label="LDL-C" tone="text-cyan-700 dark:text-cyan-300">{shortLdl(drug, lang)}</Fact>
@@ -2390,7 +2410,7 @@ function DrugTileCard({ drug, showClass = true, isComparing, onToggleCompare, on
 }
 
 // List view: one card per drug, picture left, facts along the bottom
-function DrugListCard({ drug, showClass = true, isComparing, onToggleCompare, onOpenDetail, lang, t, regions }) {
+function DrugListCard({ drug, showNames = true, showClass = true, isComparing, onToggleCompare, onOpenDetail, lang, t, regions }) {
   const isEn = lang === 'en';
   const [tag, pill] = classTag(drug);
   const doses = drug.intensityDosing
@@ -2412,10 +2432,8 @@ function DrugListCard({ drug, showClass = true, isComparing, onToggleCompare, on
             {showClass && <span className={`text-[10px] font-bold px-1 rounded uppercase tracking-wider ${pill}`}>{tag}</span>}
             {!regions.includes('th') && <ThStatusTag drug={drug} lang={lang} />}
           </div>
-          <div className="flex flex-wrap items-center gap-1.5">
-            <CountryLines drug={drug} t={t} lang={lang} regions={regions} />
-            <NlemTag drug={drug} lang={lang} />
-          </div>
+          <CountryLines drug={drug} t={t} lang={lang} regions={regions} showNames={showNames} nlem className="" />
+        {!regions.includes('th') && <NlemTag drug={drug} lang={lang} />}
         </div>
       </div>
       <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1 mt-2 text-[11px] sm:text-xs">
@@ -2464,6 +2482,9 @@ function DrugDirectoryTab({
   onToggleCountry = () => {},
   onToggleAllCountries = () => {},
   thStatus = ['current'],
+  resetCountries,
+  showNames,
+  onToggleNames,
   onToggleThStatus = () => {},
   TH_STATUSES = ['current', 'past', 'never'],
   nlemOnly,
@@ -2487,9 +2508,9 @@ function DrugDirectoryTab({
   const activeFilterCount = (
     (selectedClass !== 'all' ? 1 : 0) +
     (selectedIntensities.length > 0 ? 1 : 0) +
-    (selectedCountries.length < REG_COUNTRIES.length ? 1 : 0) +
+    (selectedCountries.join() !== 'th' ? 1 : 0) +
     (thStatus.length !== 1 || thStatus[0] !== 'current' ? 1 : 0) +
-    (nlemOnly ? 1 : 0) +
+    (nlemOnly && selectedCountries.includes('th') ? 1 : 0) +
     (renalSafeOnly ? 1 : 0) +
     (formFilter !== 'all' ? 1 : 0) +
     (searchTerm ? 1 : 0)
@@ -2519,11 +2540,11 @@ function DrugDirectoryTab({
       onRemove: () => onToggleAllIntensities()
     });
   }
-  if (selectedCountries.length < REG_COUNTRIES.length) {
+  if (selectedCountries.join() !== 'th') {
     activeFilterChips.push({
       key: 'countries',
-      label: `${lang === 'en' ? 'Country' : 'ประเทศ'}: ${selectedCountries.map(c => c.toUpperCase()).join(', ')}`,
-      onRemove: () => onToggleAllCountries()
+      label: `${lang === 'en' ? 'Country' : 'ประเทศ'}: ${selectedCountries.map(c => c.toUpperCase()).join(', ') || '-'}`,
+      onRemove: () => resetCountries()
     });
   }
   if (thStatus.length !== 1 || thStatus[0] !== 'current') {
@@ -2533,7 +2554,7 @@ function DrugDirectoryTab({
       onRemove: () => onToggleThStatus('current')
     });
   }
-  if (nlemOnly) {
+  if (nlemOnly && selectedCountries.includes('th')) {
     activeFilterChips.push({
       key: 'nlem',
       label: t.nlemFilter,
@@ -2765,7 +2786,7 @@ function DrugDirectoryTab({
               onClick={onToggleAllCountries}
               className={`h-full px-1.5 rounded-lg flex items-center justify-center text-[10px] font-bold transition-all whitespace-nowrap cursor-pointer ${
                 selectedCountries.length === REG_COUNTRIES.length
-                  ? 'bg-slate-700 text-white shadow-2xs'
+                  ? 'bg-indigo-600 text-white shadow-2xs'
                   : 'text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
               }`}
               title={t.countriesAllTitle}
@@ -2798,10 +2819,10 @@ function DrugDirectoryTab({
             {TH_STATUSES.map(k => {
               const on = thStatus.includes(k);
               const tone = k === 'current'
-                ? ['bg-emerald-600 text-white shadow-2xs', 'text-emerald-700 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/40']
+                ? ['bg-indigo-600 text-white shadow-2xs', 'text-emerald-700 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/40']
                 : k === 'past'
-                ? ['bg-amber-500 text-white shadow-2xs', 'text-amber-700 dark:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/40']
-                : ['bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-600', 'text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'];
+                ? ['bg-indigo-600 text-white shadow-2xs', 'text-amber-700 dark:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/40']
+                : ['bg-indigo-600 text-white shadow-2xs', 'text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'];
               return (
                 <button
                   key={k}
@@ -2817,18 +2838,27 @@ function DrugDirectoryTab({
           </div>
 
           {/* NLEM Filter Button (positioned to the right side of FDA filter, matching Bronchodilator) */}
+          {selectedCountries.includes('th') && (
           <div className="flex bg-slate-100 dark:bg-slate-800 p-0.5 rounded-xl border border-slate-200 dark:border-slate-700 items-center h-7 gap-0.5 shadow-2xs" data-nlem-group>
             <button
               onClick={() => setNlemOnly(!nlemOnly)}
               title={lang === 'en' ? 'Show only medicines in Thailand NLEM (National List of Essential Medicines)' : 'แสดงเฉพาะยาในบัญชียาหลักแห่งชาติ'}
               className={`h-full px-2 rounded-lg flex items-center justify-center gap-1 text-[10px] font-bold transition-all whitespace-nowrap cursor-pointer ${
                 nlemOnly
-                  ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900'
+                  ? 'bg-indigo-600 text-white shadow-2xs'
                   : 'text-emerald-700 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/40'
               }`}
             >
               <CheckIcon className="w-3 h-3" />
               <span>{t.nlemFilter || (lang === 'en' ? 'NLEM Only' : 'บัญชียาหลัก (NLEM)')}</span>
+            </button>
+          </div>
+          )}
+
+          <div className="flex bg-slate-100 dark:bg-slate-800 p-0.5 rounded-xl border border-slate-200 dark:border-slate-700 items-center h-7 gap-0.5 shadow-2xs" data-holder-toggle>
+            <button type="button" onClick={onToggleNames} aria-pressed={showNames}
+              className={`h-full px-2 rounded-lg flex items-center justify-center gap-1 text-[10px] font-bold whitespace-nowrap cursor-pointer ${showNames ? 'bg-indigo-600 text-white shadow-2xs' : 'text-slate-500 dark:text-slate-400'}`}>
+              {showNames && <CheckIcon className="w-3 h-3" />}{t.namesToggle}
             </button>
           </div>
 
@@ -2918,7 +2948,7 @@ function DrugDirectoryTab({
             </button>
           </div>
 
-          {(formFilter !== 'all' || searchTerm || selectedClass !== 'all' || selectedIntensities.length > 0 || selectedCountries.length < REG_COUNTRIES.length || thStatus.length !== 1 || thStatus[0] !== 'current' || nlemOnly || renalSafeOnly) && (
+          {(formFilter !== 'all' || searchTerm || selectedClass !== 'all' || selectedIntensities.length > 0 || selectedCountries.join() !== 'th' || thStatus.length !== 1 || thStatus[0] !== 'current' || nlemOnly || renalSafeOnly) && (
             <button
               onClick={onClearFilters}
               className="text-rose-600 dark:text-rose-400 hover:underline font-semibold ml-auto cursor-pointer text-xs"
@@ -2964,7 +2994,7 @@ function DrugDirectoryTab({
             <SearchIcon className="w-6 h-6" />
           </div>
           <h3 className="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-200 mb-1">
-            {t.noDrugsFound}
+            {selectedCountries.length ? t.noDrugsFound : t.noCountry}
           </h3>
           <p className="text-xs text-slate-500 dark:text-slate-400 mb-4 max-w-sm mx-auto">
             {t.noDrugsFoundSub}
@@ -2984,7 +3014,7 @@ function DrugDirectoryTab({
           {drugs.map((drug, i) => (
             <React.Fragment key={drug.id}>
               {sortOrder === 'classAsc' && <ClassHeading drugs={drugs} index={i} />}
-              <DrugTileCard
+              <DrugTileCard showNames={showNames}
                 drug={drug}
                 showClass={sortOrder !== 'classAsc'}
                 lang={lang}
@@ -3005,7 +3035,7 @@ function DrugDirectoryTab({
           {drugs.map((drug, i) => (
             <React.Fragment key={drug.id}>
               {sortOrder === 'classAsc' && <ClassHeading drugs={drugs} index={i} />}
-              <DrugListCard drug={drug} showClass={sortOrder !== 'classAsc'} isComparing={compareList.some(d => d.id === drug.id)}
+              <DrugListCard showNames={showNames} drug={drug} showClass={sortOrder !== 'classAsc'} isComparing={compareList.some(d => d.id === drug.id)}
                 onToggleCompare={onToggleCompare} onOpenDetail={onOpenDetail} lang={lang} t={t} regions={selectedCountries} />
             </React.Fragment>
           ))}
@@ -3071,7 +3101,7 @@ function DrugDirectoryTab({
 
                       {/* FDA & Countries Column */}
                       <td className="py-3 px-4 align-top border-b border-slate-100 dark:border-slate-800">
-                        <CountryLines drug={drug} t={t} lang={lang} regions={selectedCountries} />
+                        <CountryLines drug={drug} t={t} lang={lang} regions={selectedCountries} showNames={false} />
                         {DLD_REG_STATUS[drug.id]?.us?.date && (
                           <div className="text-[10px] text-slate-400 dark:text-slate-500 mt-1 font-medium">
                             US FDA: {DLD_REG_STATUS[drug.id].us.date}
@@ -5953,6 +5983,13 @@ function DrugDetailModal({ drug, onClose, isComparing, onToggleCompare, lang = '
                                   ({reg.date})
                                 </span>
                               )}
+                            </div>
+                          )}
+
+                          {reg.s !== 'never' && (
+                            <div className="mt-2">
+                              <span className="text-[10px] font-bold text-slate-400 uppercase block">{t.namesToggle}:</span>
+                              <span className="font-medium text-slate-700 dark:text-slate-300">{holderIn(drug.id, r, lang)}</span>
                             </div>
                           )}
 
