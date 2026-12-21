@@ -1467,6 +1467,20 @@ const CPG_RENAL_MAX = {
   inclisiran: ['284', '284', '284', '284']
 };
 
+// Published rhabdomyolysis rates shown on the drug cards. A drug with no entry shows N/A: no figure was found, none is assumed.
+// Graham DJ et al. JAMA 2004;292:2585 (doi 10.1001/jama.292.21.2585): hospitalised cases per 10,000 person-years. US labels (openFDA, read 21 Dec 2026): trial incidence.
+const GRAHAM_STATIN = { v: '0.0044% / year', th: 'รวม atorvastatin, pravastatin, simvastatin แบบใช้เดี่ยว (JAMA 2004)', en: 'Atorvastatin, pravastatin and simvastatin pooled, used alone (JAMA 2004)' };
+const GRAHAM_FIBRATE = { v: '0.028% / year', th: 'กลุ่ม fibrate ใช้เดี่ยว; ร่วมกับ statin ข้างต้น 0.06% / ปี (JAMA 2004)', en: 'Fibrates as a group, used alone; with those statins 0.06% / year (JAMA 2004)' };
+const DLD_RHABDO = {
+  atorvastatin: GRAHAM_STATIN,
+  pravastatin: GRAHAM_STATIN,
+  simvastatin: { v: '0.0044% / year', th: GRAHAM_STATIN.th + '. ขนาด 80 mg: 0.4% ในการทดลอง (20 mg: ประมาณ 0%)', en: GRAHAM_STATIN.en + '. At 80 mg: 0.4% in a trial (20 mg: about 0%)' },
+  cerivastatin: { v: '0.053% / year', th: 'ใช้เดี่ยว; ร่วมกับ fibrate ประมาณ 10% / ปี (JAMA 2004)', en: 'Used alone; with a fibrate about 10% / year (JAMA 2004)' },
+  fenofibrate: GRAHAM_FIBRATE,
+  gemfibrozil: GRAHAM_FIBRATE,
+  simva_eze: { v: '0.09%', th: 'เทียบยาหลอก 0.02%, ติดตามมัธยฐาน 4.9 ปี (ฉลากยาสหรัฐ)', en: 'Versus 0.02% on placebo, median 4.9 years (US label)' }
+};
+
 // ---- Treatment Wizard logic (Thai CPG 2567: recommendations p.23-28, appendix 1, table 2.3, flowcharts 1-5) ----
 // Daily statin doses in mg by intensity (table 1.1).
 const WIZARD_DOSES = {
@@ -4001,6 +4015,7 @@ const DLD_CHANGELOG = [
     title: 'LDL simulator, guideline comparison, PREVENT risk score',
     titleEn: 'LDL simulator, guideline comparison, PREVENT risk score',
     features: [
+      'เพิ่มอัตราการเกิด rhabdomyolysis ท้ายการ์ดยา (ไม่มีตัวเลขตีพิมพ์ = N/A)',
       'ตรวจกับแนวทางไทย 2567: เพิ่มตารางขนาดสูงสุดตามการทำงานของไตในข้อมูลยา, อายุเบาหวาน ≥ 40, เกณฑ์ LDL ≥, ข้อบ่งชี้ pure EPA, การลอง statin เดิมซ้ำ, นัดตรวจ 4-12 สัปดาห์ และแก้ตัวเลขผลข้างเคียง',
       'Treatment Wizard สร้างใหม่ตามแนวทางไทย 2567: เลือกกลุ่มผู้ป่วย, คิด % ที่ต้องลด, จำกัดขนาดตามไต, ฟอกไต/CKD/เบาหวาน/stroke, เตือน fenofibrate ในไตเสื่อม และแก้ป้าย NLEM',
       'แก้สถานะ: Praluent ในญี่ปุ่นเป็น "เคยมี"; Simva+Eze และ Bempedoic+Eze ในญี่ปุ่น และ Rosuva+Eze ในอังกฤษ เป็น "ไม่เคยมี" (ไม่พบผลิตภัณฑ์)',
@@ -4048,6 +4063,7 @@ const DLD_CHANGELOG = [
       'หน้าใหม่ "เทียบแนวทาง" มีป้ายบอกที่มา RCPT / ESC / ACC ครอบคลุม RCPT 2024, ESC/EAS 2019+2025 และ ACC/AHA 2026; ตัวจำลองเลือกเป้าหมายตามแนวทางได้'
     ],
     featuresEn: [
+      'Rhabdomyolysis rate added at the bottom of each drug card (N/A where no published figure was found)',
       'Checked against the Thai CPG 2567: kidney maximum-dose table added to drug details; diabetes age ≥ 40, LDL thresholds, pure EPA indications, same-statin rechallenge, 4-12 week recheck and side-effect figures corrected',
       'Treatment Wizard rebuilt on the Thai CPG 2567: patient groups, required % reduction, kidney dose limits, dialysis/CKD/diabetes/stroke paths, fenofibrate kidney warning and corrected NLEM labels',
       'Status corrections: Praluent in Japan is now past; simvastatin+ezetimibe and bempedoic acid+ezetimibe in Japan, and rosuvastatin+ezetimibe in the UK, now show as never (no product found)',

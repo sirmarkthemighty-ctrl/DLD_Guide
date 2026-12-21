@@ -29,7 +29,7 @@ const helpers = ['trEn', 'nlemLetter', 'formatDose', 'formatLdlEffect', 'formatT
 const ctx = {};
 vm.createContext(ctx);
 vm.runInContext(dataSrc + '\n' + helpers.map(fnSource).join('\n') + `
-this.T = { CPG_RENAL_MAX, WIZARD_CAPS, wizardPlan, wizardNeed, wizardIntensity, wizardDoses, DLD_DRUGS, DLD_REG_STATUS, RISK_CATEGORIES, DLD_EN_TR, RCPT_RECS, DLD_SOURCES, GUIDELINES, COMPARE_TOPICS, COMPARE_TABLE, calculatePrevent, preventBand, calculateScore2, score2Band, simFromDrugs, ldlNearby, ESC_AVERAGE, escAverage, simGroups, LDL_AGENTS, LDL_COMBOS, LDL_MIN_REDUCTION, ldlFigure, simulateLdl, DLD_CHANGELOG, FOLLOWUP_GUIDE, FOLLOWUP_GUIDE_EN,
+this.T = { DLD_RHABDO, CPG_RENAL_MAX, WIZARD_CAPS, wizardPlan, wizardNeed, wizardIntensity, wizardDoses, DLD_DRUGS, DLD_REG_STATUS, RISK_CATEGORIES, DLD_EN_TR, RCPT_RECS, DLD_SOURCES, GUIDELINES, COMPARE_TOPICS, COMPARE_TABLE, calculatePrevent, preventBand, calculateScore2, score2Band, simFromDrugs, ldlNearby, ESC_AVERAGE, escAverage, simGroups, LDL_AGENTS, LDL_COMBOS, LDL_MIN_REDUCTION, ldlFigure, simulateLdl, DLD_CHANGELOG, FOLLOWUP_GUIDE, FOLLOWUP_GUIDE_EN,
   calculateThaiCvRisk, formatDose, formatLdlEffect, formatTiming, formatRenalDosing, formatNlemFull, formatNlemNote,
   formatNonStatinRole, formatPearls, formatPregnancy, formatInteraction, formatMonitoring, trEn };`, ctx);
 const T = ctx.T;
@@ -100,6 +100,8 @@ for (const [id, cap] of Object.entries(T.WIZARD_CAPS)) {
   check('renal table matches wizard cap ' + id, ['g60', '3a', '3b5', 'kt'].every((k, i) => Number(row[i].split('-').pop()) === cap[k]), JSON.stringify(row));
 }
 check('renal table ids are drugs', Object.keys(T.CPG_RENAL_MAX).every(id => drug(id)));
+
+check('rhabdo rates belong to drugs and have both languages', Object.entries(T.DLD_RHABDO).every(([id, r]) => drug(id) && /%/.test(r.v) && r.th && r.en));
 
 // ---- 3. Thai CV Risk Score (equation from Rama formular.js v2.5) ----
 const ref = { age: 55, sex: 'male', sbp: 135, dm: false, smoking: false, tc: 220, waist: 88, height: 165 };

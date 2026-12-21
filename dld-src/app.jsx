@@ -2343,6 +2343,17 @@ const renalNote = (drug, isEn) => ({
   danger: [isEn ? 'Contraindicated in Severe CKD / eGFR < 30' : 'ห้ามใช้ใน Severe CKD / eGFR < 30', 'border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-300', AlertTriangleIcon]
 }[drug.renalSafety]);
 
+function RhabdoLine({ drug, isEn }) {
+  const r = DLD_RHABDO[drug.id];
+  return (
+    <div className="mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] leading-snug" data-rhabdo>
+      <span className="text-slate-500 dark:text-slate-400">Rhabdomyolysis: </span>
+      <span className={r ? 'font-bold text-rose-700 dark:text-rose-300' : 'font-bold text-slate-400'}>{r ? r.v : 'N/A'}</span>
+      {r && <span className="block text-[10px] text-slate-500 dark:text-slate-400">{isEn ? r.en : r.th}</span>}
+    </div>
+  );
+}
+
 function DrugTileCard({ drug, showNames = true, showClass = true, isComparing, onToggleCompare, onOpenDetail, lang = 'th', t = DLD_TRANSLATIONS.th, regions = REG_COUNTRIES }) {
   const isEn = lang === 'en';
   const [tag, pill] = classTag(drug);
@@ -2405,6 +2416,7 @@ function DrugTileCard({ drug, showNames = true, showClass = true, isComparing, o
           <span>{renal[0]}</span>
         </div>
       )}
+      <RhabdoLine drug={drug} isEn={isEn} />
     </div>
   );
 }
@@ -2443,6 +2455,7 @@ function DrugListCard({ drug, showNames = true, showClass = true, isComparing, o
         ))}
         <span className="min-w-0 break-words"><span className="text-slate-500 dark:text-slate-400">{isEn ? 'Dose: ' : 'ขนาดยา: '}</span><span className="font-bold text-indigo-700 dark:text-indigo-300">{doses}</span></span>
       </div>
+      <RhabdoLine drug={drug} isEn={isEn} />
     </div>
   );
 }
