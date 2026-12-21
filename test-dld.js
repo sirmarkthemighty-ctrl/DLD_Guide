@@ -29,7 +29,7 @@ const helpers = ['trEn', 'nlemLetter', 'formatDose', 'formatLdlEffect', 'formatT
 const ctx = {};
 vm.createContext(ctx);
 vm.runInContext(dataSrc + '\n' + helpers.map(fnSource).join('\n') + `
-this.T = { DLD_DRUGS, DLD_REG_STATUS, RISK_CATEGORIES, DLD_EN_TR, RCPT_RECS, DLD_SOURCES, DLD_CHANGELOG, FOLLOWUP_GUIDE, FOLLOWUP_GUIDE_EN,
+this.T = { DLD_DRUGS, DLD_REG_STATUS, RISK_CATEGORIES, DLD_EN_TR, RCPT_RECS, DLD_SOURCES, GUIDELINES, COMPARE_TOPICS, simGroups, LDL_AGENTS, LDL_COMBOS, LDL_MIN_REDUCTION, ldlFigure, simulateLdl, DLD_CHANGELOG, FOLLOWUP_GUIDE, FOLLOWUP_GUIDE_EN,
   calculateThaiCvRisk, formatDose, formatLdlEffect, formatTiming, formatRenalDosing, formatNlemFull, formatNlemNote,
   formatNonStatinRole, formatPearls, formatPregnancy, formatInteraction, formatMonitoring, trEn };`, ctx);
 const T = ctx.T;
@@ -119,6 +119,35 @@ check('every changelog entry has English text', T.DLD_CHANGELOG.every(e => e.fea
 check('changelog: equal EN and TH line counts', T.DLD_CHANGELOG.every(e => (e.features || []).length === (e.featuresEn || []).length && (e.bugs || []).length === (e.bugsEn || []).length), T.DLD_CHANGELOG.filter(e => (e.features || []).length !== (e.featuresEn || []).length || (e.bugs || []).length !== (e.bugsEn || []).length).map(e => e.version).join());
 check('sources have check dates', T.DLD_SOURCES.every(s => /^\d{4}-\d{2}-\d{2}$/.test(s.date)));
 check('follow-up guides match in structure', T.FOLLOWUP_GUIDE.notAtGoal.steps.length === T.FOLLOWUP_GUIDE_EN.notAtGoal.steps.length);
+
+// ---- LDL lowering simulator ----
+const cited = x => x.trials.length && x.trials.every(t => t.text && /^10\./.test(t.doi));
+check('every agent and combination cites a trial and DOI', T.LDL_AGENTS.every(cited) && T.LDL_COMBOS.every(cited));
+check('no drug leaves baseline unchanged', T.simulateLdl(160, [], 'ascvd').projected[0] === 160);
+check('single statin uses its own figure', T.ldlFigure(['statin_high']).range.join() === '51,51');
+check('single ezetimibe uses the monotherapy figure', T.ldlFigure(['ezetimibe']).range[0] === 18.6);
+check('inclisiran alone is unknown', T.ldlFigure(['inclisiran']).kind === 'unknown');
+check('tested pair shows the trial total', T.ldlFigure(['statin_high', 'ezetimibe']).range.join() === '60,70');
+check('untested combination is unknown, not calculated', ['statin_low,ezetimibe', 'statin_high,ezetimibe,pcsk9_mab', 'ezetimibe,pcsk9_mab', 'statin_low,pcsk9_mab']
+  .every(x => T.simulateLdl(160, x.split(','), 'ascvd').status === 'unknown' && T.ldlFigure(x.split(',')).kind === 'unknown'));
+const addon = T.simulateLdl(160, ['statin_high', 'pcsk9_mab'], 'ascvd');
+check('add-on figure is not turned into a projected LDL', addon.kind === 'addon' && addon.projected === null && addon.range.join() === '63,75');
+const s1 = T.simulateLdl(160, ['statin_high'], 'ascvd');
+check('not at target: states what is still needed', s1.status === 'not' && Math.abs((1 - s1.morePct / 100) * s1.projected[1] - s1.goal) < 0.1);
+check('a range that straddles the target says depends', T.simulateLdl(160, ['statin_high', 'ezetimibe'], 'ascvd').status === 'met' && T.simulateLdl(200, ['statin_high', 'ezetimibe'], 'ascvd').status === 'depends');
+check('below target but under the minimum % is not met', T.simulateLdl(65, [], 'ascvd').status === 'not');
+check('every risk tier has a minimum reduction', Object.keys(T.RISK_CATEGORIES).every(k => T.LDL_MIN_REDUCTION[k] >= 30));
+
+// ---- guideline comparison ----
+check('three labelled guidelines', T.GUIDELINES.map(g => g.id).join() === 'rcpt,esc,acc' && T.GUIDELINES.every(g => g.name && /^https:/.test(g.url)));
+for (const topic of T.COMPARE_TOPICS) {
+  check(topic.id + ': has Thai guideline rows', topic.rows.rcpt && topic.rows.rcpt.length > 0);
+  check(topic.id + ': every guideline is rows or explicitly not added', T.GUIDELINES.every(g => topic.rows[g.id] === null || (topic.rows[g.id] || []).every(r => r.th && r.en && !hasThai(r.en))));
+}
+
+check('all guideline columns filled', T.COMPARE_TOPICS.every(x => T.GUIDELINES.every(g => x.rows[g.id] && x.rows[g.id].length)));
+for (const g of T.GUIDELINES) for (const c of T.simGroups(g.id)) check(g.id + '/' + c.id + ': simulator target', c.target > 0 && c.minPct >= 0 && T.simulateLdl(200, [], c.id, g.id).target === c.target);
+check('ESC very high risk is 55, ACC ASCVD not very high is 70', T.simGroups('esc')[0].target === 55 && T.simGroups('acc')[1].target === 70);
 
 // ---- 6. source hygiene ----
 // a literal backslash-n typed inside JSX text renders on screen (this happened in 22 places)

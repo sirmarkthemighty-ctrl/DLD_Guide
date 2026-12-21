@@ -201,6 +201,10 @@ const DLD_TRANSLATIONS = {
     toolsLabel: 'คู่มือและเครื่องมือ:',
     calculatorBtn: 'Thai CV Risk Calculator',
     calcShort: 'ความเสี่ยง',
+    simShort: 'ลด LDL',
+    simBtn: 'จำลองการลด LDL',
+    cmpShort: 'แนวทาง',
+    cmpBtn: 'เทียบแนวทาง',
     wizardShort: 'เริ่มยา',
     followupShort: 'ติดตาม',
     wizardBtn: 'แนวทางเริ่มยา (Wizard)',
@@ -323,6 +327,10 @@ const DLD_TRANSLATIONS = {
     toolsLabel: 'Clinical Guides & Tools:',
     calculatorBtn: 'Thai CV Risk Calculator',
     calcShort: 'Risk',
+    simShort: 'LDL sim',
+    simBtn: 'LDL Simulator',
+    cmpShort: 'Guidelines',
+    cmpBtn: 'Compare Guidelines',
     wizardShort: 'Wizard',
     followupShort: 'Follow-up',
     wizardBtn: 'Treatment Wizard',
@@ -1266,7 +1274,7 @@ function App() {
   const t = DLD_TRANSLATIONS[lang] || DLD_TRANSLATIONS.th;
   const [isRefOpen, setIsRefOpen] = useState(false);
 
-  const [activeModal, setActiveModal] = useState(null); // null | 'calculator' | 'wizard' | 'followup'
+  const [activeModal, setActiveModal] = useState(null); // null | 'calculator' | 'wizard' | 'followup' | 'simulator' | 'compare'
   const [isChangelogOpen, setIsChangelogOpen] = useState(false);
   const [viewMode, setViewMode] = useState('grid'); // 'grid' (tile) | 'list' | 'table'
   const [searchTerm, setSearchTerm] = useState('');
@@ -1513,6 +1521,8 @@ function App() {
           onOpenCalculator={() => setActiveModal('calculator')}
           onOpenWizard={() => setActiveModal('wizard')}
           onOpenFollowup={() => setActiveModal('followup')}
+          onOpenSimulator={() => setActiveModal('simulator')}
+          onOpenCompare={() => setActiveModal('compare')}
           onOpenRef={() => setIsRefOpen(prev => !prev)}
           onOpenLegend={() => setIsLegendOpen(true)}
           lang={lang}
@@ -1690,6 +1700,42 @@ function App() {
                 lang={lang}
                 t={t}
               />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Pop-up Modal: LDL lowering simulator */}
+      {activeModal === 'simulator' && (
+        <div className="fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 animate-in fade-in">
+          <div className="bg-white dark:bg-slate-900 w-full max-w-3xl max-h-[92vh] rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden animate-in zoom-in-95 duration-150">
+            <div className="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0 bg-slate-50 dark:bg-slate-800/60">
+              <h3 className="text-base font-bold text-slate-900 dark:text-white leading-tight">{lang === 'en' ? 'LDL Lowering Simulator' : 'จำลองการลด LDL-C'}</h3>
+              <button onClick={() => setActiveModal(null)} aria-label={lang === 'en' ? 'Close' : 'ปิด'} title={lang === 'en' ? 'Close' : 'ปิด'}
+                className="p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                <XIcon className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="flex-1 overflow-y-auto p-4 sm:p-5">
+              <LdlSimulatorTab lang={lang} />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Pop-up Modal: guideline comparison */}
+      {activeModal === 'compare' && (
+        <div className="fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 animate-in fade-in">
+          <div className="bg-white dark:bg-slate-900 w-full max-w-3xl max-h-[92vh] rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden animate-in zoom-in-95 duration-150">
+            <div className="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0 bg-slate-50 dark:bg-slate-800/60">
+              <h3 className="text-base font-bold text-slate-900 dark:text-white leading-tight">{lang === 'en' ? 'Compare Guidelines' : 'เทียบแนวทางเวชปฏิบัติ'}</h3>
+              <button onClick={() => setActiveModal(null)} aria-label={lang === 'en' ? 'Close' : 'ปิด'} title={lang === 'en' ? 'Close' : 'ปิด'}
+                className="p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                <XIcon className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="flex-1 overflow-y-auto p-4 sm:p-5">
+              <GuidelineCompareTab lang={lang} />
             </div>
           </div>
         </div>
@@ -2326,6 +2372,8 @@ function DrugDirectoryTab({
   onOpenCalculator = () => {},
   onOpenWizard = () => {},
   onOpenFollowup = () => {},
+  onOpenSimulator = () => {},
+  onOpenCompare = () => {},
   onOpenRef = () => {},
   onOpenLegend = () => {},
   viewMode,
@@ -2427,7 +2475,7 @@ function DrugDirectoryTab({
       {/* Sticky Pinned Clinical Tools & Controls Bar (matching Bronchodilator) */}
       <div className="sticky top-0 z-30 pt-2 pb-2 -mt-2 bg-slate-50/95 dark:bg-slate-950/95 backdrop-blur-md space-y-2 print:hidden">
         {/* Guides button row */}
-        <div className="grid grid-cols-3 gap-1.5 sm:gap-2 w-full">
+        <div className="grid grid-cols-3 sm:grid-cols-5 gap-1.5 sm:gap-2 w-full">
           <button
             onClick={onOpenCalculator}
             className="flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 dark:hover:bg-rose-950/70 border border-rose-200 dark:border-rose-900 text-rose-700 dark:text-rose-300 px-1.5 py-1.5 sm:px-3 sm:py-2 rounded-xl font-bold shadow-xs transition-all active:scale-95 text-[11px] sm:text-sm leading-tight cursor-pointer"
@@ -2457,6 +2505,28 @@ function DrugDirectoryTab({
             <ActivityIcon className="w-4 h-4 shrink-0" />
             <span className="sm:hidden">{t.followupShort}</span>
             <span className="hidden sm:inline truncate">{t.followupBtn}</span>
+          </button>
+          <button
+            onClick={onOpenSimulator}
+            data-open-simulator
+            className="flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 bg-sky-50 hover:bg-sky-100 dark:bg-sky-950/40 dark:hover:bg-sky-950/70 border border-sky-200 dark:border-sky-900 text-sky-700 dark:text-sky-300 px-1.5 py-1.5 sm:px-3 sm:py-2 rounded-xl font-bold shadow-xs transition-all active:scale-95 text-[11px] sm:text-sm leading-tight cursor-pointer"
+            title={t.simBtn}
+            aria-label={t.simBtn}
+          >
+            <ArrowUpDownIcon className="w-4 h-4 shrink-0" />
+            <span className="sm:hidden">{t.simShort}</span>
+            <span className="hidden sm:inline truncate">{t.simBtn}</span>
+          </button>
+          <button
+            onClick={onOpenCompare}
+            data-open-compare
+            className="flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40 dark:hover:bg-amber-950/70 border border-amber-200 dark:border-amber-900 text-amber-800 dark:text-amber-300 px-1.5 py-1.5 sm:px-3 sm:py-2 rounded-xl font-bold shadow-xs transition-all active:scale-95 text-[11px] sm:text-sm leading-tight cursor-pointer"
+            title={t.cmpBtn}
+            aria-label={t.cmpBtn}
+          >
+            <BookOpenIcon className="w-4 h-4 shrink-0" />
+            <span className="sm:hidden">{t.cmpShort}</span>
+            <span className="hidden sm:inline truncate">{t.cmpBtn}</span>
           </button>
         </div>
 
@@ -3698,6 +3768,172 @@ ${model === 'lab' ? `ผลเลือด: Total Cholesterol ${tc} mg/dL, HDL-C
           </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+// ==========================================
+// LDL LOWERING SIMULATOR
+// ==========================================
+function LdlSimulatorTab({ lang = 'th' }) {
+  const isEn = lang === 'en';
+  const [baseline, setBaseline] = useState(160);
+  const [riskId, setRiskId] = useState('ascvd');
+  const [ids, setIds] = useState(['statin_high']);
+  const [gl, setGl] = useState('rcpt');
+  const pickGl = (id) => { setGl(id); setRiskId(simGroups(id)[0].id); };
+  const base = Math.min(Math.max(Number(baseline) || 0, 1), 1000);
+  const r = simulateLdl(base, ids, riskId, gl);
+  // one statin intensity and one PCSK9-directed drug at a time
+  const toggle = (agent) => setIds(prev => prev.includes(agent.id)
+    ? prev.filter(id => id !== agent.id)
+    : [...prev.filter(id => LDL_AGENTS.find(a => a.id === id).group !== agent.group), agent.id]);
+  const unknown = isEn ? 'Unknown' : 'ไม่ทราบ';
+  const span = (v) => Math.round(v[0]) === Math.round(v[1]) ? String(Math.round(v[0])) : `${Math.round(v[0])}-${Math.round(v[1])}`;
+  const pct = (v) => (v ? `−${span(v)}%` : unknown);
+  // each drug's own figures, shown whatever else is picked
+  const own = (a) => a.group === 'statin'
+    ? pct(a.alone)
+    : `${isEn ? 'on statin' : 'ร่วมกับ statin'} ${pct(a.on)} · ${isEn ? 'alone' : 'ยาเดี่ยว'} ${pct(a.alone)}`;
+  const picked = LDL_AGENTS.filter(a => ids.includes(a.id));
+  const noNumber = isEn ? 'Unknown (no trial numbers)' : 'ไม่ทราบ (ไม่มีตัวเลขจากการศึกษา)';
+
+  const verdict = {
+    met: isEn ? '✓ Target reached' : '✓ ถึงเป้าหมาย',
+    depends: isEn ? 'Depends on the statin and dose used: recheck lipids' : 'ขึ้นกับชนิดและขนาด statin: ควรตรวจไขมันซ้ำ',
+    not: isEn ? `Still needed: ${Math.ceil(r.morePct)}% more (below ${Math.round(r.goal)} mg/dL)` : `ยังต้องลดอีก ${Math.ceil(r.morePct)}% (ให้ต่ำกว่า ${Math.round(r.goal)} mg/dL)`,
+    unknown: noNumber
+  }[r.status];
+  const tone = r.status === 'met' ? 'bg-emerald-50 border-emerald-200 dark:bg-emerald-950/40 dark:border-emerald-900'
+    : r.status === 'unknown' ? 'bg-slate-50 border-slate-200 dark:bg-slate-800/60 dark:border-slate-700'
+    : 'bg-amber-50 border-amber-200 dark:bg-amber-950/40 dark:border-amber-900';
+  const cell = (label, value) => (
+    <div>
+      <div className="text-[10px] font-bold uppercase text-slate-500">{label}</div>
+      <div className={`${value === unknown ? 'text-base' : 'text-2xl'} font-black text-slate-900 dark:text-white leading-8`}>{value}</div>
+    </div>
+  );
+  const sources = (trials) => trials.map(t => (
+    <a key={t.text} href={`https://doi.org/${t.doi}`} target="_blank" rel="noopener noreferrer" className="block mt-0.5 text-[11px] text-slate-500 dark:text-slate-400 underline decoration-dotted break-words">{t.text}</a>
+  ));
+
+  return (
+    <div className="max-w-3xl mx-auto space-y-4 text-xs">
+      <div className="flex flex-wrap items-center gap-1.5">
+        <span className="font-bold text-slate-700 dark:text-slate-300">{isEn ? 'Targets by' : 'เป้าหมายตาม'}</span>
+        {GUIDELINES.map(g => (
+          <button key={g.id} type="button" onClick={() => pickGl(g.id)} aria-pressed={g.id === gl} data-sim-gl={g.id}
+            className={`px-3 py-1 rounded-full font-bold border cursor-pointer ${g.id === gl ? g.badge : 'bg-slate-100 text-slate-500 border-transparent dark:bg-slate-800 dark:text-slate-400'}`}>
+            {g.name}
+          </button>
+        ))}
+      </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <label className="block">
+          <span className="block font-bold text-slate-700 dark:text-slate-300 mb-1">{isEn ? 'Baseline LDL-C before treatment (mg/dL)' : 'LDL-C เริ่มต้นก่อนรักษา (mg/dL)'}</span>
+          <input type="number" inputMode="numeric" min="1" max="1000" value={baseline} onChange={(e) => setBaseline(e.target.value)}
+            className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-base font-bold" />
+        </label>
+        <label className="block">
+          <span className="block font-bold text-slate-700 dark:text-slate-300 mb-1">{isEn ? 'Risk group' : 'กลุ่มความเสี่ยง'}</span>
+          <select value={riskId} onChange={(e) => setRiskId(e.target.value)}
+            className="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-semibold">
+            {simGroups(gl).map(c => <option key={c.id} value={c.id}>{isEn ? c.nameEn : c.nameTh}</option>)}
+          </select>
+        </label>
+      </div>
+
+      {/* Result */}
+      <div data-sim-result className={`rounded-2xl border p-4 ${tone}`}>
+        {picked.length > 1 && <div className="mb-2 text-center font-bold text-slate-700 dark:text-slate-300">{isEn ? 'Combination (trial figures only)' : 'สูตรร่วม (เฉพาะตัวเลขจากการศึกษา)'}</div>}
+        <div className="grid grid-cols-3 gap-2 text-center">
+          {cell(isEn ? 'Projected LDL-C' : 'LDL-C ที่คาดว่าจะได้', r.projected ? span(r.projected) : unknown)}
+          {cell(isEn ? 'Lowering' : 'ลดลง', r.kind === 'total' || r.kind === 'none' ? `${span(r.range)}%` : unknown)}
+          <div>
+            {cell(isEn ? 'Target' : 'เป้าหมาย', `<${r.target}`)}
+            {r.minPct > 0 && <div className="text-[10px] text-slate-500">{isEn ? `and ≥ ${r.minPct}% lowering` : `และลด ≥ ${r.minPct}%`}</div>}
+            <SourceBadge id={gl} />
+          </div>
+        </div>
+        <p className="mt-2 text-center font-bold text-slate-900 dark:text-white">{verdict}</p>
+        {r.kind === 'addon' && (
+          <p data-sim-addon className="mt-1 text-center text-slate-700 dark:text-slate-300">
+            {isEn
+              ? `Trial figure: ${span(r.range)}% further lowering on top of background therapy. No trial figure for the total from untreated LDL-C.`
+              : `ตัวเลขจากการศึกษา: ลดเพิ่มอีก ${span(r.range)}% จากยาที่ใช้อยู่ ไม่มีตัวเลขผลรวมจาก LDL-C ก่อนรักษา`}
+          </p>
+        )}
+        {picked.length > 1 && <div className="text-center">{sources(r.trials)}</div>}
+        {picked.length > 0 && (
+          <ul data-sim-separate className="mt-3 pt-2 border-t border-slate-200 dark:border-slate-700 space-y-0.5 text-slate-700 dark:text-slate-300">
+            {picked.map(a => <li key={a.id} className="flex flex-wrap justify-between gap-x-2"><span>{a.name}</span><span className="font-bold">{own(a)}</span></li>)}
+          </ul>
+        )}
+      </div>
+
+      {/* Drug picker with each drug's own figures and trials */}
+      <div className="space-y-1.5">
+        {LDL_AGENTS.map(a => {
+          const on = ids.includes(a.id);
+          return (
+            <div key={a.id} className={`rounded-xl border p-2.5 ${on ? 'bg-teal-50 border-teal-300 dark:bg-teal-950/50 dark:border-teal-800' : 'bg-white border-slate-200 dark:bg-slate-900 dark:border-slate-700'}`}>
+              <button type="button" onClick={() => toggle(a)} aria-pressed={on} data-sim-agent={a.id} className="w-full flex flex-wrap items-center justify-between gap-x-2 text-left cursor-pointer">
+                <span className="font-bold text-sm text-slate-900 dark:text-white">{on ? '✓ ' : '+ '}{a.name}</span>
+                <span className="font-black text-teal-700 dark:text-teal-300">{own(a)}</span>
+              </button>
+              {sources(a.trials)}
+            </div>
+          );
+        })}
+      </div>
+
+      <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+        {isEn
+          ? 'Trial averages in the trial patients; response differs, so recheck lipids 4-12 weeks after any change. Combinations without a direct trial figure are shown as unknown. Targets follow RCPT 2024.'
+          : 'เป็นค่าเฉลี่ยจากผู้ป่วยในการศึกษา ผู้ป่วยแต่ละรายตอบสนองต่างกัน ควรตรวจไขมันซ้ำ 4-12 สัปดาห์หลังปรับยา สูตรร่วมที่ไม่มีตัวเลขจากการศึกษาจะแสดงว่าไม่ทราบ เป้าหมายตาม RCPT 2024'}
+      </p>
+    </div>
+  );
+}
+
+// ==========================================
+// GUIDELINE COMPARISON
+// ==========================================
+function SourceBadge({ id }) {
+  const g = GUIDELINES.find(x => x.id === id);
+  return <a href={g.url} target="_blank" rel="noopener noreferrer" className={`inline-block shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded border whitespace-nowrap ${g.badge}`}>{g.name}</a>;
+}
+
+function GuidelineCompareTab({ lang = 'th' }) {
+  const isEn = lang === 'en';
+  const [topicId, setTopicId] = useState('ldl');
+  const topic = COMPARE_TOPICS.find(x => x.id === topicId);
+  return (
+    <div className="max-w-3xl mx-auto space-y-3 text-xs">
+      <div className="flex flex-wrap gap-1.5">
+        {COMPARE_TOPICS.map(x => (
+          <button key={x.id} type="button" onClick={() => setTopicId(x.id)} aria-pressed={x.id === topicId} data-cmp-topic={x.id}
+            className={`px-3 py-1 rounded-full font-semibold border cursor-pointer ${x.id === topicId ? 'bg-teal-100 text-teal-800 border-teal-200 dark:bg-teal-950 dark:text-teal-300 dark:border-teal-900' : 'bg-slate-100 text-slate-600 border-transparent dark:bg-slate-800 dark:text-slate-400'}`}>
+            {isEn ? x.en : x.th}
+          </button>
+        ))}
+      </div>
+      {GUIDELINES.map(g => {
+        const rows = topic.rows[g.id];
+        return (
+          <section key={g.id} data-cmp-source={g.id} className="rounded-xl border border-slate-200 dark:border-slate-700 p-3 space-y-1.5">
+            <SourceBadge id={g.id} />
+            {rows ? rows.map((row, i) => (
+              <div key={i} className="flex flex-wrap items-start justify-between gap-x-2 text-slate-800 dark:text-slate-200 leading-relaxed">
+                <span className="min-w-0 flex-1">{isEn ? row.en : row.th}</span>
+                {row.grade && <span className="shrink-0 text-[10px] font-bold text-slate-500 dark:text-slate-400">{row.grade}</span>}
+              </div>
+            )) : (
+              <p className="text-slate-500 dark:text-slate-400">{isEn ? 'Not added yet: the guideline text has not been read' : 'ยังไม่ได้ใส่: ยังไม่ได้อ่านเนื้อหาแนวทาง'}</p>
+            )}
+          </section>
+        );
+      })}
     </div>
   );
 }

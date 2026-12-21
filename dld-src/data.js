@@ -2467,9 +2467,463 @@ const DLD_SOURCES = [
 // Drugs whose Thai FDA registration could not be confirmed (see DLD_SOURCES)
 const DLD_UNVERIFIED = {"ciprofibrate":["reg"]};
 
-const APP_VERSION = "v1.5.2";
+// LDL lowering simulator. Every figure is from the abstract of a cited trial (PubMed, checked 2026-12-21).
+// Nothing is calculated for combinations: they show a trial figure or "unknown".
+// Ranges are [low, high] % LDL-C reduction. alone = from untreated LDL-C; on = further lowering on top of a statin.
+const LDL_AGENTS = [
+  { id: 'statin_low', group: 'statin', name: 'Low-intensity statin', alone: [18, 18], on: null,
+    trials: [{ text: 'MEGA (Lancet 2006): pravastatin 10-20 mg, -18%', doi: '10.1016/S0140-6736(06)69472-5' }] },
+  { id: 'statin_mod', group: 'statin', name: 'Moderate-intensity statin', alone: [38, 38], on: null,
+    trials: [{ text: 'CURVES (Am J Cardiol 1998): atorvastatin 10 mg, -38%', doi: '10.1016/s0002-9149(97)00965-x' }] },
+  { id: 'statin_high', group: 'statin', name: 'High-intensity statin', alone: [51, 51], on: null,
+    trials: [{ text: 'CURVES (Am J Cardiol 1998): atorvastatin 40 mg, -51%', doi: '10.1016/s0002-9149(97)00965-x' }] },
+  { id: 'ezetimibe', group: 'ezetimibe', name: 'Ezetimibe 10 mg', alone: [18.6, 18.6], on: [23, 23],
+    trials: [{ text: 'On statin: IMPROVE-IT (NEJM 2015), simvastatin, LDL-C 69.5 to 53.7 mg/dL', doi: '10.1056/NEJMoa1410489' },
+      { text: 'Alone: Pandor meta-analysis (J Intern Med 2009)', doi: '10.1111/j.1365-2796.2008.02062.x' }] },
+  { id: 'bempedoic', group: 'bempedoic', name: 'Bempedoic acid 180 mg', alone: [21, 21], on: [18, 18],
+    trials: [{ text: 'On statin: CLEAR Harmony (NEJM 2019)', doi: '10.1056/NEJMoa1803917' },
+      { text: 'Statin-intolerant: CLEAR Outcomes (NEJM 2023)', doi: '10.1056/NEJMoa2215024' }] },
+  { id: 'pcsk9_mab', group: 'pcsk9', name: 'PCSK9 antibody (evolocumab, alirocumab)', alone: [55, 57], on: [59, 59],
+    trials: [{ text: 'On statin: FOURIER (NEJM 2017), evolocumab', doi: '10.1056/NEJMoa1615664' },
+      { text: 'Alone: MENDEL-2 (J Am Coll Cardiol 2014), evolocumab', doi: '10.1016/j.jacc.2014.03.018' }] },
+  { id: 'inclisiran', group: 'pcsk9', name: 'Inclisiran', alone: null, on: [50, 52],
+    trials: [{ text: 'On statin: ORION-10 / ORION-11 (NEJM 2020), day 510', doi: '10.1056/NEJMoa1912387' }] }
+];
+
+// Combinations tested directly. statin: allowed intensities, or 'any' (statin or none). add: the non-statin drugs.
+// kind total = from untreated LDL-C; addon = further lowering on top of background therapy.
+const LDL_COMBOS = [
+  { statin: ['statin_mod'], add: ['ezetimibe'], kind: 'total', range: [50, 50],
+    trials: [{ text: 'Atorvastatin 10 mg + ezetimibe (Ballantyne, Circulation 2003)', doi: '10.1161/01.CIR.0000068312.21969.C8' }] },
+  { statin: ['statin_high'], add: ['ezetimibe'], kind: 'total', range: [60, 70],
+    trials: [{ text: 'Atorvastatin + ezetimibe, up to -60% (Ballantyne, Circulation 2003)', doi: '10.1161/01.CIR.0000068312.21969.C8' },
+      { text: 'Rosuvastatin 40 mg + ezetimibe, -70% (EXPLORER, Am J Cardiol 2007)', doi: '10.1016/j.amjcard.2006.10.022' }] },
+  { statin: ['statin_low', 'statin_mod', 'statin_high'], add: ['bempedoic'], kind: 'addon', range: [18, 18],
+    trials: [{ text: 'CLEAR Harmony (NEJM 2019)', doi: '10.1056/NEJMoa1803917' }] },
+  { statin: ['statin_mod', 'statin_high'], add: ['pcsk9_mab'], kind: 'addon', range: [63, 75],
+    trials: [{ text: 'Evolocumab + statin, 12 weeks (LAPLACE-2, JAMA 2014)', doi: '10.1001/jama.2014.4030' }] },
+  { statin: ['statin_low', 'statin_mod', 'statin_high'], add: ['inclisiran'], kind: 'addon', range: [50, 52],
+    trials: [{ text: 'ORION-10 / ORION-11 (NEJM 2020)', doi: '10.1056/NEJMoa1912387' }] },
+  { statin: 'any', add: ['bempedoic', 'ezetimibe'], kind: 'addon', range: [38, 38],
+    trials: [{ text: 'Bempedoic acid + ezetimibe fixed dose (Ballantyne, Eur J Prev Cardiol 2020)', doi: '10.1177/2047487319864671' }] }
+];
+// minimum % reduction that goes with each risk tier's target (RCPT 2024, same wording as RISK_CATEGORIES)
+const LDL_MIN_REDUCTION = { ascvd: 50, acs: 50, high: 50, ldl190: 50, moderate: 30, low: 30 };
+
+// The trial figure for a selection: { kind: 'none' | 'total' | 'addon' | 'unknown', range, trials }
+function ldlFigure(ids) {
+  const picked = LDL_AGENTS.filter(a => ids.includes(a.id));
+  if (!picked.length) return { kind: 'none', range: [0, 0], trials: [] };
+  if (picked.length === 1) {
+    const a = picked[0];
+    return a.alone ? { kind: 'total', range: a.alone, trials: a.trials } : { kind: 'unknown', trials: [] };
+  }
+  const statin = picked.find(a => a.group === 'statin');
+  const add = picked.filter(a => a.group !== 'statin').map(a => a.id).sort().join();
+  const c = LDL_COMBOS.find(x => [...x.add].sort().join() === add && (x.statin === 'any' || (statin && x.statin.includes(statin.id))));
+  return c ? { kind: c.kind, range: c.range, trials: c.trials } : { kind: 'unknown', trials: [] };
+}
+
+// Projected LDL-C and target status; only a 'total' figure (or no drug) can be projected from untreated LDL-C
+const SIM_EXTRA = {
+ "esc": [
+  {
+   "id": "vhr",
+   "nameTh": "ความเสี่ยงสูงมาก (รวม ASCVD)",
+   "nameEn": "Very high risk (includes ASCVD)",
+   "target": 55,
+   "minPct": 50
+  },
+  {
+   "id": "recurrent",
+   "nameTh": "เกิดเหตุการณ์ซ้ำใน 2 ปี (IIb)",
+   "nameEn": "Second event within 2 years (IIb)",
+   "target": 40,
+   "minPct": 0
+  },
+  {
+   "id": "high",
+   "nameTh": "ความเสี่ยงสูง",
+   "nameEn": "High risk",
+   "target": 70,
+   "minPct": 50
+  },
+  {
+   "id": "moderate",
+   "nameTh": "ความเสี่ยงปานกลาง",
+   "nameEn": "Moderate risk",
+   "target": 100,
+   "minPct": 0
+  },
+  {
+   "id": "low",
+   "nameTh": "ความเสี่ยงต่ำ",
+   "nameEn": "Low risk",
+   "target": 116,
+   "minPct": 0
+  }
+ ],
+ "acc": [
+  {
+   "id": "vhr",
+   "nameTh": "ASCVD ความเสี่ยงสูงมาก",
+   "nameEn": "ASCVD, very high risk",
+   "target": 55,
+   "minPct": 0
+  },
+  {
+   "id": "ascvd",
+   "nameTh": "ASCVD ที่ไม่ใช่ความเสี่ยงสูงมาก",
+   "nameEn": "ASCVD, not very high risk",
+   "target": 70,
+   "minPct": 50
+  },
+  {
+   "id": "sevfh",
+   "nameTh": "LDL-C ≥ 190 + HeFH/ปัจจัยเสี่ยง/CAC",
+   "nameEn": "LDL-C ≥ 190 with HeFH/risk features",
+   "target": 70,
+   "minPct": 0
+  },
+  {
+   "id": "sev",
+   "nameTh": "LDL-C ≥ 190 ไม่มีปัจจัยเพิ่ม",
+   "nameEn": "LDL-C ≥ 190, no added features",
+   "target": 100,
+   "minPct": 0
+  },
+  {
+   "id": "dmrf",
+   "nameTh": "เบาหวาน + ปัจจัยเสี่ยงหลายข้อ",
+   "nameEn": "Diabetes with multiple risk factors",
+   "target": 70,
+   "minPct": 50
+  },
+  {
+   "id": "dm",
+   "nameTh": "เบาหวาน อายุ 40-75 ปี",
+   "nameEn": "Diabetes aged 40-75",
+   "target": 100,
+   "minPct": 30
+  },
+  {
+   "id": "p10",
+   "nameTh": "PREVENT 10 ปี ≥ 10%",
+   "nameEn": "PREVENT 10-year ≥ 10%",
+   "target": 70,
+   "minPct": 0
+  },
+  {
+   "id": "p3",
+   "nameTh": "PREVENT 10 ปี 3 ถึง < 10%",
+   "nameEn": "PREVENT 10-year 3% to < 10%",
+   "target": 100,
+   "minPct": 0
+  }
+ ]
+};
+function simGroups(gl) {
+  return gl === 'rcpt'
+    ? Object.values(RISK_CATEGORIES).map(c => ({ id: c.id, nameTh: c.nameTh, nameEn: c.nameEn, target: c.targetLdlNum, minPct: LDL_MIN_REDUCTION[c.id] }))
+    : SIM_EXTRA[gl];
+}
+function simulateLdl(baseline, ids, riskId, gl = 'rcpt') {
+  const f = ldlFigure(ids);
+  const { target, minPct } = simGroups(gl).find(x => x.id === riskId);
+  const goal = Math.min(target, baseline * (1 - minPct / 100));
+  if (f.kind !== 'total' && f.kind !== 'none') return { ...f, target, minPct, goal, projected: null, status: 'unknown', morePct: null };
+  const after = (pct) => baseline * (1 - pct / 100);
+  const meets = (pct) => after(pct) < target && pct >= minPct;
+  const status = meets(f.range[0]) ? 'met' : !meets(f.range[1]) ? 'not' : 'depends';
+  const morePct = status === 'met' ? 0 : Math.max((1 - goal / after(f.range[0])) * 100, 0);
+  return { ...f, target, minPct, goal, projected: [after(f.range[1]), after(f.range[0])], status, morePct };
+}
+
+// Guideline comparison. rows: null = the guideline text has not been read yet (never fill from memory).
+// Colours follow the country chips: TH emerald, EU amber, US blue.
+const GUIDELINES = [
+  { id: 'rcpt', name: 'RCPT 2024', badge: 'bg-emerald-100 text-emerald-800 border-emerald-200 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-900', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11650434/' },
+  { id: 'esc', name: 'ESC/EAS 2025', badge: 'bg-amber-100 text-amber-900 border-amber-200 dark:bg-amber-950 dark:text-amber-300 dark:border-amber-900', url: 'https://doi.org/10.1093/eurheartj/ehaf190' },
+  { id: 'acc', name: 'ACC/AHA 2026', badge: 'bg-blue-100 text-blue-800 border-blue-200 dark:bg-blue-950 dark:text-blue-300 dark:border-blue-900', url: 'https://doi.org/10.1016/j.jacc.2025.11.016' }
+];
+const grade = (it) => ({ th: it.th, en: it.en, grade: `${it.s} · ${it.c} · ${it.l}` });
+const rcptGroup = (id) => RCPT_RECS.find(g => g.id === id).items.map(grade);
+// ESC: 2019 ESC/EAS with the 2025 focused update. ACC: 2026 ACC/AHA (class of recommendation only). PDFs in dld-docs/.
+const ESC_ROWS = {
+ "ldl": [
+  {
+   "th": "ความเสี่ยงสูงมาก (รวม ASCVD), ป้องกันทุติยภูมิ: < 55 mg/dL และลด ≥ 50%",
+   "en": "Very high risk (includes ASCVD), secondary prevention: < 55 mg/dL and ≥ 50% lowering",
+   "grade": "I · A"
+  },
+  {
+   "th": "ความเสี่ยงสูงมาก ป้องกันปฐมภูมิ ไม่มี FH: < 55 mg/dL และลด ≥ 50%",
+   "en": "Very high risk, primary prevention without FH: < 55 mg/dL and ≥ 50% lowering",
+   "grade": "I · C"
+  },
+  {
+   "th": "เกิดเหตุการณ์หลอดเลือดครั้งที่สองภายใน 2 ปีขณะได้ statin ขนาดสูงสุดที่ทนได้: อาจตั้งเป้า < 40 mg/dL",
+   "en": "Second vascular event within 2 years on maximally tolerated statin: a goal of < 40 mg/dL may be considered",
+   "grade": "IIb · B"
+  },
+  {
+   "th": "ความเสี่ยงสูง: < 70 mg/dL และลด ≥ 50%",
+   "en": "High risk: < 70 mg/dL and ≥ 50% lowering",
+   "grade": "I · A"
+  },
+  {
+   "th": "ความเสี่ยงปานกลาง: ควรพิจารณา < 100 mg/dL",
+   "en": "Moderate risk: < 100 mg/dL should be considered",
+   "grade": "IIa · A"
+  },
+  {
+   "th": "ความเสี่ยงต่ำ: อาจพิจารณา < 116 mg/dL",
+   "en": "Low risk: < 116 mg/dL may be considered",
+   "grade": "IIb · A"
+  }
+ ],
+ "addon": [
+  {
+   "th": "ให้ high-intensity statin จนถึงขนาดสูงสุดที่ทนได้เพื่อให้ถึงเป้า",
+   "en": "High-intensity statin up to the highest tolerated dose to reach the goal",
+   "grade": "I · A"
+  },
+  {
+   "th": "ไม่ถึงเป้าด้วย statin ขนาดสูงสุด: เพิ่ม ezetimibe",
+   "en": "Goal not reached on maximal statin: add ezetimibe",
+   "grade": "I · B"
+  },
+  {
+   "th": "ป้องกันทุติยภูมิ ความเสี่ยงสูงมาก ยังไม่ถึงเป้าด้วย statin + ezetimibe: เพิ่ม PCSK9 mAb",
+   "en": "Very high risk, secondary prevention, not at goal on statin + ezetimibe: add a PCSK9 mAb",
+   "grade": "I · A"
+  },
+  {
+   "th": "ผู้ที่ใช้ statin ไม่ได้: ใช้ยา non-statin ที่มีหลักฐานลดเหตุการณ์ (ezetimibe, PCSK9 mAb, bempedoic acid)",
+   "en": "Statin not tolerated: non-statin therapy with proven CV benefit (ezetimibe, PCSK9 mAb, bempedoic acid)",
+   "grade": "I · A"
+  },
+  {
+   "th": "ความเสี่ยงสูงหรือสูงมาก: ควรพิจารณาเพิ่ม bempedoic acid ร่วมกับ statin ขนาดสูงสุด (มีหรือไม่มี ezetimibe)",
+   "en": "High or very high risk: adding bempedoic acid to maximal statin ± ezetimibe should be considered",
+   "grade": "IIa · C"
+  },
+  {
+   "th": "ACS ที่ใช้ยาลดไขมันอยู่ก่อนแล้ว: เพิ่มความเข้มข้นของการรักษาระหว่างนอนโรงพยาบาล",
+   "en": "ACS already on lipid-lowering therapy: intensify during the index admission",
+   "grade": "I · C"
+  },
+  {
+   "th": "ACS ที่ยังไม่เคยรักษาและคาดว่า statin อย่างเดียวไม่ถึงเป้า: ควรพิจารณาเริ่ม high-intensity statin + ezetimibe ระหว่างนอนโรงพยาบาล",
+   "en": "Treatment-naive ACS not expected to reach goal on statin alone: high-intensity statin + ezetimibe during admission should be considered",
+   "grade": "IIa · B"
+  }
+ ],
+ "tg": [
+  {
+   "th": "ความเสี่ยงสูงและ TG > 200 mg/dL: statin เป็นยาตัวแรก",
+   "en": "High risk with TG > 200 mg/dL: statin is the first drug",
+   "grade": "I · B"
+  },
+  {
+   "th": "ความเสี่ยงสูงหรือสูงมาก TG 135-499 mg/dL ขณะได้ statin: ควรพิจารณา icosapent ethyl 2 × 2 g/วัน",
+   "en": "High or very high risk, TG 135-499 mg/dL on a statin: icosapent ethyl 2 × 2 g/day should be considered",
+   "grade": "IIa · B"
+  },
+  {
+   "th": "ป้องกันปฐมภูมิ ถึงเป้า LDL-C แล้วแต่ TG > 200 mg/dL: อาจเพิ่ม fenofibrate หรือ bezafibrate",
+   "en": "Primary prevention at LDL-C goal with TG > 200 mg/dL: fenofibrate or bezafibrate may be added",
+   "grade": "IIb · B"
+  },
+  {
+   "th": "ความเสี่ยงสูง ถึงเป้า LDL-C แล้วแต่ TG > 200 mg/dL: อาจเพิ่ม fenofibrate หรือ bezafibrate",
+   "en": "High risk at LDL-C goal with TG > 200 mg/dL: fenofibrate or bezafibrate may be added",
+   "grade": "IIb · C"
+  },
+  {
+   "th": "TG > 750 mg/dL จาก familial chylomicronaemia syndrome: ควรพิจารณา volanesorsen",
+   "en": "TG > 750 mg/dL due to familial chylomicronaemia syndrome: volanesorsen should be considered",
+   "grade": "IIa · B"
+  }
+ ],
+ "special": [
+  {
+   "th": "เบาหวานชนิดที่ 2 ความเสี่ยงสูงมาก: < 55 mg/dL และลด ≥ 50%; ความเสี่ยงสูง: < 70 mg/dL และลด ≥ 50%",
+   "en": "Type 2 diabetes: very high risk < 55 mg/dL, high risk < 70 mg/dL, both with ≥ 50% lowering"
+  },
+  {
+   "th": "CKD ระยะ 3-5 ที่ยังไม่ฟอกไต: statin หรือ statin + ezetimibe",
+   "en": "Non-dialysis CKD stage 3-5: statin or statin + ezetimibe",
+   "grade": "I · A"
+  },
+  {
+   "th": "ฟอกไตและไม่มี ASCVD: ไม่แนะนำให้เริ่ม statin",
+   "en": "Dialysis without ASCVD: starting a statin is not recommended",
+   "grade": "III · A"
+  },
+  {
+   "th": "FH ความเสี่ยงสูงมากที่ยังไม่ถึงเป้าด้วย statin + ezetimibe: เพิ่ม PCSK9 mAb",
+   "en": "Very-high-risk FH not at goal on statin + ezetimibe: add a PCSK9 mAb",
+   "grade": "I · C"
+  }
+ ],
+ "lpa": [
+  {
+   "th": "ควรพิจารณาตรวจ Lp(a) อย่างน้อยหนึ่งครั้งในผู้ใหญ่ทุกคน",
+   "en": "Lp(a) measurement should be considered at least once in every adult",
+   "grade": "IIa · C"
+  },
+  {
+   "th": "Lp(a) > 50 mg/dL (105 nmol/L) ควรถือเป็นปัจจัยเสริมความเสี่ยง",
+   "en": "Lp(a) > 50 mg/dL (105 nmol/L) should be considered a risk-enhancing factor",
+   "grade": "IIa · B"
+  }
+ ]
+};
+const ACC_ROWS = {
+ "ldl": [
+  {
+   "th": "ASCVD ความเสี่ยงสูงมาก: < 55 mg/dL (non-HDL-C < 85)",
+   "en": "ASCVD at very high risk: < 55 mg/dL (non-HDL-C < 85)",
+   "grade": "COR 2a"
+  },
+  {
+   "th": "ASCVD ที่ไม่ใช่ความเสี่ยงสูงมาก: high-intensity statin ลด ≥ 50% เป้า < 70 mg/dL (non-HDL-C < 100)",
+   "en": "ASCVD not at very high risk: high-intensity statin, ≥ 50% lowering, goal < 70 mg/dL (non-HDL-C < 100)",
+   "grade": "COR 1"
+  },
+  {
+   "th": "LDL-C ≥ 190 mg/dL ไม่มี ASCVD และไม่มีปัจจัยเสี่ยงเพิ่ม: < 100 mg/dL",
+   "en": "LDL-C ≥ 190 mg/dL, no ASCVD or added risk features: < 100 mg/dL",
+   "grade": "COR 1"
+  },
+  {
+   "th": "LDL-C ≥ 190 mg/dL ร่วมกับ HeFH, ปัจจัยเสี่ยง ASCVD หรือ coronary calcification: < 70 mg/dL",
+   "en": "LDL-C ≥ 190 mg/dL with HeFH, ASCVD risk factors or coronary calcification: < 70 mg/dL",
+   "grade": "COR 1"
+  },
+  {
+   "th": "เบาหวาน อายุ 40-75 ปี: moderate-intensity statin ลด 30-49% เป้า < 100 mg/dL",
+   "en": "Diabetes aged 40-75: moderate-intensity statin, 30-49% lowering, goal < 100 mg/dL",
+   "grade": "COR 1"
+  },
+  {
+   "th": "เบาหวานที่มีปัจจัยเสี่ยง ASCVD หลายข้อ: high-intensity statin ลด ≥ 50% เป้า < 70 mg/dL",
+   "en": "Diabetes with multiple ASCVD risk factors: high-intensity statin, ≥ 50% lowering, goal < 70 mg/dL",
+   "grade": "COR 2a"
+  },
+  {
+   "th": "ป้องกันปฐมภูมิ PREVENT 10 ปี ≥ 10%: เป้า < 70 mg/dL",
+   "en": "Primary prevention, PREVENT 10-year risk ≥ 10%: goal < 70 mg/dL"
+  },
+  {
+   "th": "ป้องกันปฐมภูมิ PREVENT 3 ถึง < 10%: เป้า < 100 mg/dL",
+   "en": "Primary prevention, PREVENT 3% to < 10%: goal < 100 mg/dL"
+  }
+ ],
+ "addon": [
+  {
+   "th": "ASCVD ความเสี่ยงสูงมาก: เพิ่ม ezetimibe และ/หรือ PCSK9 mAb บน statin ขนาดสูงสุดที่ทนได้",
+   "en": "ASCVD at very high risk: add ezetimibe and/or a PCSK9 mAb to maximally tolerated statin",
+   "grade": "COR 2a"
+  },
+  {
+   "th": "ASCVD ความเสี่ยงสูงมาก: สมเหตุผลที่จะเพิ่ม bempedoic acid",
+   "en": "ASCVD at very high risk: reasonable to add bempedoic acid",
+   "grade": "COR 2a"
+  },
+  {
+   "th": "ASCVD ความเสี่ยงสูงมาก ใช้ evolocumab/alirocumab ไม่ได้หรือต้องการฉีดห่างกว่า: สมเหตุผลที่จะใช้ inclisiran",
+   "en": "ASCVD at very high risk, unable to use evolocumab or alirocumab or preferring less frequent dosing: inclisiran is reasonable",
+   "grade": "COR 2a"
+  },
+  {
+   "th": "ASCVD ที่ไม่ใช่ความเสี่ยงสูงมาก: สมเหตุผลที่จะเพิ่ม ezetimibe, PCSK9 mAb หรือ bempedoic acid เพื่อให้ถึง < 55 mg/dL",
+   "en": "ASCVD not at very high risk: reasonable to add ezetimibe, a PCSK9 mAb or bempedoic acid to reach < 55 mg/dL",
+   "grade": "COR 2a"
+  }
+ ],
+ "tg": [
+  {
+   "th": "อายุ 40-75 ปี ไม่มี ASCVD หรือเบาหวาน TG 150-499 mg/dL: ประเมินความเสี่ยงด้วย PREVENT เพื่อตัดสินใจร่วมเรื่องอาหารและ statin",
+   "en": "Aged 40-75 without ASCVD or diabetes, TG 150-499 mg/dL: estimate PREVENT risk to guide the discussion on lifestyle and statin",
+   "grade": "COR 1"
+  },
+  {
+   "th": "ASCVD ที่ยังไม่ถึงเป้าบน statin และ TG 150-999 mg/dL: เพิ่มความเข้มข้นของการลด LDL-C",
+   "en": "ASCVD above goal on statin with TG 150-999 mg/dL: intensify LDL-C lowering",
+   "grade": "COR 1"
+  },
+  {
+   "th": "familial chylomicronemia syndrome และ TG ≥ 1000 mg/dL: olezarsen ร่วมกับการคุมอาหาร",
+   "en": "Familial chylomicronemia syndrome with TG ≥ 1000 mg/dL: olezarsen with diet",
+   "grade": "COR 1"
+  }
+ ],
+ "special": [
+  {
+   "th": "CKD ระยะ 3 ขึ้นไปร่วมกับ ASCVD: ลด ≥ 50% เป้า < 55 mg/dL",
+   "en": "CKD stage 3 or higher with ASCVD: ≥ 50% lowering, goal < 55 mg/dL",
+   "grade": "COR 1"
+  },
+  {
+   "th": "ตั้งครรภ์และ TG ≥ 500 mg/dL: สมเหตุผลที่จะใช้ fibrate (หลังไตรมาสแรก) หรือ omega-3 ethyl esters ขนาดสูง",
+   "en": "Pregnancy with TG ≥ 500 mg/dL: fibrate (after the first trimester) or high-dose omega-3 ethyl esters is reasonable",
+   "grade": "COR 2a"
+  }
+ ],
+ "lpa": [
+  {
+   "th": "ตรวจ Lp(a) อย่างน้อยหนึ่งครั้งในผู้ใหญ่ทุกคน",
+   "en": "Measure Lp(a) at least once in all adults",
+   "grade": "COR 1"
+  },
+  {
+   "th": "Lp(a) ≥ 125 nmol/L (≥ 50 mg/dL): ควบคุมปัจจัยเสี่ยงที่แก้ไขได้ให้ดีตั้งแต่เนิ่น",
+   "en": "Lp(a) ≥ 125 nmol/L (≥ 50 mg/dL): optimal early control of modifiable risk factors",
+   "grade": "COR 1"
+  },
+  {
+   "th": "ASCVD และ Lp(a) สูงที่ยังไม่ถึงเป้าบน statin ขนาดสูงสุด: เพิ่ม PCSK9 mAb",
+   "en": "ASCVD with high Lp(a) above goal on maximal statin: add a PCSK9 mAb",
+   "grade": "COR 1"
+  }
+ ]
+};
+const COMPARE_TOPICS = [
+  { id: 'ldl', th: 'เป้าหมาย LDL-C', en: 'LDL-C targets', rows: { rcpt: Object.values(RISK_CATEGORIES).map(c => ({ th: `${c.nameTh}: ${c.targetLdl}`, en: `${c.nameEn}: ${c.targetLdlEn}` })), esc: ESC_ROWS.ldl, acc: ACC_ROWS.ldl } },
+  { id: 'addon', th: 'ยาเสริม', en: 'Add-on therapy', rows: { rcpt: rcptGroup('addon'), esc: ESC_ROWS.addon, acc: ACC_ROWS.addon } },
+  { id: 'tg', th: 'ไตรกลีเซอไรด์', en: 'Triglycerides', rows: { rcpt: rcptGroup('tg'), esc: ESC_ROWS.tg, acc: ACC_ROWS.tg } },
+  { id: 'special', th: 'กลุ่มพิเศษ', en: 'Special groups', rows: { rcpt: rcptGroup('special'), esc: ESC_ROWS.special, acc: ACC_ROWS.special } },
+  { id: 'lpa', th: 'Lp(a)', en: 'Lp(a)', rows: { rcpt: [{ th: 'ไม่พบในส่วนของแนวทางที่อ่านได้', en: 'Not found in the part of the guideline that was read' }], esc: ESC_ROWS.lpa, acc: ACC_ROWS.lpa } }
+];
+
+const APP_VERSION = "v1.6.0";
 
 const DLD_CHANGELOG = [
+  {
+    version: 'v1.6.0',
+    type: 'Feature Release',
+    typeBadge: 'bg-teal-100 text-teal-800 dark:bg-teal-900/60 dark:text-teal-300 border-teal-200 dark:border-teal-700',
+    date: '21 ธันวาคม 2569 (2026)',
+    dateEn: 'December 21, 2026',
+    title: 'LDL lowering simulator',
+    titleEn: 'LDL lowering simulator',
+    features: [
+      'เครื่องมือใหม่ "จำลองการลด LDL": เลือก Statin ตามความแรง, Ezetimibe, Bempedoic acid, PCSK9 antibody หรือ Inclisiran; เมื่อเลือกหลายตัวจะแสดงตัวเลขจากการศึกษาเท่านั้น ถ้าไม่มีจะแสดงว่าไม่ทราบ',
+      'ยาแต่ละตัวแสดง % ที่ลด LDL-C พร้อมการศึกษาอ้างอิงและลิงก์ DOI',
+      'ใส่ LDL เริ่มต้นและกลุ่มเสี่ยง เพื่อดู LDL ที่คาดว่าจะได้ เทียบเป้าหมาย และส่วนที่ยังต้องลด',
+      'หน้าใหม่ "เทียบแนวทาง" มีป้ายบอกที่มา RCPT / ESC / ACC ครอบคลุม RCPT 2024, ESC/EAS 2019+2025 และ ACC/AHA 2026; ตัวจำลองเลือกเป้าหมายตามแนวทางได้'
+    ],
+    featuresEn: [
+      'New "LDL simulator" tool: pick a statin by intensity, ezetimibe, bempedoic acid, a PCSK9 antibody or inclisiran; combinations show trial figures only, otherwise unknown',
+      'Each drug shows its % LDL-C reduction, the trial behind it and a DOI link',
+      'Enter baseline LDL-C and risk group to see the projected LDL-C against the target and how much lowering is still needed',
+      'New "Compare guidelines" screen with RCPT / ESC / ACC source badges; covers RCPT 2024, ESC/EAS 2019 + 2025 and ACC/AHA 2026; the simulator can use any of their targets'
+    ],
+    bugs: [],
+    bugsEn: []
+  },
   {
     version: 'v1.5.2',
     type: 'Fact-check & English',
