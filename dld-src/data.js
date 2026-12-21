@@ -1327,6 +1327,101 @@ function calculateThaiCvRisk({ age, sex, sbp, dm, smoking, tc, waist, height, mo
   }
 }
 
+// AHA PREVENT base model (Khan SS et al. Circulation 2024;149:430-449, doi 10.1161/CIRCULATIONAHA.123.067626).
+// Coefficients of Supplemental Table S12 as packaged in the open-source R package preventr (MIT);
+// checked in test-dld.js against the worked examples of the paper and of the package.
+const PREVENT_COEF = {"10":{"female_total_cvd":{"age":0.7939329,"nonHdl":0.0305239,"hdl":-0.1606857,"sbpLo":-0.2394003,"sbpHi":0.3600781,"dm":0.8667604,"smoke":0.5360739,"egfrLo":0.6045917,"egfrHi":0.0433769,"bptx":0.3151672,"statin":-0.1477655,"bptxSbpHi":-0.0663612,"statinNonHdl":0.1197879,"ageNonHdl":-0.0819715,"ageHdl":0.0306769,"ageSbpHi":-0.0946348,"ageDm":-0.27057,"ageSmoke":-0.078715,"ageEgfrLo":-0.1637806,"c":-3.307728},"male_total_cvd":{"age":0.7688528,"nonHdl":0.0736174,"hdl":-0.0954431,"sbpLo":-0.4347345,"sbpHi":0.3362658,"dm":0.7692857,"smoke":0.4386871,"egfrLo":0.5378979,"egfrHi":0.0164827,"bptx":0.288879,"statin":-0.1337349,"bptxSbpHi":-0.0475924,"statinNonHdl":0.150273,"ageNonHdl":-0.0517874,"ageHdl":0.0191169,"ageSbpHi":-0.1049477,"ageDm":-0.2251948,"ageSmoke":-0.0895067,"ageEgfrLo":-0.1543702,"c":-3.031168},"female_ascvd":{"age":0.719883,"nonHdl":0.1176967,"hdl":-0.151185,"sbpLo":-0.0835358,"sbpHi":0.3592852,"dm":0.8348585,"smoke":0.4831078,"egfrLo":0.4864619,"egfrHi":0.0397779,"bptx":0.2265309,"statin":-0.0592374,"bptxSbpHi":-0.0395762,"statinNonHdl":0.0844423,"ageNonHdl":-0.0567839,"ageHdl":0.0325692,"ageSbpHi":-0.1035985,"ageDm":-0.2417542,"ageSmoke":-0.0791142,"ageEgfrLo":-0.1671492,"c":-3.819975},"male_ascvd":{"age":0.7099847,"nonHdl":0.1658663,"hdl":-0.1144285,"sbpLo":-0.2837212,"sbpHi":0.3239977,"dm":0.7189597,"smoke":0.3956973,"egfrLo":0.3690075,"egfrHi":0.0203619,"bptx":0.2036522,"statin":-0.0865581,"bptxSbpHi":-0.0322916,"statinNonHdl":0.114563,"ageNonHdl":-0.0300005,"ageHdl":0.0232747,"ageSbpHi":-0.0927024,"ageDm":-0.2018525,"ageSmoke":-0.0970527,"ageEgfrLo":-0.1217081,"c":-3.500655}},"30":{"female_total_cvd":{"age":0.5503079,"age2":-0.0928369,"nonHdl":0.0409794,"hdl":-0.1663306,"sbpLo":-0.1628654,"sbpHi":0.3299505,"dm":0.6793894,"smoke":0.3196112,"egfrLo":0.1857101,"egfrHi":0.0553528,"bptx":0.2894,"statin":-0.075688,"bptxSbpHi":-0.056367,"statinNonHdl":0.1071019,"ageNonHdl":-0.0751438,"ageHdl":0.0301786,"ageSbpHi":-0.0998776,"ageDm":-0.3206166,"ageSmoke":-0.1607862,"ageEgfrLo":-0.1450788,"c":-1.318827},"male_total_cvd":{"age":0.4627309,"age2":-0.0984281,"nonHdl":0.0836088,"hdl":-0.1029824,"sbpLo":-0.2140352,"sbpHi":0.2904325,"dm":0.5331276,"smoke":0.2141914,"egfrLo":0.1155556,"egfrHi":0.0603775,"bptx":0.232714,"statin":-0.0272112,"bptxSbpHi":-0.0384488,"statinNonHdl":0.134192,"ageNonHdl":-0.0511759,"ageHdl":0.0165865,"ageSbpHi":-0.1101437,"ageDm":-0.2585943,"ageSmoke":-0.1566406,"ageEgfrLo":-0.1166776,"c":-1.148204},"female_ascvd":{"age":0.4669202,"age2":-0.0893118,"nonHdl":0.1256901,"hdl":-0.1542255,"sbpLo":-0.0018093,"sbpHi":0.322949,"dm":0.6296707,"smoke":0.268292,"egfrLo":0.100106,"egfrHi":0.0499663,"bptx":0.1875292,"statin":0.0152476,"bptxSbpHi":-0.0276123,"statinNonHdl":0.0736147,"ageNonHdl":-0.0521962,"ageHdl":0.0316918,"ageSbpHi":-0.1046101,"ageDm":-0.2727793,"ageSmoke":-0.1530907,"ageEgfrLo":-0.1299149,"c":-1.974074},"male_ascvd":{"age":0.3994099,"age2":-0.0937484,"nonHdl":0.1744643,"hdl":-0.120203,"sbpLo":-0.0665117,"sbpHi":0.2753037,"dm":0.4790257,"smoke":0.1782635,"egfrLo":-0.0218789,"egfrHi":0.0602553,"bptx":0.1421182,"statin":0.0135996,"bptxSbpHi":-0.0218265,"statinNonHdl":0.1013148,"ageNonHdl":-0.0312619,"ageHdl":0.020673,"ageSbpHi":-0.0920935,"ageDm":-0.2159947,"ageSmoke":-0.1548811,"ageEgfrLo":-0.0712547,"c":-1.736444}}};
+const PREVENT_RANGES = { age: [30, 79], tc: [130, 320], hdl: [20, 100], sbp: [90, 180], egfr: [15, 140] };
+function calculatePrevent({ age, sex, tc, hdl, sbp, egfr, dm, smoking, bpTx, statin }) {
+  const input = { age, tc, hdl, sbp, egfr };
+  const invalid = Object.keys(PREVENT_RANGES).filter(k => {
+    const v = input[k], [lo, hi] = PREVENT_RANGES[k];
+    return v === '' || v == null || !(Number(v) >= lo && Number(v) <= hi);
+  });
+  if (invalid.length) return { invalid };
+  const a = (Number(age) - 55) / 10;
+  const x = {
+    age: a, age2: a * a,
+    nonHdl: (Number(tc) - Number(hdl)) * 0.02586 - 3.5,
+    hdl: (Number(hdl) * 0.02586 - 1.3) / 0.3,
+    sbpLo: (Math.min(sbp, 110) - 110) / 20,
+    sbpHi: (Math.max(sbp, 110) - 130) / 20,
+    dm: dm ? 1 : 0, smoke: smoking ? 1 : 0, bptx: bpTx ? 1 : 0, statin: statin ? 1 : 0,
+    egfrLo: (Math.min(egfr, 60) - 60) / -15,
+    egfrHi: (Math.max(egfr, 60) - 90) / -15,
+    c: 1
+  };
+  Object.assign(x, {
+    bptxSbpHi: x.bptx * x.sbpHi, statinNonHdl: x.statin * x.nonHdl,
+    ageNonHdl: a * x.nonHdl, ageHdl: a * x.hdl, ageSbpHi: a * x.sbpHi,
+    ageDm: a * x.dm, ageSmoke: a * x.smoke, ageEgfrLo: a * x.egfrLo
+  });
+  const risk = (model) => {
+    const z = Object.entries(model).reduce((sum, [k, b]) => sum + b * x[k], 0);
+    return Math.round(Math.exp(z) / (1 + Math.exp(z)) * 1000) / 10;
+  };
+  const at = (years) => ({ cvd: risk(PREVENT_COEF[years][sex + '_total_cvd']), ascvd: risk(PREVENT_COEF[years][sex + '_ascvd']) });
+  // 30-year estimates are only reliable up to age 59
+  return { ten: at('10'), thirty: Number(age) <= 59 ? at('30') : null };
+}
+// Risk bands on the 10-year PREVENT-ASCVD estimate, as used by the 2026 ACC/AHA guideline
+function preventBand(ascvd) {
+  return ascvd >= 10 ? 'high' : ascvd >= 5 ? 'intermediate' : ascvd >= 3 ? 'borderline' : 'low';
+}
+
+// SCORE2, ages 40-69 (SCORE2 working group, Eur Heart J 2021;42:2439-2454, doi 10.1093/eurheartj/ehab309).
+// Constants as written in the open-source R package RiskScorescvd (MIT). test-dld.js checks them against the paper's
+// example (low and very high region, both sexes). The moderate and high region scales have no published example here.
+// SCORE2-OP (70 and over) is not included: its baseline survival and region scales could not be checked.
+const SCORE2_CONST = {
+  male: { b: [0.3742, 0.6012, 0.2777, 0.1458, -0.2698, -0.0755, -0.0255, -0.0281, 0.0426], s0: 0.9605,
+    scale: { low: [-0.5699, 0.7476], moderate: [-0.1565, 0.8009], high: [0.3207, 0.9360], veryhigh: [0.5836, 0.8294] } },
+  female: { b: [0.4648, 0.7744, 0.3131, 0.1002, -0.2606, -0.1088, -0.0277, -0.0226, 0.0613], s0: 0.9776,
+    scale: { low: [-0.7380, 0.7019], moderate: [-0.3143, 0.7701], high: [0.5710, 0.9369], veryhigh: [0.9412, 0.8329] } }
+};
+const SCORE2_RANGES = { age: [40, 69], sbp: [80, 250], tc: [100, 500], hdl: [10, 150] };
+function calculateScore2({ age, sex, smoking, sbp, tc, hdl, region }) {
+  const input = { age, sbp, tc, hdl };
+  const invalid = Object.keys(SCORE2_RANGES).filter(k => {
+    const v = input[k], [lo, hi] = SCORE2_RANGES[k];
+    return v === '' || v == null || !(Number(v) >= lo && Number(v) <= hi);
+  });
+  if (invalid.length) return { invalid };
+  const { b, s0, scale } = SCORE2_CONST[sex];
+  const a = (Number(age) - 60) / 5, s = smoking ? 1 : 0, p = (Number(sbp) - 120) / 20,
+    c = Number(tc) * 0.02586 - 6, h = (Number(hdl) * 0.02586 - 1.3) / 0.5;
+  const lp = [a, s, p, c, h, a * s, a * p, a * c, a * h].reduce((sum, x, i) => sum + b[i] * x, 0);
+  const raw = 1 - Math.pow(s0, Math.exp(lp));
+  const [s1, s2] = scale[region];
+  return { risk: Math.round((1 - Math.exp(-Math.exp(s1 + s2 * Math.log(-Math.log(1 - raw))))) * 1000) / 10 };
+}
+// Risk categories of the 2025 ESC/EAS update (Table 3), same cut-offs at all ages
+function score2Band(risk) {
+  return risk >= 20 ? 'veryhigh' : risk >= 10 ? 'high' : risk >= 2 ? 'moderate' : 'low';
+}
+
+// Drugs picked in the list, translated into the simulator's agents
+function simFromDrugs(drugs) {
+  const statin = (d) => (d.intensity === 'high' ? 'statin_high' : d.intensity === 'low' ? 'statin_low' : 'statin_mod');
+  const agentsOf = (d) => {
+    if (d.id === 'cerivastatin') return [];
+    if (d.classId === 'statin') return [statin(d)];
+    if (d.id === 'bempedoic_eze') return ['bempedoic', 'ezetimibe'];
+    if (d.id === 'bempedoic' || d.id === 'ezetimibe' || d.id === 'inclisiran') return [d.id];
+    if (d.id === 'evolocumab' || d.id === 'alirocumab') return ['pcsk9_mab'];
+    if (/^(atorva|rosuva|simva)_eze$/.test(d.id)) return [statin(d), 'ezetimibe'];
+    return [];
+  };
+  const rows = drugs.map(d => ({ drug: d, agents: agentsOf(d) }));
+  // one statin and one PCSK9-directed drug at a time: the first picked wins
+  const ids = [];
+  for (const id of rows.flatMap(r => r.agents)) {
+    const group = LDL_AGENTS.find(a => a.id === id).group;
+    if (!ids.some(x => LDL_AGENTS.find(a => a.id === x).group === group)) ids.push(id);
+  }
+  return { rows, ids };
+}
+
 const RISK_CATEGORIES = {
   ascvd: {
     id: 'ascvd',
@@ -2898,24 +2993,34 @@ const COMPARE_TOPICS = [
   { id: 'lpa', th: 'Lp(a)', en: 'Lp(a)', rows: { rcpt: [{ th: 'ไม่พบในส่วนของแนวทางที่อ่านได้', en: 'Not found in the part of the guideline that was read' }], esc: ESC_ROWS.lpa, acc: ACC_ROWS.lpa } }
 ];
 
-const APP_VERSION = "v1.6.0";
+const APP_VERSION = "v1.7.0";
 
 const DLD_CHANGELOG = [
   {
-    version: 'v1.6.0',
+    version: 'v1.7.0',
     type: 'Feature Release',
     typeBadge: 'bg-teal-100 text-teal-800 dark:bg-teal-900/60 dark:text-teal-300 border-teal-200 dark:border-teal-700',
     date: '21 ธันวาคม 2569 (2026)',
     dateEn: 'December 21, 2026',
-    title: 'LDL lowering simulator',
-    titleEn: 'LDL lowering simulator',
+    title: 'LDL simulator, guideline comparison, PREVENT risk score',
+    titleEn: 'LDL simulator, guideline comparison, PREVENT risk score',
     features: [
+      'เปลี่ยนชื่อเป็น Dyslipidemia Guide และคำโปรยระบุแนวทาง RCPT, ESC/EAS, ACC/AHA',
+      'ปุ่ม "คะแนนความเสี่ยง" เลือกได้ระหว่าง Thai CV Risk, PREVENT (สหรัฐอเมริกา) และ SCORE2 (ยุโรป อายุ 40-69 ปี)',
+      'เลือกยาในรายการแล้วกดปุ่ม "จำลองการลด LDL" ข้างปุ่มเปรียบเทียบ จะแสดงค่าของยาที่เลือกไว้',
+      'เพิ่มปุ่มสนับสนุน (PromptPay)',
+      'การ์ดยาใช้รูปแบบเดียวกับ Bronchodilator Guide',
       'เครื่องมือใหม่ "จำลองการลด LDL": เลือก Statin ตามความแรง, Ezetimibe, Bempedoic acid, PCSK9 antibody หรือ Inclisiran; เมื่อเลือกหลายตัวจะแสดงตัวเลขจากการศึกษาเท่านั้น ถ้าไม่มีจะแสดงว่าไม่ทราบ',
       'ยาแต่ละตัวแสดง % ที่ลด LDL-C พร้อมการศึกษาอ้างอิงและลิงก์ DOI',
       'ใส่ LDL เริ่มต้นและกลุ่มเสี่ยง เพื่อดู LDL ที่คาดว่าจะได้ เทียบเป้าหมาย และส่วนที่ยังต้องลด',
       'หน้าใหม่ "เทียบแนวทาง" มีป้ายบอกที่มา RCPT / ESC / ACC ครอบคลุม RCPT 2024, ESC/EAS 2019+2025 และ ACC/AHA 2026; ตัวจำลองเลือกเป้าหมายตามแนวทางได้'
     ],
     featuresEn: [
+      'Renamed to Dyslipidemia Guide; the subtitle names the RCPT, ESC/EAS and ACC/AHA guidelines',
+      'The "Risk Score" button offers Thai CV Risk, PREVENT (USA) or SCORE2 (Europe, ages 40-69)',
+      'Selected drugs carry into the LDL simulator with their values, from a button beside Compare',
+      'Donate button (PromptPay)',
+      'Drug cards restyled to match the Bronchodilator Guide',
       'New "LDL simulator" tool: pick a statin by intensity, ezetimibe, bempedoic acid, a PCSK9 antibody or inclisiran; combinations show trial figures only, otherwise unknown',
       'Each drug shows its % LDL-C reduction, the trial behind it and a DOI link',
       'Enter baseline LDL-C and risk group to see the projected LDL-C against the target and how much lowering is still needed',

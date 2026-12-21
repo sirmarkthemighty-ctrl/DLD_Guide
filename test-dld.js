@@ -29,7 +29,7 @@ const helpers = ['trEn', 'nlemLetter', 'formatDose', 'formatLdlEffect', 'formatT
 const ctx = {};
 vm.createContext(ctx);
 vm.runInContext(dataSrc + '\n' + helpers.map(fnSource).join('\n') + `
-this.T = { DLD_DRUGS, DLD_REG_STATUS, RISK_CATEGORIES, DLD_EN_TR, RCPT_RECS, DLD_SOURCES, GUIDELINES, COMPARE_TOPICS, simGroups, LDL_AGENTS, LDL_COMBOS, LDL_MIN_REDUCTION, ldlFigure, simulateLdl, DLD_CHANGELOG, FOLLOWUP_GUIDE, FOLLOWUP_GUIDE_EN,
+this.T = { DLD_DRUGS, DLD_REG_STATUS, RISK_CATEGORIES, DLD_EN_TR, RCPT_RECS, DLD_SOURCES, GUIDELINES, COMPARE_TOPICS, calculatePrevent, preventBand, calculateScore2, score2Band, simFromDrugs, simGroups, LDL_AGENTS, LDL_COMBOS, LDL_MIN_REDUCTION, ldlFigure, simulateLdl, DLD_CHANGELOG, FOLLOWUP_GUIDE, FOLLOWUP_GUIDE_EN,
   calculateThaiCvRisk, formatDose, formatLdlEffect, formatTiming, formatRenalDosing, formatNlemFull, formatNlemNote,
   formatNonStatinRole, formatPearls, formatPregnancy, formatInteraction, formatMonitoring, trEn };`, ctx);
 const T = ctx.T;
@@ -148,6 +148,37 @@ for (const topic of T.COMPARE_TOPICS) {
 check('all guideline columns filled', T.COMPARE_TOPICS.every(x => T.GUIDELINES.every(g => x.rows[g.id] && x.rows[g.id].length)));
 for (const g of T.GUIDELINES) for (const c of T.simGroups(g.id)) check(g.id + '/' + c.id + ': simulator target', c.target > 0 && c.minPct >= 0 && T.simulateLdl(200, [], c.id, g.id).target === c.target);
 check('ESC very high risk is 55, ACC ASCVD not very high is 70', T.simGroups('esc')[0].target === 55 && T.simGroups('acc')[1].target === 70);
+
+// ---- PREVENT: published worked examples ----
+{
+  const w = { age: 50, sex: 'female', tc: 240, hdl: 55, sbp: 160, egfr: 90, dm: false, smoking: false, bpTx: true, statin: false };
+  const eq = (name, got, ten, thirty) => check(name + ' ' + JSON.stringify(got), got.ten.cvd === ten[0] && got.ten.ascvd === ten[1] && Math.round(got.thirty.cvd) === Math.round(thirty[0]) && Math.round(got.thirty.ascvd) === Math.round(thirty[1]));
+  eq('PREVENT paper example', T.calculatePrevent(w), [5.4, 3.6], [31, 20]);
+  eq('PREVENT paper example, smoker', T.calculatePrevent({ ...w, smoking: true }), [9.3, 6.0], [40, 26]);
+  eq('PREVENT preventr example', T.calculatePrevent({ ...w, tc: 200, hdl: 45, dm: true }), [14.7, 9.2], [53, 35.4]);
+  check('PREVENT out of range gives no number', T.calculatePrevent({ ...w, age: 29 }).invalid[0] === 'age' && T.calculatePrevent({ ...w, sbp: '' }).invalid[0] === 'sbp');
+  check('PREVENT no 30-year above 59', T.calculatePrevent({ ...w, age: 60 }).thirty === null);
+  check('PREVENT bands', [2.9, 3, 5, 10].map(T.preventBand).join() === 'low,borderline,intermediate,high');
+}
+
+// ---- SCORE2: the paper's example, 50-year-old smoker, SBP 140, TC 5.5 and HDL 1.3 mmol/L ----
+{
+  const p = { age: 50, smoking: true, sbp: 140, tc: 5.5 / 0.02586, hdl: 1.3 / 0.02586 };
+  for (const [sex, region, want] of [['male', 'low', 5.9], ['male', 'veryhigh', 14.0], ['female', 'low', 4.2], ['female', 'veryhigh', 13.7]]) {
+    const got = T.calculateScore2({ ...p, sex, region }).risk;
+    check(`SCORE2 ${sex} ${region}: ${got} vs ${want}`, got === want);
+  }
+  check('SCORE2 70+ gives no number', T.calculateScore2({ ...p, age: 70, sex: 'male', region: 'low' }).invalid[0] === 'age');
+  check('SCORE2 bands', [1.9, 2, 10, 20].map(T.score2Band).join() === 'low,moderate,high,veryhigh');
+}
+// ---- selected drugs -> simulator ----
+{
+  const pick = (...ids) => T.simFromDrugs(ids.map(id => T.DLD_DRUGS.find(d => d.id === id))).ids.join();
+  check('atorvastatin + ezetimibe', pick('atorvastatin', 'ezetimibe') === 'statin_high,ezetimibe');
+  check('two statins keep the first', pick('pravastatin', 'rosuvastatin').split(',').length === 1);
+  check('FDC splits', pick('rosuva_eze') === 'statin_high,ezetimibe' && pick('bempedoic_eze') === 'bempedoic,ezetimibe');
+  check('fibrate has no agent', pick('fenofibrate') === '');
+}
 
 // ---- 6. source hygiene ----
 // a literal backslash-n typed inside JSX text renders on screen (this happened in 22 places)

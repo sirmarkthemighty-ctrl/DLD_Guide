@@ -19,3 +19,6 @@ Not covered by this licence:
 - The Thai National List of Essential Medicines (NLEM) categories belong to the National Drug System
   Development Committee.
 - Drug brand names and trademarks belong to their manufacturers and licence holders.
+
+PREVENT coefficients (Khan SS et al., Circulation 2024;149:430-449) as packaged in the R package preventr (MIT licence).
+SCORE2 constants (SCORE2 working group, Eur Heart J 2021;42:2439-2454) as written in the R package RiskScorescvd (MIT licence).
