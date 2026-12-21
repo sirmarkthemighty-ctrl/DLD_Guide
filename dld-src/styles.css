@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base ground */
+html, body {
+  margin: 0;
+  background: #f8fafc;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Leelawadee UI', 'Noto Sans Thai', Thonburi, Tahoma, sans-serif;
+}
+html.dark, html.dark body {
+  background: #090d16;
+  color-scheme: dark;
+}
+
+/* Printing styles */
+@page { size: A4; margin: 12mm; }
+@media print {
+  html.printing-sheet, html.printing-sheet body { background: #ffffff !important; }
+  html.printing-sheet body > *:not(#patient-sheet-print) { display: none !important; }
+  html.printing-sheet #patient-sheet-print { position: static !important; left: auto !important; width: auto !important; }
+  html.printing-sheet #patient-sheet-print > div { width: auto !important; padding: 0 !important; }
+}
+
+/* Frame clipping */
+.fixed.bottom-0 { bottom: var(--clip-bottom, 0px); }
+.fixed.inset-0 { top: var(--clip-top, 0px); bottom: var(--clip-bottom, 0px); }
+.fixed.top-4 { top: calc(1rem + var(--clip-top, 0px)); }
+html.frame-clipped .fixed.inset-0 > * { max-height: 100%; }
+#main-app-container { padding-bottom: calc(6rem + var(--clip-pad, 0px)); }
+
+/* Scrollbars */
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Custom animations */
+@keyframes tw-enter {
+  from {
+    opacity: var(--tw-enter-opacity, 1);
+    transform: translate3d(var(--tw-enter-translate-x, 0), var(--tw-enter-translate-y, 0), 0)
+               scale3d(var(--tw-enter-scale, 1), var(--tw-enter-scale, 1), 1);
+  }
+}
+.animate-in {
+  animation-name: tw-enter;
+  animation-duration: 180ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-fill-mode: both;
+}
+.fade-in { --tw-enter-opacity: 0; }
+.zoom-in-95 { --tw-enter-scale: 0.95; }
+.slide-in-from-top-2 { --tw-enter-translate-y: -0.5rem; }
+.slide-in-from-bottom-2 { --tw-enter-translate-y: 0.5rem; }
+.slide-in-from-bottom-4 { --tw-enter-translate-y: 1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-in { animation: none; }
+}

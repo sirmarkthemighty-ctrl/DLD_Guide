@@ -1,0 +1,141 @@
+#!/usr/bin/env node
+// Regression test for dld-guide.html's data and logic. Run: node test-dld.js
+// Loads dld-src/data.js in a vm and pulls the format* helpers out of dld-src/app.jsx, so it needs no browser.
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+
+const SRC = path.join(__dirname, 'dld-src');
+const dataSrc = fs.readFileSync(path.join(SRC, 'data.js'), 'utf8');
+const appSrc = fs.readFileSync(path.join(SRC, 'app.jsx'), 'utf8');
+const hasThai = s => /[฀-๿]/.test(s);
+
+let failed = 0, passed = 0;
+function check(name, ok, detail) {
+  if (ok) { passed++; return; }
+  failed++;
+  console.log('FAIL ' + name + (detail ? ' -> ' + detail : ''));
+}
+
+// ---- load data + the pure helper functions from app.jsx ----
+function fnSource(name) {
+  const i = appSrc.indexOf('function ' + name + '(');
+  if (i < 0) throw new Error('missing function ' + name);
+  return appSrc.slice(i, appSrc.indexOf('\n}\n', i) + 3);
+}
+const helpers = ['trEn', 'nlemLetter', 'formatDose', 'formatLdlEffect', 'formatTiming', 'formatRenalDosing',
+  'formatNlemFull', 'formatNlemNote', 'formatNonStatinRole', 'formatPearls', 'formatPregnancy',
+  'formatInteraction', 'formatMonitoring'];
+const ctx = {};
+vm.createContext(ctx);
+vm.runInContext(dataSrc + '\n' + helpers.map(fnSource).join('\n') + `
+this.T = { DLD_DRUGS, DLD_REG_STATUS, RISK_CATEGORIES, DLD_EN_TR, RCPT_RECS, DLD_SOURCES, DLD_CHANGELOG, FOLLOWUP_GUIDE, FOLLOWUP_GUIDE_EN,
+  calculateThaiCvRisk, formatDose, formatLdlEffect, formatTiming, formatRenalDosing, formatNlemFull, formatNlemNote,
+  formatNonStatinRole, formatPearls, formatPregnancy, formatInteraction, formatMonitoring, trEn };`, ctx);
+const T = ctx.T;
+const drug = id => T.DLD_DRUGS.find(d => d.id === id);
+
+// ---- 1. data shape ----
+check('28 drugs', T.DLD_DRUGS.length === 28, String(T.DLD_DRUGS.length));
+const ids = T.DLD_DRUGS.map(d => d.id);
+check('unique drug ids', new Set(ids).size === ids.length);
+const REQUIRED = ['id', 'name', 'brandNames', 'classId', 'intensity', 'nlem', 'nlemFull', 'nlemNote', 'doseRange', 'ldlEffect',
+  'renalDosing', 'hepaticDosing', 'drugInteractions', 'adverseEffects', 'pregnancy', 'pearls', 'monitoring'];
+for (const d of T.DLD_DRUGS) {
+  for (const k of REQUIRED) check(`${d.id}.${k} present`, d[k] !== undefined && d[k] !== null && d[k] !== '');
+  check(`${d.id} nlem value`, ['ก', 'ค', 'จ2', 'non-nlem'].includes(d.nlem), d.nlem);
+  const reg = T.DLD_REG_STATUS[d.id];
+  check(`${d.id} has Thai reg entry`, reg && reg.th && ['current', 'past', 'never'].includes(reg.th.s));
+}
+check('6 risk tiers', Object.keys(T.RISK_CATEGORIES).join() === 'ascvd,acs,high,ldl190,moderate,low', Object.keys(T.RISK_CATEGORIES).join());
+
+// ---- 2. clinical facts that were corrected (guard against regressions) ----
+check('rosuvastatin high = 20 mg', /^20 mg/.test(drug('rosuvastatin').intensityDosing.high), drug('rosuvastatin').intensityDosing.high);
+check('pitavastatin is moderate only', drug('pitavastatin').intensityDosing.low === null && /^1 - 4/.test(drug('pitavastatin').intensityDosing.moderate));
+check('atorvastatin NLEM A (2569)', drug('atorvastatin').nlem === 'ก');
+check('cholestyramine NLEM A (2569)', drug('cholestyramine').nlem === 'ก');
+for (const id of ['rosuvastatin', 'pravastatin', 'bezafibrate', 'simva_eze']) check(`${id} not on NLEM 2569`, drug(id).nlem === 'non-nlem');
+check('simvastatin / gemfibrozil NLEM A', drug('simvastatin').nlem === 'ก' && drug('gemfibrozil').nlem === 'ก');
+check('fenofibrate / ezetimibe NLEM C', drug('fenofibrate').nlem === 'ค' && drug('ezetimibe').nlem === 'ค');
+check('Lescol, Questran, Bezalip registrations are cancelled', ['fluvastatin', 'cholestyramine', 'bezafibrate'].every(id => T.DLD_REG_STATUS[id].th.s === 'past'));
+check('Nexlizet is registered in Thailand', T.DLD_REG_STATUS.bempedoic_eze.th.s === 'current');
+check('LDL targets (RCPT 2024)', T.RISK_CATEGORIES.ascvd.targetLdlNum === 70 && T.RISK_CATEGORIES.acs.targetLdlNum === 55 && T.RISK_CATEGORIES.high.targetLdlNum === 70 &&
+  T.RISK_CATEGORIES.ldl190.targetLdlNum === 100 && T.RISK_CATEGORIES.moderate.targetLdlNum === 100);
+
+// current registrations must quote a real-looking Thai FDA number
+for (const d of T.DLD_DRUGS) {
+  const th = T.DLD_REG_STATUS[d.id].th;
+  if (th.s === 'current' && /อย\./.test(th.fda)) check(`${d.id} registration number format`, /\b[12][ABC] \d+\/\d{2}\b/.test(th.fda), th.fda);
+}
+
+// ---- 3. Thai CV Risk Score (equation from Rama formular.js v2.5) ----
+const ref = { age: 55, sex: 'male', sbp: 135, dm: false, smoking: false, tc: 220, waist: 88, height: 165 };
+check('lab model reference = 10.6%', T.calculateThaiCvRisk({ ...ref, model: 'lab' }) === 10.6, String(T.calculateThaiCvRisk({ ...ref, model: 'lab' })));
+check('waist/height model reference = 11.8%', T.calculateThaiCvRisk({ ...ref, model: 'nonLab' }) === 11.8);
+check('waist-only model reference = 11.6%', T.calculateThaiCvRisk({ ...ref, model: 'waist' }) === 11.6);
+check('very high profile exceeds 30%', T.calculateThaiCvRisk({ age: 70, sex: 'male', sbp: 220, dm: true, smoking: true, tc: 220, model: 'lab' }) > 30);
+const base = T.calculateThaiCvRisk({ ...ref, model: 'lab' });
+check('risk rises with age', T.calculateThaiCvRisk({ ...ref, age: 65, model: 'lab' }) > base);
+check('risk rises with diabetes', T.calculateThaiCvRisk({ ...ref, dm: true, model: 'lab' }) > base);
+check('risk rises with smoking', T.calculateThaiCvRisk({ ...ref, smoking: true, model: 'lab' }) > base);
+check('women have lower risk', T.calculateThaiCvRisk({ ...ref, sex: 'female', model: 'lab' }) < base);
+
+// ---- 4. English mode ----
+// every translation key must still match a source string, otherwise the English silently falls back to Thai
+const sources = new Set();
+(function walk(v) {
+  if (typeof v === 'string') sources.add(v);
+  else if (Array.isArray(v)) v.forEach(walk);
+  else if (v && typeof v === 'object') Object.values(v).forEach(walk);
+})([T.DLD_DRUGS, T.DLD_REG_STATUS]);
+for (const key of Object.keys(T.DLD_EN_TR)) check('stale translation key: ' + key.slice(0, 50), sources.has(key));
+
+const en = (fn, v) => (Array.isArray(v) ? v : [v]).filter(x => typeof x === 'string').map(x => T[fn](x, 'en'));
+for (const d of T.DLD_DRUGS) {
+  const out = {
+    ldlEffect: en('formatLdlEffect', d.ldlEffect), tgEffect: en('formatLdlEffect', d.tgEffect), hdlEffect: en('formatLdlEffect', d.hdlEffect),
+    doseRange: en('formatDose', d.doseRange), maxDose: en('formatDose', d.maxDose), nonStatinDose: en('formatDose', d.nonStatinDose || ''),
+    timing: en('formatTiming', d.timing), renalDosing: en('formatRenalDosing', d.renalDosing), hepaticDosing: en('formatRenalDosing', d.hepaticDosing),
+    pregnancy: en('formatPregnancy', d.pregnancy), interactions: en('formatInteraction', d.drugInteractions), monitoring: en('formatMonitoring', d.monitoring),
+    cyp: [T.trEn(d.cypMetabolism, 'en')], adverse: [...d.adverseEffects.common, ...d.adverseEffects.rare].map(x => T.trEn(x, 'en')),
+    pearls: [T.formatPearls(d, 'en')], nlemNote: [T.formatNlemNote(d, 'en')], nlemFull: [T.formatNlemFull(d, 'en')],
+    role: d.nonStatinRole ? [T.formatNonStatinRole(d, 'en')] : [],
+    reg: [T.trEn(T.DLD_REG_STATUS[d.id].th.fda, 'en'), T.trEn(T.DLD_REG_STATUS[d.id].us.fda || '', 'en')],
+    intensity: Object.values(d.intensityDosing || {}).filter(Boolean).map(x => T.formatDose(x, 'en'))
+  };
+  for (const [field, vals] of Object.entries(out)) for (const v of vals) check(`${d.id}.${field} has no Thai in English mode`, !hasThai(v), v.slice(0, 80));
+}
+
+// ---- 5. guideline content ----
+check('RCPT groups', T.RCPT_RECS.map(g => g.id).join() === 'addon,tg,special');
+for (const g of T.RCPT_RECS) for (const it of g.items) {
+  check('RCPT item complete', it.th && it.en && ['++', '+', '-', '--'].includes(it.s) && ['I', 'IIa', 'IIb', 'III'].includes(it.c) && ['A', 'B', 'C'].includes(it.l), it.en);
+  check('RCPT English item has no Thai', !hasThai(it.en), it.en);
+}
+const appVersion = /APP_VERSION\s*=\s*"([^"]+)"/.exec(dataSrc)[1];
+const topVersion = /version:\s*['"]([^'"]+)['"]/.exec(dataSrc.slice(dataSrc.indexOf('const DLD_CHANGELOG')))[1];
+check('changelog top entry matches APP_VERSION', appVersion === topVersion, appVersion + ' vs ' + topVersion);
+check('every changelog entry has English text', T.DLD_CHANGELOG.every(e => e.featuresEn && e.featuresEn.length && e.featuresEn.every(x => !hasThai(x)) && (e.bugsEn || []).every(x => !hasThai(x))));
+check('changelog: equal EN and TH line counts', T.DLD_CHANGELOG.every(e => (e.features || []).length === (e.featuresEn || []).length && (e.bugs || []).length === (e.bugsEn || []).length), T.DLD_CHANGELOG.filter(e => (e.features || []).length !== (e.featuresEn || []).length || (e.bugs || []).length !== (e.bugsEn || []).length).map(e => e.version).join());
+check('sources have check dates', T.DLD_SOURCES.every(s => /^\d{4}-\d{2}-\d{2}$/.test(s.date)));
+check('follow-up guides match in structure', T.FOLLOWUP_GUIDE.notAtGoal.steps.length === T.FOLLOWUP_GUIDE_EN.notAtGoal.steps.length);
+
+// ---- 6. source hygiene ----
+// a literal backslash-n typed inside JSX text renders on screen (this happened in 22 places)
+const bs = String.fromCharCode(92) + 'n';
+const jsxNewline = appSrc.split('\n').filter(l => l.includes(bs) && /\\n\s+[<{]/.test(l) && !/`/.test(l));
+check('no literal backslash-n in JSX text', jsxNewline.length === 0, jsxNewline.slice(0, 2).map(l => l.trim().slice(0, 60)).join(' | '));
+// the guide must work offline on hospital intranets: nothing may be loaded from a remote host
+const shell = fs.readFileSync(path.join(SRC, 'shell.html'), 'utf8');
+const remote = (shell.match(/<(?:script|link)[^>]+(?:src|href)=["']https?:\/\/[^"']+/gi) || []);
+check('no remote scripts, stylesheets or fonts in shell', remote.length === 0 && !/fonts\.(googleapis|gstatic)\.com/.test(shell), remote.join(' | '));
+const built = path.join(__dirname, 'dld-guide.html');
+check('built dld-guide.html exists', fs.existsSync(built));
+if (fs.existsSync(built)) {
+  const html = fs.readFileSync(built, 'utf8');
+  check('built file contains app version', html.includes(/APP_VERSION\s*=\s*"([^"]+)"/.exec(dataSrc)[1]));
+  check('built file is newer than sources', fs.statSync(built).mtimeMs >= Math.max(fs.statSync(path.join(SRC, 'data.js')).mtimeMs, fs.statSync(path.join(SRC, 'app.jsx')).mtimeMs) - 1000, 'run node build-dld.js');
+}
+
+console.log(`\n${passed} passed, ${failed} failed`);
+process.exit(failed ? 1 : 0);
