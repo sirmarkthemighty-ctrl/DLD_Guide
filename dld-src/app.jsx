@@ -4017,7 +4017,7 @@ ${model === 'lab' ? `ผลเลือด: Total Cholesterol ${tc} mg/dL, HDL-C
               </div>
               <div className="flex justify-between p-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300">
                 <span>Low Risk (&lt; 10%)</span>
-                <span className="font-bold">{isEn ? "< 100 mg/dL (if treated)" : "< 100 mg/dL (ถ้าเริ่มยา)"}</span>
+                <span className="font-bold">{isEn ? "< 100 mg/dL (only with a risk enhancer)" : "< 100 mg/dL (เมื่อมีปัจจัยเสริม)"}</span>
               </div>
             </div>
           </div>
@@ -4326,6 +4326,7 @@ function LdlSimulatorTab({ lang = 'th', drugs = [] }) {
             <SourceBadge id={gl} />
           </div>
         </div>
+        {gl === 'rcpt' && riskId === 'low' && <p className="mt-1 text-center text-[11px] font-bold text-amber-800 dark:text-amber-300" data-sim-lownote>{isEn ? 'This target applies only with a risk enhancer; otherwise lifestyle changes.' : 'เป้านี้ใช้เฉพาะเมื่อมีปัจจัยเสริมความเสี่ยง มิฉะนั้นให้ปรับพฤติกรรม'}</p>}
         {(() => {
           const top = Math.max(base, r.target, 1);
           const at = (v) => `${Math.max(0, Math.min(100, (v / top) * 100))}%`;
@@ -5303,7 +5304,7 @@ function FollowupMonitoringTab({ lang = 'th', t = DLD_TRANSLATIONS.th }) {
                     <span className={`shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded border whitespace-nowrap ${it.s.startsWith('-') ? 'bg-rose-100 text-rose-800 border-rose-200 dark:bg-rose-950 dark:text-rose-300 dark:border-rose-900' : 'bg-emerald-100 text-emerald-800 border-emerald-200 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-900'}`}>
                       {it.s} · {it.c} · {it.l}
                     </span>
-                    <span className="text-slate-700 dark:text-slate-300 leading-relaxed">{isEn ? it.en : it.th}</span>
+                    <span className="text-slate-700 dark:text-slate-300 leading-relaxed">{isEn ? it.en : it.th}{it.note && <span className="block text-slate-500 dark:text-slate-400">{isEn ? it.note.en : it.note.th}</span>}</span>
                   </div>
                 ))}
               </div>

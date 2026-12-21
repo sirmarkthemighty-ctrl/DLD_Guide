@@ -245,7 +245,7 @@ const DLD_DRUGS = [
     intensityLabel: 'Moderate & Low Intensity',
     intensityDosing: {
       high: null,
-      moderate: '40 - 80 mg/วัน',
+      moderate: '40 mg/วัน',
       low: '10 - 20 mg/วัน'
     },
     nlem: 'non-nlem',
@@ -380,7 +380,7 @@ const DLD_DRUGS = [
     doseRange: '1 เม็ด วันละ 1 ครั้ง',
     maxDose: '80/10 mg/day (ทั่วไปใช้ 20/10 หรือ 40/10 mg)',
     timing: 'รับประทานเวลาใดก็ได้ พร้อมหรือไม่พร้อมอาหาร',
-    ldlEffect: 'ลด 55% - 65% (สูงกว่า Statin ตัวเดียวขนาดสูงสุด)',
+    ldlEffect: 'ลด 50% - 60%',
     ldlPercentNum: 60,
     tgEffect: 'ลด 25% - 40%',
     hdlEffect: 'เพิ่ม 7% - 12%',
@@ -1522,13 +1522,13 @@ const RISK_CATEGORIES = {
     nameTh: 'Low Risk (Thai CV Risk < 10%)',
     nameEn: 'Low Risk (Thai CV Risk < 10%)',
     badgeColor: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900',
-    targetLdl: '< 100 mg/dL (ถ้าเริ่มยา)',
-    targetLdlEn: '< 100 mg/dL (if treated)',
+    targetLdl: '< 100 mg/dL (เฉพาะเมื่อมีปัจจัยเสริมความเสี่ยง)',
+    targetLdlEn: '< 100 mg/dL (only with a risk enhancer)',
     targetLdlNum: 100,
     targetNonHdl: 'ไม่ได้กำหนดไว้ในแนวทางไทย 2024 (N/A)',
     targetNonHdlEn: 'Not specified in Thai CPG 2024 (N/A)',
-    reductionNeeded: 'ปรับพฤติกรรมชีวิต; หากเริ่ม Statin ลด LDL ≥ 30%',
-    reductionNeededEn: 'Lifestyle modification; if a statin is started, reduce LDL-C by ≥ 30%',
+    reductionNeeded: 'ปรับพฤติกรรมชีวิต; ให้ Statin ได้เฉพาะเมื่อมี subclinical atherosclerosis, ประวัติครอบครัวโรคหัวใจก่อนวัย หรือภาวะอักเสบเรื้อรัง (ลด LDL ≥ 30%, IIb B)',
+    reductionNeededEn: 'Lifestyle modification; a statin may be used only with subclinical atherosclerosis, family history of premature CVD or chronic inflammation (≥ 30% lowering, IIb B)',
     description: 'Thai CV Risk < 10% ไม่มีโรคร่วมสำคัญ',
     descriptionEn: 'Thai CV Risk < 10% without major comorbidity.',
     treatment: 'เน้นปรับพฤติกรรม (TLC) และออกกำลังกาย; พิจารณา Statin (Class IIb) หากมี subclinical atherosclerosis หรือ risk enhancers',
@@ -1570,7 +1570,7 @@ const INITIAL_GUIDE_STEPS = [
       { risk: 'High Risk (DM ≥ 2 RF / FH)', ldl: '< 70 mg/dL (ลด ≥ 50%)', nonHdl: 'N/A', statin: 'High or Moderate Intensity Statin' },
       { risk: 'LDL-C ≥ 190', ldl: '< 100 mg/dL (ลด ≥ 50%)', nonHdl: 'N/A', statin: 'Moderate-High Intensity Statin' },
       { risk: 'Thai CV Risk ≥ 10% / CKD / DM 0-1 RF', ldl: '< 100 mg/dL (ลด ≥ 30%)', nonHdl: 'N/A', statin: 'Low-Moderate Intensity Statin' },
-      { risk: 'Low Risk (< 10%)', ldl: '< 100 mg/dL (ถ้าเริ่มยา)', nonHdl: 'N/A', statin: 'Lifestyle Modification (TLC)' }
+      { risk: 'Low Risk (< 10%)', ldl: '< 100 mg/dL (เมื่อมีปัจจัยเสริมความเสี่ยง)', nonHdl: 'N/A', statin: 'Lifestyle Modification (TLC)' }
     ]
   },
   {
@@ -2072,8 +2072,7 @@ const DLD_EN_TR = {
  "Bile acid sequestrants (Cholestyramine): ลดการดูดซึม Ezetimibe (ควรทาน Ezetimibe ก่อนอย่างน้อย 2 ชม. หรือหลัง 4 ชม.)": "Bile acid sequestrants (cholestyramine): reduce ezetimibe absorption (take ezetimibe at least 2 h before or 4 h after)",
  "Fenofibrate: สามารถให้ร่วมกันได้เพื่อลด LDL + TG": "Fenofibrate: can be co-administered to lower LDL + TG",
  "LFTs เมื่อใช้ร่วมกับ Statin; ตรวจติดตาม Lipid panel ที่ 4-12 สัปดาห์": "LFTs when used with a statin; check lipid panel at 4-12 weeks",
- "ลด 55% - 65% (สูงกว่า Statin ตัวเดียวขนาดสูงสุด)": "Reduces 55% - 65% (more than a single high-dose statin)",
- "80/10 mg/day (ทั่วไปใช้ 20/10 หรือ 40/10 mg)": "80/10 mg/day (20/10 or 40/10 mg commonly used)",
+  "80/10 mg/day (ทั่วไปใช้ 20/10 หรือ 40/10 mg)": "80/10 mg/day (20/10 or 40/10 mg commonly used)",
  "ไม่ต้องปรับขนาดยาในโรคไตทุกระยะ": "No dose adjustment in any stage of renal disease",
  "ระวังยาที่มีปฏิกิริยากับ Atorvastatin (CYP3A4 inhibitors, Gemfibrozil)": "Caution with drugs that interact with atorvastatin (CYP3A4 inhibitors, gemfibrozil)",
  "LFTs, Lipid profile ที่ 4-12 สัปดาห์": "LFTs and lipid profile at 4-12 weeks",
@@ -2518,8 +2517,9 @@ const RCPT_RECS = [
     "l": "B"
    },
    {
-    "th": "อายุ > 75 ปี: ระวัง Statin ขนาดสูง; ACS ที่อายุ > 75 ปีหรือทนขนาดสูงไม่ได้ ให้ Statin ขนาดปานกลาง",
-    "en": "Age > 75: caution with high-intensity statins; in ACS with age > 75 or intolerance, use a moderate-intensity statin",
+    "th": "ACS ที่อายุ > 75 ปีหรือทนขนาดสูงไม่ได้: ให้ Statin ขนาดปานกลาง",
+    "en": "ACS with age > 75 or intolerance: use a moderate-intensity statin",
+    "note": { "th": "อายุ > 75 ปี: ระวังการใช้ Statin ขนาดสูง (หมายเหตุในภาคผนวก ไม่ระบุเกรด)", "en": "Age > 75: caution with high-intensity statins (appendix note, no grade given)" },
     "s": "++",
     "c": "I",
     "l": "A"
@@ -2774,7 +2774,7 @@ const GUIDELINES = [
   { id: 'acc', name: 'ACC/AHA 2026', badge: 'bg-blue-100 text-blue-800 border-blue-200 dark:bg-blue-950 dark:text-blue-300 dark:border-blue-900', url: 'https://doi.org/10.1016/j.jacc.2025.11.016' }
 ];
 const grade = (it) => ({ th: it.th, en: it.en, grade: `${it.s} · ${it.c} · ${it.l}` });
-const rcptGroup = (id) => RCPT_RECS.find(g => g.id === id).items.map(grade);
+const rcptGroup = (id) => RCPT_RECS.find(g => g.id === id).items.flatMap(it => (it.note ? [grade(it), it.note] : [grade(it)]));
 // ESC: 2019 ESC/EAS with the 2025 focused update. ACC: 2026 ACC/AHA (class of recommendation only). PDFs in dld-docs/.
 const ESC_ROWS = {
  "ldl": [
@@ -2912,7 +2912,7 @@ const ACC_ROWS = {
   {
    "th": "ASCVD ความเสี่ยงสูงมาก: < 55 mg/dL (non-HDL-C < 85)",
    "en": "ASCVD at very high risk: < 55 mg/dL (non-HDL-C < 85)",
-   "grade": "COR 2a"
+   "grade": "COR 1"
   },
   {
    "th": "ASCVD ที่ไม่ใช่ความเสี่ยงสูงมาก: high-intensity statin ลด ≥ 50% เป้า < 70 mg/dL (non-HDL-C < 100)",
@@ -2952,7 +2952,7 @@ const ACC_ROWS = {
   {
    "th": "ASCVD ความเสี่ยงสูงมาก: เพิ่ม ezetimibe และ/หรือ PCSK9 mAb บน statin ขนาดสูงสุดที่ทนได้",
    "en": "ASCVD at very high risk: add ezetimibe and/or a PCSK9 mAb to maximally tolerated statin",
-   "grade": "COR 2a"
+   "grade": "COR 1"
   },
   {
    "th": "ASCVD ความเสี่ยงสูงมาก: สมเหตุผลที่จะเพิ่ม bempedoic acid",
@@ -3197,11 +3197,11 @@ const COMPARE_TABLE = [
      {
       "th": [
        "< 100",
-       "Thai CV ≥ 10%; < 10% ก็ < 100 ถ้าให้ยา"
+       "Thai CV ≥ 10%; < 10% เฉพาะเมื่อมีปัจจัยเสริม (IIb)"
       ],
       "en": [
        "< 100",
-       "Thai CV ≥ 10%; < 10%: < 100 if treated"
+       "Thai CV ≥ 10%; < 10% only with a risk enhancer (IIb)"
       ]
      },
      {
@@ -3268,7 +3268,7 @@ const COMPARE_TABLE = [
        "Ezetimibe / PCSK9 mAb",
        "very high risk: one or both"
       ],
-      "grade": "COR 2a"
+      "grade": "COR 1"
      }
     ]
    },
@@ -3307,7 +3307,7 @@ const COMPARE_TABLE = [
        "Very high risk",
        "ASCVD"
       ],
-      "grade": "COR 2a"
+      "grade": "COR 1"
      }
     ]
    },
@@ -3564,6 +3564,7 @@ const DLD_CHANGELOG = [
       'ปุ่ม "คะแนนความเสี่ยง" เลือกได้ระหว่าง Thai CV Risk, PREVENT (สหรัฐอเมริกา) และ SCORE2 (ยุโรป อายุ 40-69 ปี)',
       'เลือกยาในรายการแล้วกดปุ่ม "จำลองการลด LDL" ข้างปุ่มเปรียบเทียบ จะแสดงค่าของยาที่เลือกไว้',
       'เพิ่มปุ่มสนับสนุน (PromptPay)',
+      'ตรวจทานเนื้อหา: แก้เกรด ACC/AHA (COR 1) สำหรับ ASCVD เสี่ยงสูงมาก, เป้า LDL กลุ่มเสี่ยงต่ำของ RCPT, เกรดคำแนะนำอายุ > 75 ปี, %ลด LDL ของ Atorvastatin + Ezetimibe และขนาด Pravastatin ระดับปานกลาง',
       'ข้อมูลผู้ป่วยใช้ร่วมกันทั้งสามคะแนนความเสี่ยง',
       'เพิ่มหรือลบยาได้จากในตัวจำลอง LDL',
       'ตัวจำลอง LDL: แสดงค่าเฉลี่ยจาก ESC/EAS 2025 (Figure 2) แยกจากตัวเลขจากการศึกษา',
@@ -3601,6 +3602,7 @@ const DLD_CHANGELOG = [
       'The "Risk Score" button offers Thai CV Risk, PREVENT (USA) or SCORE2 (Europe, ages 40-69)',
       'Selected drugs carry into the LDL simulator with their values, from a button beside Compare',
       'Donate button (PromptPay)',
+      'Content audit: ACC/AHA COR 1 for very-high-risk ASCVD, the RCPT low-risk LDL target, the age > 75 grade, atorvastatin + ezetimibe LDL lowering and the pravastatin moderate dose corrected',
       'Patient values are shared by all three risk scores',
       'Drugs can be added or removed inside the LDL simulator',
       'LDL simulator: ESC/EAS 2025 average reductions (Figure 2), shown separately from trial figures',

@@ -196,6 +196,14 @@ check('ESC averages: every key is a sorted set of real agents, one statin at mos
 check('ESC averages match Figure 2 at both ends', Object.keys(T.ESC_AVERAGE).length === 14 && T.escAverage(['statin_mod']) === 30 && T.escAverage(['statin_high', 'pcsk9_mab', 'ezetimibe', 'bempedoic']) === 86);
 check('ESC average absent for a regimen the figure does not show', T.escAverage(['statin_low', 'ezetimibe']) === null && T.escAverage(['inclisiran']) === null);
 
+// ---- content audit 2026-12-21 ----
+const accRow = (topic, re) => T.COMPARE_TOPICS.find(x => x.id === topic).rows.acc.find(r => re.test(r.en));
+check('ACC very-high-risk goal and ezetimibe / PCSK9 mAb are COR 1', accRow('ldl', /^ASCVD at very high risk/).grade === 'COR 1' && accRow('addon', /add ezetimibe and\/or a PCSK9/).grade === 'COR 1');
+check('ACC bempedoic and inclisiran stay COR 2a', accRow('addon', /bempedoic acid$/).grade === 'COR 2a' && accRow('addon', /inclisiran is reasonable/).grade === 'COR 2a');
+check('Thai low risk target needs a risk enhancer', /risk enhancer/.test(T.RISK_CATEGORIES.low.targetLdlEn));
+check('atorvastatin + ezetimibe 50-60%', drug('atorva_eze').ldlEffect === 'ลด 50% - 60%');
+check('pravastatin moderate 40 mg', drug('pravastatin').intensityDosing.moderate === '40 mg/วัน');
+
 // ---- 6. source hygiene ----
 // a literal backslash-n typed inside JSX text renders on screen (this happened in 22 places)
 const bs = String.fromCharCode(92) + 'n';
