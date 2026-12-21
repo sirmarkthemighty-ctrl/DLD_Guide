@@ -67,7 +67,9 @@ const DLD_DRUGS = [
       'ห้ามใช้ร่วมกับ Gemfibrozil (เสี่ยง Rhabdomyolysis สูงมาก)',
       'ระวังและจำกัดขนาดยาเมื่อใช้ร่วมกับ CYP3A4 inhibitors (เช่น Clarithromycin, Itraconazole, Ketoconazole, HIV Protease Inhibitors)',
       'Clarithromycin, Itraconazole: ไม่ควรใช้ Atorvastatin เกิน 20 mg/day',
-      'หลีกเลี่ยง Grapefruit juice ปริมาณมาก (> 1.2 ลิตร/วัน)'
+      'หลีกเลี่ยง Grapefruit juice ปริมาณมาก (> 1.2 ลิตร/วัน)',
+      'Cyclosporine: ไม่แนะนำให้ใช้ร่วมกัน (ฉลาก US; MIMS ระบุเป็นข้อห้ามใช้)',
+      'Fusidic acid ชนิดให้ทางระบบ: ห้ามใช้ร่วมกับ Statin และเว้น 7 วันหลังหยุด Fusidic acid (เสี่ยง Rhabdomyolysis)'
     ],
     adverseEffects: {
       common: ['Myalgia / Muscle discomfort (3-5%)', 'Dyspepsia / Abdominal pain', 'Diarrhea', 'Mild AST/ALT elevation (< 3x ULN)'],
@@ -175,7 +177,8 @@ const DLD_DRUGS = [
       'ห้ามใช้ร่วมกับ: Gemfibrozil, Itraconazole, Ketoconazole, Erythromycin, Clarithromycin, HIV PIs, Danazol, Cyclosporine',
       'Amiodarone, Amlodipine, Ranolazine: ไม่ควรใช้ Simvastatin เกิน 20 mg/day',
       'Diltiazem, Verapamil: ไม่ควรใช้ Simvastatin เกิน 10 mg/day',
-      'Grapefruit juice: หลีกเลี่ยงปริมาณมาก (> 1 ลิตร/วัน)'
+      'Grapefruit juice: หลีกเลี่ยงปริมาณมาก (> 1 ลิตร/วัน)',
+      'Fusidic acid ชนิดให้ทางระบบ: ห้ามใช้ร่วมกับ Statin และเว้น 7 วันหลังหยุด Fusidic acid (เสี่ยง Rhabdomyolysis)'
     ],
     adverseEffects: {
       common: ['Myalgia / Muscle stiffness', 'Elevated ALT/AST', 'GI upset', 'Headache'],
@@ -225,7 +228,8 @@ const DLD_DRUGS = [
       'Erythromycin: ขนาดยาสูงสุดของ Pitavastatin ไม่เกิน 1 mg/day',
       'แทบไม่มีปฏิกิริยากับ CYP3A4 inhibitors (เช่น Azoles, Clarithromycin, Diltiazem)',
       'Gemfibrozil: หลีกเลี่ยงการใช้ร่วมกัน (เสี่ยง Myopathy / Rhabdomyolysis)',
-      'Rifampin: ไม่เกิน Pitavastatin 2 mg/day'
+      'Rifampin: ไม่เกิน Pitavastatin 2 mg/day',
+      'Fusidic acid ชนิดให้ทางระบบ: ห้ามใช้ร่วมกับ Statin และเว้น 7 วันหลังหยุด Fusidic acid (เสี่ยง Rhabdomyolysis)'
     ],
     adverseEffects: {
       common: ['Back pain', 'Constipation', 'Diarrhea', 'Myalgia'],
@@ -269,7 +273,8 @@ const DLD_DRUGS = [
     drugInteractions: [
       'ปลอดภัยสูงมากเมื่อใช้ร่วมกับ CYP3A4 inhibitors (Azoles, Protease inhibitors); Clarithromycin: จำกัด Pravastatin ไม่เกิน 40 mg/day',
       'Cyclosporine: ขนาด Pravastatin สูงสุดไม่เกิน 20 mg/day',
-      'Gemfibrozil: หลีกเลี่ยงการใช้ร่วมกัน (เสี่ยง Myopathy / Rhabdomyolysis)'
+      'Gemfibrozil: หลีกเลี่ยงการใช้ร่วมกัน (เสี่ยง Myopathy / Rhabdomyolysis)',
+      'Fusidic acid ชนิดให้ทางระบบ: ห้ามใช้ร่วมกับ Statin และเว้น 7 วันหลังหยุด Fusidic acid (เสี่ยง Rhabdomyolysis)'
     ],
     adverseEffects: {
       common: ['Nausea', 'Rash', 'Headache', 'Myalgia (อุบัติการณ์ต่ำกว่า Statin อื่น)'],
@@ -313,7 +318,8 @@ const DLD_DRUGS = [
     drugInteractions: [
       'Gemfibrozil: หลีกเลี่ยงการใช้ร่วมกัน (เสี่ยง Myopathy / Rhabdomyolysis)',
       'Cyclosporine: ไม่เกิน Fluvastatin 20 mg วันละ 2 ครั้ง',
-      'Fluconazole (CYP2C9 inhibitor): ไม่เกิน Fluvastatin 20 mg วันละ 2 ครั้ง'],
+      'Fluconazole (CYP2C9 inhibitor): ไม่เกิน Fluvastatin 20 mg วันละ 2 ครั้ง',
+      'Fusidic acid ชนิดให้ทางระบบ: ห้ามใช้ร่วมกับ Statin และเว้น 7 วันหลังหยุด Fusidic acid (เสี่ยง Rhabdomyolysis)'],
     adverseEffects: {
       common: ['Dyspepsia', 'Headache', 'Abdominal pain'],
       rare: ['Rhabdomyolysis']
@@ -395,7 +401,8 @@ const DLD_DRUGS = [
     renalSafety: 'safe',
     renalDosing: 'ไม่ต้องปรับขนาดยาในโรคไตทุกระยะ',
     hepaticDosing: 'ห้ามใช้ใน Active liver disease หรือ Child-Pugh B/C',
-    drugInteractions: ['ระวังยาที่มีปฏิกิริยากับ Atorvastatin (CYP3A4 inhibitors, Gemfibrozil)'],
+    drugInteractions: ['ระวังยาที่มีปฏิกิริยากับ Atorvastatin (CYP3A4 inhibitors, Gemfibrozil)',
+      'Fusidic acid ชนิดให้ทางระบบ: ห้ามใช้ร่วมกับ Statin และเว้น 7 วันหลังหยุด Fusidic acid (เสี่ยง Rhabdomyolysis)'],
     adverseEffects: {
       common: ['Myalgia', 'Diarrhea', 'Mild transaminitis'],
       rare: ['Rhabdomyolysis']
@@ -634,7 +641,7 @@ const DLD_DRUGS = [
     solubility: 'Chemically synthesized double-stranded siRNA conjugated with GalNAc',
     cypMetabolism: 'Targeted uptake เข้าสู่ตับผ่าน ASGPR receptor ไม่ผ่าน CYP',
     renalSafety: 'safe',
-    renalDosing: 'ไม่ต้องปรับขนาดยาในไตเสื่อมระดับเล็กน้อยถึงรุนแรง; ยังไม่มีการศึกษาใน ESRD',
+    renalDosing: 'ไม่ต้องปรับขนาดยาในไตเสื่อมระดับเล็กน้อยถึงรุนแรง; ยังไม่มีการศึกษาใน ESRD; ไม่ควรฟอกเลือดภายใน 72 ชม. หลังฉีด',
     hepaticDosing: 'ไม่ต้องปรับขนาดใน Mild-moderate hepatic impairment',
     drugInteractions: ['ไม่มีปฏิกิริยากับยาตัวอื่น'],
     adverseEffects: {
@@ -743,7 +750,7 @@ const DLD_DRUGS = [
     nlemNote: 'ใช้ในหญิงตั้งครรภ์ที่มีไขมันสูงรุนแรง หรือผู้ที่ทนยาตัวอื่นไม่ได้ หรือรักษาอาการคันจาก Cholestasis',
     strengths: ['ซองละ 4 กรัม (Powder for oral suspension)'],
     doseRange: '4 - 16 กรัม/วัน แบ่งให้วันละ 1-2 ครั้งก่อนอาหาร',
-    maxDose: '24 g/day',
+    maxDose: '24 g/day (MIMS: ได้ถึง 36 g/day ตามผลิตภัณฑ์)',
     timing: 'ผสมน้ำเปล่า น้ำผลไม้ รับประทานก่อนอาหาร',
     ldlEffect: 'ลด 15% - 25%',
     ldlPercentNum: 20,
@@ -804,7 +811,8 @@ const DLD_DRUGS = [
     drugInteractions: [
       'ห้ามใช้ร่วมกับ Gemfibrozil, Itraconazole, Ketoconazole, Macrolides, HIV PIs',
       'Cyclosporine: เพิ่มระดับยา Ezetimibe และ Simvastatin อย่างมีนัยสำคัญ',
-      'Amiodarone, Amlodipine: ไม่ควรใช้ Simvastatin เกิน 20 mg/day (ใช้ไม่เกินสูตร 10/20 mg)'
+      'Amiodarone, Amlodipine: ไม่ควรใช้ Simvastatin เกิน 20 mg/day (ใช้ไม่เกินสูตร 10/20 mg)',
+      'Fusidic acid ชนิดให้ทางระบบ: ห้ามใช้ร่วมกับ Statin และเว้น 7 วันหลังหยุด Fusidic acid (เสี่ยง Rhabdomyolysis)'
     ],
     adverseEffects: {
       common: ['Myalgia / Muscle discomfort', 'Elevated ALT/AST', 'Headache', 'Abdominal pain'],
@@ -1010,7 +1018,7 @@ const DLD_DRUGS = [
     nlemNote: 'Bile acid sequestrant รุ่นใหม่ที่ไม่ดูดซึมเข้ากระแสเลือด ลด LDL-C และช่วยลดระดับน้ำตาลสะสม HbA1c ในผู้ป่วยเบาหวานชนิดที่ 2',
     strengths: ['625 mg tablet', '3.75 g powder for oral suspension'],
     doseRange: '3.75 g/day (6 เม็ดต่อวัน รับประทานครั้งเดียว หรือแบ่ง 3 เม็ดวันละ 2 ครั้ง พร้อมอาหาร)',
-    maxDose: '3.75 g (6 เม็ด) ต่อวัน',
+    maxDose: '3.75 g (6 เม็ด) ต่อวัน (MIMS: 4.375 g ตามผลิตภัณฑ์)',
     timing: 'รับประทานพร้อมอาหารและน้ำดื่มเต็มแก้ว',
     ldlEffect: 'ลด 15% - 18%',
     ldlPercentNum: 16,
@@ -1995,7 +2003,7 @@ const DLD_REG_STATUS = {
     jp: { s: 'current', p: ['Lotriga (ロトリガ粒状カプセル)'], fda: 'PMDA Approved (Takeda)', date: 'Nov 2012' }
   },
   bezafibrate: {
-    th: { s: 'past', p: ['Bezalip', 'Bezalip Retard'], fda: 'ยกเลิกทะเบียนแล้ว (อย. Bezalip 1C 44/58, 164/54; Bezalip Retard 1C 45/58, 159/51 ยกเลิก 2550-2562)', date: '1985' },
+    th: { s: 'past', p: ['Bezalip', 'Bezalip Retard'], fda: 'ยกเลิกทะเบียนแล้ว (อย. Bezalip 1C 44/58, 164/54; Bezalip Retard 1C 45/58, 159/51 ยกเลิก 2550-2562) · MIMS ไทยยังแสดงยี่ห้อ Bezamil, Polyzalip, Raset (ยังไม่ได้ตรวจกับ อย.)', date: '1985' },
     us: { s: 'never', p: [], fda: 'ไม่เคยได้รับการขึ้นทะเบียนในสหรัฐฯ (US FDA นิยมใช้ Fenofibrate)', date: 'None' },
     uk: { s: 'current', p: ['Bezalip', 'Bezalip-Mono'], fda: 'MHRA Authorized', date: '1982' },
     eu: { s: 'current', p: ['Bezalip', 'Cedur'], fda: 'EMA Authorized', date: '1980' },
@@ -2030,7 +2038,7 @@ const DLD_REG_STATUS = {
     jp: { s: 'past', p: ['Baycol (バイコール錠)'], fda: 'Withdrawn 2001 (Takeda / Bayer)', date: '1999 †' }
   },
   niacin_er: {
-    th: { s: 'past', p: ['Niaspan'], fda: 'ยกเลิกทะเบียนแล้ว (อย. Niaspan 1C 39/49 - 42/49 ยกเลิก 2551)', date: '2003' },
+    th: { s: 'past', p: ['Niaspan'], fda: 'ยกเลิกทะเบียนแล้ว (อย. Niaspan 1C 39/49 - 42/49 ยกเลิก 2551) · เฉพาะ Niaspan; MIMS ไทยยังแสดง Nicotinic Acid ของ Greater Pharma (ยังไม่ได้ตรวจกับ อย.)', date: '2003' },
     us: { s: 'current', p: ['Niaspan'], fda: 'FDA Approved (NDA 020381)', date: 'Jul 1997' },
     uk: { s: 'past', p: ['Niaspan'], fda: 'Withdrawn following HPS2-THRIVE', date: '2013 †' },
     eu: { s: 'past', p: ['Tredaptive / Niaspan'], fda: 'EMA Suspension 2013', date: '2013 †' },
@@ -2054,11 +2062,17 @@ const DLD_REG_STATUS = {
 
 // English translations for Thai-only clinical strings (whole-string lookup used by the format* helpers in EN mode)
 const DLD_EN_TR = {
+ "Fusidic acid ชนิดให้ทางระบบ: ห้ามใช้ร่วมกับ Statin และเว้น 7 วันหลังหยุด Fusidic acid (เสี่ยง Rhabdomyolysis)": "Systemic fusidic acid: do not give with a statin, and wait 7 days after stopping it (rhabdomyolysis risk)",
+ "Cyclosporine: ไม่แนะนำให้ใช้ร่วมกัน (ฉลาก US; MIMS ระบุเป็นข้อห้ามใช้)": "Cyclosporine: combination not recommended (US label; MIMS lists it as contraindicated)",
+ "ไม่ต้องปรับขนาดยาในไตเสื่อมระดับเล็กน้อยถึงรุนแรง; ยังไม่มีการศึกษาใน ESRD; ไม่ควรฟอกเลือดภายใน 72 ชม. หลังฉีด": "No dose adjustment in mild to severe renal impairment; not studied in end-stage kidney disease; avoid haemodialysis for at least 72 hours after a dose",
+ "24 g/day (MIMS: ได้ถึง 36 g/day ตามผลิตภัณฑ์)": "24 g/day (MIMS: up to 36 g/day, varies by product)",
+ "3.75 g (6 เม็ด) ต่อวัน (MIMS: 4.375 g ตามผลิตภัณฑ์)": "3.75 g (6 tablets) per day (MIMS: 4.375 g, varies by product)",
+ "ยกเลิกทะเบียนแล้ว (อย. Bezalip 1C 44/58, 164/54; Bezalip Retard 1C 45/58, 159/51 ยกเลิก 2550-2562) · MIMS ไทยยังแสดงยี่ห้อ Bezamil, Polyzalip, Raset (ยังไม่ได้ตรวจกับ อย.)": "Registration cancelled (Thai FDA Bezalip 1C 44/58, 164/54; Bezalip Retard 1C 45/58, 159/51 cancelled 2007-2019). MIMS Thailand still lists Bezamil, Polyzalip and Raset (not verified with Thai FDA)",
+ "ยกเลิกทะเบียนแล้ว (อย. Niaspan 1C 39/49 - 42/49 ยกเลิก 2551) · เฉพาะ Niaspan; MIMS ไทยยังแสดง Nicotinic Acid ของ Greater Pharma (ยังไม่ได้ตรวจกับ อย.)": "Registration cancelled (Thai FDA Niaspan 1C 39/49 - 42/49 cancelled 2008). Applies to Niaspan only; MIMS Thailand still lists Nicotinic Acid Greater Pharma (not verified with Thai FDA)",
  "โดยทั่วไปให้หยุดยาเมื่อตั้งครรภ์ และไม่ใช้ขณะให้นมบุตร (ESC: ห้ามใช้ยาลดไขมัน; ACC/AHA 2026 และฉลาก US ปัจจุบัน: ไม่ถือเป็นข้อห้ามเด็ดขาด พิจารณาเป็นรายบุคคล)": "Generally stop in pregnancy and do not use while breastfeeding (ESC: no lipid-lowering drugs; ACC/AHA 2026 and current US labels: no longer an absolute contraindication, decide case by case)",
  "ไม่ถูกดูดซึมเข้าร่างกาย; ESC: พิจารณาใช้ได้ใน Severe FH (ฉลาก US ไม่ระบุ Pregnancy Category) ระวังการดูดซึมวิตามินที่ละลายในไขมันลดลง": "Not absorbed; ESC: may be considered in severe FH (the US label gives no pregnancy category). Watch for reduced fat-soluble vitamin absorption",
  "ไม่ถูกดูดซึมเข้าร่างกาย คาดว่าทารกไม่ได้รับยา (ฉลาก US); ระวังการดูดซึมวิตามินที่ละลายในไขมันลดลง": "Not absorbed, so fetal exposure is not expected (US label). Watch for reduced fat-soluble vitamin absorption",
  "ข้อมูลในมนุษย์ไม่เพียงพอ (IgG ข้ามรกได้) ควรหลีกเลี่ยงหากไม่จำเป็น": "Insufficient human data (IgG crosses the placenta); avoid unless necessary",
- "ไม่ต้องปรับขนาดยาในไตเสื่อมระดับเล็กน้อยถึงรุนแรง; ยังไม่มีการศึกษาใน ESRD": "No dose adjustment in mild to severe renal impairment; not studied in end-stage kidney disease",
  "Clarithromycin, Itraconazole: ไม่ควรใช้ Atorvastatin เกิน 20 mg/day": "Clarithromycin, itraconazole: do not exceed atorvastatin 20 mg/day",
  "Gemfibrozil: หลีกเลี่ยงการใช้ร่วมกัน (เสี่ยง Myopathy / Rhabdomyolysis)": "Gemfibrozil: avoid combination (myopathy / rhabdomyolysis risk)",
  "Cyclosporine: ไม่เกิน Fluvastatin 20 mg วันละ 2 ครั้ง": "Cyclosporine: do not exceed fluvastatin 20 mg twice daily",
@@ -2192,7 +2206,6 @@ const DLD_EN_TR = {
  "ALT/AST: Baseline และติดตามเป็นระยะ": "ALT/AST: baseline and periodically",
  "CK: ตรวจทันทีหากมีอาการปวดกล้ามเนื้อ": "CK: check immediately if muscle pain occurs",
  "3.75 g/day (6 เม็ดต่อวัน รับประทานครั้งเดียว หรือแบ่ง 3 เม็ดวันละ 2 ครั้ง พร้อมอาหาร)": "3.75 g/day (6 tablets daily as a single dose, or 3 tablets twice daily with meals)",
- "3.75 g (6 เม็ด) ต่อวัน": "3.75 g (6 tablets) daily",
  "ไม่ต้องปรับขนาดยา ปลอดภัยในผู้ป่วยโรคไตทุกระยะและผู้ป่วยฟอกเลือด": "No dose adjustment; safe in all stages of renal disease and in hemodialysis",
  "ไม่รบกวนการดูดซึมของ Statins ส่วนใหญ่ สามารถรับประทานพร้อมกันได้": "Does not interfere with absorption of most statins; can be taken together",
  "Levothyroxine, Glyburide, Oral contraceptives, Cyclosporine: ควรเว้นระยะห่างอย่างน้อย 4 ชั่วโมง": "Levothyroxine, glyburide, oral contraceptives, cyclosporine: separate by at least 4 hours",
@@ -2350,12 +2363,10 @@ const DLD_EN_TR = {
  "ขึ้นทะเบียนแล้ว (อย. Vytorin 2C 20/48, 21/48, 22/48)": "Registered (Thai FDA Vytorin 2C 20/48, 21/48, 22/48)",
  "ขึ้นทะเบียนแล้ว (อย. Nexlizet 2C 15025/67)": "Registered (Thai FDA Nexlizet 2C 15025/67)",
  "ขึ้นทะเบียนแล้ว (อย. Omacor 1C 84/55)": "Registered (Thai FDA Omacor 1C 84/55)",
- "ยกเลิกทะเบียนแล้ว (อย. Bezalip 1C 44/58, 164/54; Bezalip Retard 1C 45/58, 159/51 ยกเลิก 2550-2562)": "Registration cancelled (Thai FDA Bezalip 1C 44/58, 164/54; Bezalip Retard 1C 45/58, 159/51 cancelled 2007-2019)",
  "ไม่พบ Lipanor ในฐานข้อมูล อย. (ค้นด้วยชื่อการค้า ณ 3 พ.ย. 2569)": "Lipanor not found in the Thai FDA database (searched by trade name on 3 Nov 2026)",
  "เคยนำเข้าเฉพาะคราว (ไม่มีทะเบียนปกติ)": "Previously imported on a case-by-case basis (no regular registration)",
  "ไม่พบ Mevacor ในฐานข้อมูล อย. (ค้นด้วยชื่อการค้า ณ 3 พ.ย. 2569); ปัจจุบันไม่มีสต๊อกหลัก": "Mevacor not found in the Thai FDA database (searched by trade name on 3 Nov 2026); no main stock currently",
  "ยกเลิกทะเบียนแล้ว (อย. Lipobay 1C 148/41, 149/41, 66/44 ยกเลิก 2545); ถอนทั่วโลก ส.ค. 2544 (Rhabdomyolysis)": "Registration cancelled (Thai FDA Lipobay 1C 148/41, 149/41, 66/44 cancelled 2002); withdrawn worldwide Aug 2001 (rhabdomyolysis)",
- "ยกเลิกทะเบียนแล้ว (อย. Niaspan 1C 39/49 - 42/49 ยกเลิก 2551)": "Registration cancelled (Thai FDA Niaspan 1C 39/49 - 42/49 cancelled 2008)",
  "ยังไม่ขึ้นทะเบียนในไทย (เข้าถึงเฉพาะราย HoFH ผ่าน Named-Patient Program)": "Not registered in Thailand (access only via named-patient program for HoFH)",
  "ยังไม่ขึ้นทะเบียนในไทย (ใช้เฉพาะทางในผู้ป่วย HoFH)": "Not registered in Thailand (specialist use in HoFH patients)",
  "ไม่พบการขึ้นทะเบียนในญี่ปุ่น (PMDA นิยมใช้ bezafibrate)": "Not registered in Japan (PMDA prefers bezafibrate)",
@@ -3590,6 +3601,7 @@ const DLD_CHANGELOG = [
     title: 'LDL simulator, guideline comparison, PREVENT risk score',
     titleEn: 'LDL simulator, guideline comparison, PREVENT risk score',
     features: [
+      'เทียบกับ MIMS ไทย: เพิ่มคำเตือน Fusidic acid และ Cyclosporine, หมายเหตุขนาดยาสูงสุด และหมายเหตุทะเบียนยา',
       'ตรวจเนื้อหาเทียบฉลาก FDA สหรัฐฯ และแนวทาง: แก้คำแนะนำในสตรีมีครรภ์ ปฏิกิริยาระหว่างยา การปรับยาในโรคไต และผลต่อไขมันของยาหลายตัว',
       'การติดตาม: เพิ่มการตรวจ AST/ALT ก่อนเริ่มยา และตรวจไขมันทุก 3-12 เดือนเมื่อถึงเป้าหมาย',
       'เปลี่ยนชื่อเป็น Dyslipidemia Guide และคำโปรยระบุแนวทาง RCPT, ESC/EAS, ACC/AHA',
@@ -3630,6 +3642,7 @@ const DLD_CHANGELOG = [
       'หน้าใหม่ "เทียบแนวทาง" มีป้ายบอกที่มา RCPT / ESC / ACC ครอบคลุม RCPT 2024, ESC/EAS 2019+2025 และ ACC/AHA 2026; ตัวจำลองเลือกเป้าหมายตามแนวทางได้'
     ],
     featuresEn: [
+      'Checked against MIMS Thailand: added fusidic acid and cyclosporine warnings, maximum-dose notes and registration notes',
       'Content audit against US labels and guidelines: corrected pregnancy advice, interactions, kidney dosing and several lipid effects',
       'Follow-up: added baseline AST/ALT, and lipid testing every 3-12 months at goal',
       'Renamed to Dyslipidemia Guide; the subtitle names the RCPT, ESC/EAS and ACC/AHA guidelines',

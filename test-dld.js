@@ -168,7 +168,13 @@ check('ESC very high risk is 55, ACC ASCVD not very high is 70', T.simGroups('es
     const got = T.calculateScore2({ ...p, sex, region }).risk;
     check(`SCORE2 ${sex} ${region}: ${got} vs ${want}`, got === want);
   }
-  check('SCORE2 70+ gives no number', T.calculateScore2({ ...p, age: 70, sex: 'male', region: 'low' }).invalid[0] === 'age');
+  // Supplement, methods Table 4: TC 6.3 and HDL 1.4 mmol/L, all four regions
+  const s = { ...p, tc: 6.3 / 0.02586, hdl: 1.4 / 0.02586 };
+  for (const [sex, wants] of [['male', [6.3, 8.1, 8.8, 15.1]], ['female', [4.3, 5.2, 7.1, 14.1]]]) {
+    const got = ['low', 'moderate', 'high', 'veryhigh'].map(region => T.calculateScore2({ ...s, sex, region }).risk);
+    check(`SCORE2 supplement ${sex}: ${got} vs ${wants}`, got.join() === wants.join());
+  }
+  check('SCORE2 70+ gives no number',T.calculateScore2({ ...p, age: 70, sex: 'male', region: 'low' }).invalid[0] === 'age');
   check('SCORE2 bands', [1.9, 2, 10, 20].map(T.score2Band).join() === 'low,moderate,high,veryhigh');
 }
 // ---- selected drugs -> simulator ----
