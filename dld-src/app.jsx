@@ -2062,7 +2062,7 @@ function formatNlemNote(drug, lang = 'th') {
 function formatNonStatinRole(drug, lang = 'th') {
   if (!drug) return '';
   if (lang !== 'en') return drug.nonStatinRole;
-  if (drug.id === 'ezetimibe') return 'Inhibits NPC1L1; adds 15-20% LDL reduction with statin or monotherapy in statin intolerance';
+  if (drug.id === 'ezetimibe') return 'Inhibits NPC1L1; adds about 25% LDL reduction with statin or monotherapy in statin intolerance';
   if (drug.id === 'fenofibrate') return 'Reduces TG 30-55%; safe in combination with statin (pancreatitis prevention)';
   if (drug.id === 'gemfibrozil') return 'Reduces TG 35-50% (⚠️ Strictly contraindicated with statins due to rhabdomyolysis risk)';
   if (drug.id === 'evolocumab') return 'Reduces LDL 55-65% (up to 75-85% when combined with statin)';
@@ -2070,7 +2070,7 @@ function formatNonStatinRole(drug, lang = 'th') {
   if (drug.id === 'inclisiran') return 'Silences hepatic PCSK9 mRNA; reduces LDL ~50-55% with twice-yearly dosing';
   if (drug.id === 'bempedoic') return 'Hepatic ACL inhibitor; reduces LDL 15-25% without muscle activation (no myopathy)';
   if (drug.id === 'icosapent') return 'Reduces TG 20-35% and reduces MACE / CV death by 25% (REDUCE-IT study)';
-  if (drug.id === 'cholestyramine') return 'Non-systemic bile acid binder; reduces LDL 15-25%; safe in pregnancy';
+  if (drug.id === 'cholestyramine') return 'Non-systemic bile acid binder; reduces LDL 15-25%; not absorbed';
   if (drug.id === 'omega3_ee') return 'Reduces TG 20-45% for severe hypertriglyceridemia (TG ≥ 500 mg/dL)';
   if (drug.id === 'bezafibrate') return 'Pan-PPAR agonist (α, δ, γ); reduces TG and raises HDL; safe with statin';
   if (drug.id === 'ciprofibrate') return 'Once-daily potent fibrate (Lipanor); reduces TG 30-45%';
@@ -2087,20 +2087,20 @@ function formatPearls(drug, lang = 'th') {
   if (drug.id === 'atorvastatin') return 'First-line statin choice in patients with CKD or hemodialysis due to ~100% hepatic elimination; no renal dose adjustments needed.';
   if (drug.id === 'rosuvastatin') return 'Most potent statin mg-for-mg. Not metabolized by CYP3A4, offering fewer drug interactions. In Asians, 5-10 mg starting dose is recommended (max 20 mg/day).';
   if (drug.id === 'simvastatin') return 'Category A core statin, highly economical for moderate risk. Highly prone to CYP3A4 interactions; do not prescribe 80 mg/day due to myopathy risk.';
-  if (drug.id === 'pitavastatin') return 'Minimal effect on blood glucose and HbA1c (lowest risk of new-onset diabetes among statins) with negligible CYP metabolism.';
+  if (drug.id === 'pitavastatin') return 'Very little CYP metabolism, so few CYP3A4 interactions. Any statin can raise HbA1c and glucose; monitor patients at risk of diabetes.';
   if (drug.id === 'pravastatin') return 'Zero hepatic CYP metabolism, making it the safest statin with HIV protease inhibitors or in patients with lipophilic statin intolerance.';
   if (drug.id === 'fluvastatin') return 'Minimal renal clearance (<6%), but lower LDL-lowering efficacy compared to Atorvastatin or Rosuvastatin.';
-  if (drug.id === 'ezetimibe') return 'Inhibits intestinal NPC1L1 transporter. Combining with statin achieves dual inhibition (liver + intestine), adding ~20% LDL reduction without myopathy risk.';
+  if (drug.id === 'ezetimibe') return 'Inhibits intestinal NPC1L1 transporter. Combining with statin achieves dual inhibition (liver + intestine), adding about 25% LDL reduction without myopathy risk.';
   if (drug.id === 'atorva_eze') return 'Fixed-dose combination helps ACS / Very High-risk ASCVD patients reach LDL target (< 70, ACS < 55 mg/dL) rapidly without escalating statin to 80 mg.';
   if (drug.id === 'rosuva_eze') return 'Most potent oral combination therapy available, achieving up to 65-72% LDL-C reduction.';
   if (drug.id === 'fenofibrate') return 'Fibrate of choice when combining with statin (does not inhibit OATP1B1 glucuronidation, unlike gemfibrozil).';
   if (drug.id === 'gemfibrozil') return '⚠️ Landmark safety warning: avoid combining with any statin (contraindicated with simvastatin) because of severe rhabdomyolysis and acute kidney injury risk. If a fibrate is needed with a statin, use fenofibrate.';
   if (drug.id === 'cerivastatin') return '⚠️ Landmark Historic Safety Case: Baycol was withdrawn globally in August 2001 after fatal rhabdomyolysis cases when co-prescribed with gemfibrozil.';
   if (drug.id === 'evolocumab') return 'Inhibits PCSK9 so hepatic LDL receptors are not degraded, removing large amounts of LDL from blood. Easy subcutaneous injection every 2 weeks, safe and free of muscle symptoms, but expensive.';
-  if (drug.id === 'alirocumab') return 'The ODYSSEY OUTCOMES trial showed reduced all-cause mortality and recurrent ACS in post-ACS patients at very high risk.';
+  if (drug.id === 'alirocumab') return 'ODYSSEY OUTCOMES: fewer major cardiovascular events after ACS (HR 0.85); all-cause mortality was lower at a nominal level only.';
   if (drug.id === 'bempedoic') return 'Inhibits ATP citrate lyase (ACL), upstream of HMG-CoA reductase in cholesterol synthesis. A prodrug activated only in the liver (skeletal muscle lacks the ACSVL1 enzyme), so it does not cause statin-type muscle symptoms. Monitor uric acid; tendon rupture has been reported.';
   if (drug.id === 'icosapent') return 'REDUCE-IT showed pure EPA 4 g/day reduced MACE by 25% and CV death by 20% in patients with controlled LDL but TG 135-499 mg/dL. Unlike general fish oil, it does not raise LDL-C. Monitor for atrial fibrillation.';
-  if (drug.id === 'cholestyramine') return 'Not absorbed, so it is the safest lipid-lowering option in pregnancy. Drawbacks: constipation, poor palatability, and it can raise triglycerides (avoid when TG is high). Separate other drugs by at least 1 hour before or 4-6 hours after.';
+  if (drug.id === 'cholestyramine') return 'Not absorbed, so it may be considered in pregnancy with severe FH. Drawbacks: constipation, poor palatability, and it can raise triglycerides (avoid when TG is high). Separate other drugs by at least 1 hour before or 4-6 hours after.';
   if (drug.id === 'simva_eze') return 'Popular Thai FDC; IMPROVE-IT showed adding ezetimibe to simvastatin reduces cardiovascular events after ACS. Same simvastatin interaction limits apply (no 10/80 mg).';
   if (drug.id === 'bempedoic_eze') return 'Oral non-statin combination with two complementary mechanisms (hepatic ACL inhibition plus intestinal NPC1L1 blockade), lowering LDL-C close to a moderate-intensity statin without statin-type muscle symptoms. Monitor uric acid.';
   if (drug.id === 'omega3_ee') return 'Contains both EPA and DHA; suited to severe hypertriglyceridemia (TG ≥ 500 mg/dL). Unlike pure EPA (icosapent ethyl), DHA can raise LDL-C. Monitor for atrial fibrillation at 4 g/day.';

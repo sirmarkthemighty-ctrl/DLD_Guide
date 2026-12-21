@@ -66,7 +66,7 @@ const DLD_DRUGS = [
     drugInteractions: [
       'ห้ามใช้ร่วมกับ Gemfibrozil (เสี่ยง Rhabdomyolysis สูงมาก)',
       'ระวังและจำกัดขนาดยาเมื่อใช้ร่วมกับ CYP3A4 inhibitors (เช่น Clarithromycin, Itraconazole, Ketoconazole, HIV Protease Inhibitors)',
-      'Amiodarone, Diltiazem: ไม่ควรใช้ Atorvastatin เกิน 20-40 mg/day',
+      'Clarithromycin, Itraconazole: ไม่ควรใช้ Atorvastatin เกิน 20 mg/day',
       'หลีกเลี่ยง Grapefruit juice ปริมาณมาก (> 1.2 ลิตร/วัน)'
     ],
     adverseEffects: {
@@ -76,9 +76,9 @@ const DLD_DRUGS = [
     monitoring: [
       'ALT/AST: ตรวจก่อนเริ่มยา; ตรวจซ้ำที่ 8-12 สัปดาห์หลังเริ่มยาหรือปรับขนาด หรือเมื่อมีอาการทางตับ',
       'Creatine Kinase (CK): ตรวจก่อนเริ่มยาในผู้ป่วยกลุ่มเสี่ยง; ตรวจซ้ำเมื่อมีอาการปวดเมื่อยกล้ามเนื้อ อ่อนแรง หรือปัสสาวะสีชาเข้ม',
-      'Lipid Profile: ตรวจติดตามที่ 4-12 สัปดาห์หลังเริ่มยา/ปรับขนาดยา, หลังจากถึงเป้าหมายตรวจทุก 6-12 เดือน'
+      'Lipid Profile: ตรวจติดตามที่ 4-12 สัปดาห์หลังเริ่มยา/ปรับขนาดยา, หลังจากถึงเป้าหมายตรวจทุก 3-12 เดือน'
     ],
-    pregnancy: 'Category X (ห้ามใช้ในสตรีมีครรภ์และสตรีให้นมบุตร - ต้องหยุดยาอย่างน้อย 1-3 เดือนก่อนวางแผนตั้งครรภ์)',
+    pregnancy: 'โดยทั่วไปให้หยุดยาเมื่อตั้งครรภ์ และไม่ใช้ขณะให้นมบุตร (ESC: ห้ามใช้ยาลดไขมัน; ACC/AHA 2026 และฉลาก US ปัจจุบัน: ไม่ถือเป็นข้อห้ามเด็ดขาด พิจารณาเป็นรายบุคคล)',
     pearls: 'เป็น Statin ตัวเลือกอันดับหนึ่งในผู้ป่วย CKD หรือฟอกไต เนื่องจากขับออกทางตับเกือบ 100% ไม่ต้องปรับลดขนาดยาตามค่าไต'
   },
   {
@@ -127,7 +127,7 @@ const DLD_DRUGS = [
       'Lipid Profile: ติดตามที่ 4-12 สัปดาห์หลังเริ่มยา',
       'Urine protein: ตรวจติดตามหากใช้ขนาด 20-40 mg'
     ],
-    pregnancy: 'Category X (ห้ามใช้ในสตรีมีครรภ์และสตรีให้นมบุตร)',
+    pregnancy: 'โดยทั่วไปให้หยุดยาเมื่อตั้งครรภ์ และไม่ใช้ขณะให้นมบุตร (ESC: ห้ามใช้ยาลดไขมัน; ACC/AHA 2026 และฉลาก US ปัจจุบัน: ไม่ถือเป็นข้อห้ามเด็ดขาด พิจารณาเป็นรายบุคคล)',
     pearls: 'เป็น Statin ที่ลด LDL-C ได้แรงที่สุดมิลลิกรัมต่อมิลลิกรัม ไม่ผ่าน CYP3A4 จึงปลอดภัยกว่าเมื่อต้องใช้ร่วมกับยาต้านไวรัสหรือยาที่มี CYP3A4 interaction ในคนไทยแนะนำเริ่มต้น 5-10 mg และสูงสุดไม่เกิน 20 mg/day'
   },
   {
@@ -186,7 +186,7 @@ const DLD_DRUGS = [
       'Lipid Profile: ติดตามที่ 6-12 สัปดาห์',
       'ประเมินอาการปวดเมื่อยกล้ามเนื้อทุกครั้งที่มาตรวจ'
     ],
-    pregnancy: 'Category X (ห้ามใช้ในสตรีมีครรภ์)',
+    pregnancy: 'โดยทั่วไปให้หยุดยาเมื่อตั้งครรภ์ และไม่ใช้ขณะให้นมบุตร (ESC: ห้ามใช้ยาลดไขมัน; ACC/AHA 2026 และฉลาก US ปัจจุบัน: ไม่ถือเป็นข้อห้ามเด็ดขาด พิจารณาเป็นรายบุคคล)',
     pearls: 'ยาบัญชี ก ยอดนิยม ราคาประหยัด เหมาะกับ Moderate Risk แต่ต้องระวัง drug interaction มากที่สุดผ่าน CYP3A4 และไม่ควรให้ขนาด 80 mg เด็ดขาด หากลด LDL ไม่ลงควรเปลี่ยนเป็น Atorvastatin หรือเติม Ezetimibe'
   },
   {
@@ -223,15 +223,17 @@ const DLD_DRUGS = [
     drugInteractions: [
       'ห้ามใช้ร่วมกับ Cyclosporine (ระดับยาพุ่งสูง 4.6 เท่า)',
       'Erythromycin: ขนาดยาสูงสุดของ Pitavastatin ไม่เกิน 1 mg/day',
-      'แทบไม่มีปฏิกิริยากับ CYP3A4 inhibitors (เช่น Azoles, Clarithromycin, Diltiazem)'
+      'แทบไม่มีปฏิกิริยากับ CYP3A4 inhibitors (เช่น Azoles, Clarithromycin, Diltiazem)',
+      'Gemfibrozil: หลีกเลี่ยงการใช้ร่วมกัน (เสี่ยง Myopathy / Rhabdomyolysis)',
+      'Rifampin: ไม่เกิน Pitavastatin 2 mg/day'
     ],
     adverseEffects: {
       common: ['Back pain', 'Constipation', 'Diarrhea', 'Myalgia'],
       rare: ['Rhabdomyolysis', 'Hypersensitivity']
     },
     monitoring: ['LFTs และ Lipid profile ตามมาตรฐาน'],
-    pregnancy: 'Category X',
-    pearls: 'จุดเด่นสำคัญ: มีผลกระทบต่อระดับน้ำตาลในเลือดและ HbA1c น้อยที่สุดในกลุ่ม Statin (ไม่เพิ่มความเสี่ยง New-onset DM เหมือน Statin ขนาดสูงตัวอื่น) และมี CYP interactions น้อยมาก'
+    pregnancy: 'โดยทั่วไปให้หยุดยาเมื่อตั้งครรภ์ และไม่ใช้ขณะให้นมบุตร (ESC: ห้ามใช้ยาลดไขมัน; ACC/AHA 2026 และฉลาก US ปัจจุบัน: ไม่ถือเป็นข้อห้ามเด็ดขาด พิจารณาเป็นรายบุคคล)',
+    pearls: 'ผ่าน CYP metabolism น้อยมาก จึงมี interaction ผ่าน CYP3A4 น้อย ทั้งนี้ Statin ทุกตัวอาจเพิ่ม HbA1c / น้ำตาลในเลือด ควรติดตามในผู้ที่เสี่ยงเบาหวาน'
   },
   {
     id: 'pravastatin',
@@ -266,14 +268,15 @@ const DLD_DRUGS = [
     hepaticDosing: 'ห้ามใช้ใน Active liver disease',
     drugInteractions: [
       'ปลอดภัยสูงมากเมื่อใช้ร่วมกับ CYP3A4 inhibitors (Azoles, Protease inhibitors); Clarithromycin: จำกัด Pravastatin ไม่เกิน 40 mg/day',
-      'Cyclosporine: ขนาด Pravastatin สูงสุดไม่เกิน 20 mg/day'
+      'Cyclosporine: ขนาด Pravastatin สูงสุดไม่เกิน 20 mg/day',
+      'Gemfibrozil: หลีกเลี่ยงการใช้ร่วมกัน (เสี่ยง Myopathy / Rhabdomyolysis)'
     ],
     adverseEffects: {
       common: ['Nausea', 'Rash', 'Headache', 'Myalgia (อุบัติการณ์ต่ำกว่า Statin อื่น)'],
       rare: ['Rhabdomyolysis (พบน้อยมาก)']
     },
     monitoring: ['LFTs และ Lipid profile ตามมาตรฐาน'],
-    pregnancy: 'Category X',
+    pregnancy: 'โดยทั่วไปให้หยุดยาเมื่อตั้งครรภ์ และไม่ใช้ขณะให้นมบุตร (ESC: ห้ามใช้ยาลดไขมัน; ACC/AHA 2026 และฉลาก US ปัจจุบัน: ไม่ถือเป็นข้อห้ามเด็ดขาด พิจารณาเป็นรายบุคคล)',
     pearls: 'เป็น Statin ที่ไม่ผ่านเอนไซม์ CYP ในตับเลย จึงเป็นยาหลักในคนไข้ HIV/AIDS ที่ทานยาต้าน Protease Inhibitors หรือคนไข้ที่มีปัญหาปวดกล้ามเนื้อจาก lipophilic statin ตัวอื่น'
   },
   {
@@ -307,13 +310,16 @@ const DLD_DRUGS = [
     renalSafety: 'safe',
     renalDosing: 'ไม่ต้องปรับขนาดยาในผู้ป่วยโรคไต (ขับออกทางไต < 6%)',
     hepaticDosing: 'ห้ามใช้ใน Active liver disease',
-    drugInteractions: ['ระวังยาที่ยับยั้ง CYP2C9 เช่น Fluconazole'],
+    drugInteractions: [
+      'Gemfibrozil: หลีกเลี่ยงการใช้ร่วมกัน (เสี่ยง Myopathy / Rhabdomyolysis)',
+      'Cyclosporine: ไม่เกิน Fluvastatin 20 mg วันละ 2 ครั้ง',
+      'Fluconazole (CYP2C9 inhibitor): ไม่เกิน Fluvastatin 20 mg วันละ 2 ครั้ง'],
     adverseEffects: {
       common: ['Dyspepsia', 'Headache', 'Abdominal pain'],
       rare: ['Rhabdomyolysis']
     },
     monitoring: ['LFTs และ Lipid profile'],
-    pregnancy: 'Category X',
+    pregnancy: 'โดยทั่วไปให้หยุดยาเมื่อตั้งครรภ์ และไม่ใช้ขณะให้นมบุตร (ESC: ห้ามใช้ยาลดไขมัน; ACC/AHA 2026 และฉลาก US ปัจจุบัน: ไม่ถือเป็นข้อห้ามเด็ดขาด พิจารณาเป็นรายบุคคล)',
     pearls: 'ขับออกทางไตน้อยมาก จึงไม่ต้องปรับขนาดยาในโรคไต แต่ประสิทธิภาพในการลด LDL ต่ำกว่า Atorvastatin และ Rosuvastatin'
   },
   {
@@ -327,7 +333,7 @@ const DLD_DRUGS = [
     intensities: ['non_statin'],
     intensityLabel: 'Non-Statin (Add-on / Monotherapy)',
     intensityDosing: null,
-    nonStatinRole: 'ยับยั้ง NPC1L1 เสริม Statin ลด LDL เพิ่ม 15-20% หรือ Monotherapy เมื่อทน Statin ไม่ได้',
+    nonStatinRole: 'ยับยั้ง NPC1L1 เสริม Statin ลด LDL เพิ่ม ~25% หรือ Monotherapy เมื่อทน Statin ไม่ได้',
     nonStatinDose: '10 mg วันละ 1 ครั้ง',
     nlem: 'ค',
     nlemFull: 'บัญชียาหลักแห่งชาติ บัญชี ค (ตามเงื่อนไข)',
@@ -336,7 +342,7 @@ const DLD_DRUGS = [
     doseRange: '10 mg รับประทานวันละ 1 ครั้ง',
     maxDose: '10 mg/day',
     timing: 'รับประทานเวลาใดก็ได้ พร้อมหรือไม่พร้อมอาหาร',
-    ldlEffect: 'ลด 15% - 22% (เมื่อเสริมกับ Statin จะลด LDL เพิ่มอีก ~15-20%)',
+    ldlEffect: 'ลด 10% - 18% (เมื่อเสริมกับ Statin จะลด LDL เพิ่มอีก ~25%)',
     ldlPercentNum: 18,
     tgEffect: 'ลด 5% - 10%',
     hdlEffect: 'เพิ่ม 1% - 3%',
@@ -356,7 +362,7 @@ const DLD_DRUGS = [
     },
     monitoring: ['LFTs เมื่อใช้ร่วมกับ Statin; ตรวจติดตาม Lipid panel ที่ 4-12 สัปดาห์'],
     pregnancy: 'Category C (ใช้เฉพาะเมื่อประโยชน์เหนือกว่าความเสี่ยงอย่างชัดเจน)',
-    pearls: 'กลไกยับยั้งโปรตีน NPC1L1 ที่ลำไส้เล็ก ทำให้ลดการดูดซึม Cholesterol เมื่อใช้คู่กับ Statin จะเสริมฤทธิ์กันได้อย่างดีเยี่ยม (Dual Inhibition: ตับ + ลำไส้) เพิ่มการลด LDL ได้อีก ~20% โดยไม่เพิ่มความเสี่ยงปวดกล้ามเนื้อ'
+    pearls: 'กลไกยับยั้งโปรตีน NPC1L1 ที่ลำไส้เล็ก ทำให้ลดการดูดซึม Cholesterol เมื่อใช้คู่กับ Statin จะเสริมฤทธิ์กันได้อย่างดีเยี่ยม (Dual Inhibition: ตับ + ลำไส้) เพิ่มการลด LDL ได้อีก ~25% โดยไม่เพิ่มความเสี่ยงปวดกล้ามเนื้อ'
   },
   {
     id: 'atorva_eze',
@@ -382,8 +388,8 @@ const DLD_DRUGS = [
     timing: 'รับประทานเวลาใดก็ได้ พร้อมหรือไม่พร้อมอาหาร',
     ldlEffect: 'ลด 50% - 60%',
     ldlPercentNum: 60,
-    tgEffect: 'ลด 25% - 40%',
-    hdlEffect: 'เพิ่ม 7% - 12%',
+    tgEffect: 'ลด 30% - 40%',
+    hdlEffect: 'เพิ่ม 5% - 9%',
     solubility: 'Lipophilic combo',
     cypMetabolism: 'CYP3A4 (ส่วนของ Atorvastatin)',
     renalSafety: 'safe',
@@ -395,7 +401,7 @@ const DLD_DRUGS = [
       rare: ['Rhabdomyolysis']
     },
     monitoring: ['LFTs, Lipid profile ที่ 4-12 สัปดาห์'],
-    pregnancy: 'Category X (ห้ามใช้ในหญิงมีครรภ์)',
+    pregnancy: 'โดยทั่วไปให้หยุดยาเมื่อตั้งครรภ์ และไม่ใช้ขณะให้นมบุตร (ESC: ห้ามใช้ยาลดไขมัน; ACC/AHA 2026 และฉลาก US ปัจจุบัน: ไม่ถือเป็นข้อห้ามเด็ดขาด พิจารณาเป็นรายบุคคล)',
     pearls: 'การรวม Atorvastatin + Ezetimibe ช่วยให้ผู้ป่วย ACS / Very High-risk ASCVD บรรลุเป้าหมาย LDL < 55 mg/dL ได้รวดเร็ว โดยไม่ต้องดันขนาด Statin ไปถึง 80 mg จึงลดความเสี่ยงกล้ามเนื้ออักเสบ'
   },
   {
@@ -435,7 +441,7 @@ const DLD_DRUGS = [
       rare: ['Rhabdomyolysis']
     },
     monitoring: ['LFTs, Renal function, Lipid profile'],
-    pregnancy: 'Category X',
+    pregnancy: 'โดยทั่วไปให้หยุดยาเมื่อตั้งครรภ์ และไม่ใช้ขณะให้นมบุตร (ESC: ห้ามใช้ยาลดไขมัน; ACC/AHA 2026 และฉลาก US ปัจจุบัน: ไม่ถือเป็นข้อห้ามเด็ดขาด พิจารณาเป็นรายบุคคล)',
     pearls: 'สูตรผสมที่แรงที่สุดในท้องตลาด เหมาะกับผู้ป่วยที่ต้องการลด LDL-C ลงเกิน 65% จาก baseline เช่น ผู้ป่วย ACS ร่วมกับเบาหวาน'
   },
   {
@@ -458,7 +464,7 @@ const DLD_DRUGS = [
     doseRange: '145 - 200 mg รับประทานวันละ 1 ครั้ง',
     maxDose: '200 mg/day (micronized) หรือ 145 mg/day (nanoparticle)',
     timing: 'พร้อมอาหาร (Micro-formulations ดูดซึมดีขึ้นเมื่อทานพร้อมอาหาร)',
-    ldlEffect: 'ลด 5% - 15% (แต่อาจเพิ่ม LDL เล็กน้อยในผู้ป่วย Very High TG จากการเร่ง VLDL catabolism)',
+    ldlEffect: 'ลด 5% - 20% (แต่อาจเพิ่ม LDL ในผู้ป่วย Very High TG จากการเร่ง VLDL catabolism)',
     ldlPercentNum: 10,
     tgEffect: 'ลด 30% - 55% (ลดไตรกลีเซอไรด์ได้ดีมาก)',
     hdlEffect: 'เพิ่ม 10% - 20%',
@@ -560,7 +566,7 @@ const DLD_DRUGS = [
       rare: ['Allergic reaction / Urticaria (< 1%)']
     },
     monitoring: ['Lipid panel ที่ 4-12 สัปดาห์หลังเริ่มฉีด (ลด LDL ได้รวดเร็วมากภายใน 2 สัปดาห์)'],
-    pregnancy: 'Category B (IgG ข้ามรกได้ ควรหลีกเลี่ยงหากไม่จำเป็น)',
+    pregnancy: 'ข้อมูลในมนุษย์ไม่เพียงพอ (IgG ข้ามรกได้) ควรหลีกเลี่ยงหากไม่จำเป็น',
     pearls: 'ยับยั้งโปรตีน PCSK9 ทำให้ LDL Receptors บนผิวเซลล์ตับไม่ถูกทำลาย จึงนำ LDL ออกจากเลือดได้มหาศาล ฉีดง่ายเดือนละ 2 ครั้ง ปลอดภัย ไร้ปัญหาปวดกล้ามเนื้อ แต่ราคาสูง'
   },
   {
@@ -599,7 +605,7 @@ const DLD_DRUGS = [
     },
     monitoring: ['Lipid panel ติดตามที่ 4-8 สัปดาห์'],
     pregnancy: 'หลีกเลี่ยงในสตรีมีครรภ์',
-    pearls: 'การศึกษา ODYSSEY OUTCOMES พิสูจน์ว่าลด All-cause mortality และ Recurrent ACS ในผู้ป่วย Post-ACS ที่มี Very High Risk ชัดเจน'
+    pearls: 'การศึกษา ODYSSEY OUTCOMES: ลด MACE ในผู้ป่วยหลัง ACS (HR 0.85) และพบ all-cause mortality ต่ำกว่า ในระดับ nominal'
   },
   {
     id: 'inclisiran',
@@ -628,7 +634,7 @@ const DLD_DRUGS = [
     solubility: 'Chemically synthesized double-stranded siRNA conjugated with GalNAc',
     cypMetabolism: 'Targeted uptake เข้าสู่ตับผ่าน ASGPR receptor ไม่ผ่าน CYP',
     renalSafety: 'safe',
-    renalDosing: 'ไม่ต้องปรับขนาดยาในโรคไตทุกระดับ รวมถึงฟอกเลือด',
+    renalDosing: 'ไม่ต้องปรับขนาดยาในไตเสื่อมระดับเล็กน้อยถึงรุนแรง; ยังไม่มีการศึกษาใน ESRD',
     hepaticDosing: 'ไม่ต้องปรับขนาดใน Mild-moderate hepatic impairment',
     drugInteractions: ['ไม่มีปฏิกิริยากับยาตัวอื่น'],
     adverseEffects: {
@@ -757,8 +763,8 @@ const DLD_DRUGS = [
       rare: ['Hyperchloremic metabolic acidosis (เมื่อใช้ขนาดสูง)', 'Bowel obstruction']
     },
     monitoring: ['Triglycerides (ห้ามใช้ถ้า TG > 400 mg/dL หรือระวังถ้า TG > 200 mg/dL)'],
-    pregnancy: 'Category B (เป็นยาลดไขมันตัวเดียวที่ปลอดภัยในสตรีมีครรภ์ เพราะไม่ดูดซึมเข้าร่างกาย)',
-    pearls: 'ไม่ถูกดูดซึมเข้าสู่ร่างกายเลย จึงปลอดภัยที่สุดในหญิงตั้งครรภ์ แต่มีข้อเสียคือท้องผูกบ่อย ทานยาก และอาจทำให้ค่าไตรกลีเซอไรด์พุ่งสูงขึ้น ห้ามใช้ในคนไข้ที่มี TG สูงเดิม'
+    pregnancy: 'ไม่ถูกดูดซึมเข้าร่างกาย; ESC: พิจารณาใช้ได้ใน Severe FH (ฉลาก US ไม่ระบุ Pregnancy Category) ระวังการดูดซึมวิตามินที่ละลายในไขมันลดลง',
+    pearls: 'ไม่ถูกดูดซึมเข้าสู่ร่างกาย จึงเป็นกลุ่มยาที่อาจพิจารณาในหญิงตั้งครรภ์ที่เป็น Severe FH ข้อเสียคือท้องผูกบ่อย ทานยาก และอาจทำให้ TG สูงขึ้น ห้ามใช้ในคนไข้ที่มี TG สูงเดิม ทานยาอื่นก่อนอย่างน้อย 1 ชม. หรือหลัง 4-6 ชม.'
   },
 
   // ==========================================
@@ -786,9 +792,9 @@ const DLD_DRUGS = [
     doseRange: '1 เม็ด (10/10 - 10/40 mg) รับประทานวันละ 1 ครั้ง ก่อนนอน',
     maxDose: '10/40 mg/day (ห้ามใช้ขนาด 10/80 mg)',
     timing: 'รับประทานก่อนนอน (Evening/Bedtime) พร้อมอาหารหรือไม่ก็ได้',
-    ldlEffect: 'ลด 45% - 55%',
+    ldlEffect: 'ลด 45% - 60%',
     ldlPercentNum: 52,
-    tgEffect: 'ลด 15% - 25%',
+    tgEffect: 'ลด 23% - 31%',
     hdlEffect: 'เพิ่ม 7% - 10%',
     solubility: 'Lipophilic (Simvastatin) / Lipophilic-neutral (Ezetimibe)',
     cypMetabolism: 'CYP3A4 (ส่วนของ Simvastatin)',
@@ -809,7 +815,7 @@ const DLD_DRUGS = [
       'Lipid Profile: ติดตามที่ 6-12 สัปดาห์หลังเริ่มยา',
       'CK: ตรวจเมื่อมีอาการปวดกล้ามเนื้อผิดปกติ'
     ],
-    pregnancy: 'Category X (ห้ามใช้ในสตรีมีครรภ์และสตรีให้นมบุตร)',
+    pregnancy: 'โดยทั่วไปให้หยุดยาเมื่อตั้งครรภ์ และไม่ใช้ขณะให้นมบุตร (ESC: ห้ามใช้ยาลดไขมัน; ACC/AHA 2026 และฉลาก US ปัจจุบัน: ไม่ถือเป็นข้อห้ามเด็ดขาด พิจารณาเป็นรายบุคคล)',
     pearls: 'MIMS Thailand FDC ยอดนิยมที่ผ่านการพิสูจน์ใน IMPROVE-IT Trial ว่าการเพิ่ม Ezetimibe ใน Simvastatin ช่วยลด Cardiovascular Events ได้จริงในผู้ป่วย Post-ACS'
   },
   {
@@ -877,7 +883,7 @@ const DLD_DRUGS = [
     doseRange: '2 - 4 g (2 - 4 แคปซูล) ต่อวัน พร้อมอาหาร (แบ่งทานวันละ 1-2 ครั้ง)',
     maxDose: '4 g (4 แคปซูล) ต่อวัน',
     timing: 'รับประทานพร้อมอาหารทันทีเพื่อเพิ่มการดูดซึม',
-    ldlEffect: 'อาจเพิ่มขึ้น 5% - 10% (เนื่องจาก DHA)',
+    ldlEffect: 'อาจเพิ่มขึ้นถึง ~45% เมื่อ TG ≥ 500 (เนื่องจาก DHA)',
     ldlPercentNum: -5,
     tgEffect: 'ลด 20% - 45%',
     hdlEffect: 'เพิ่ม 5% - 10%',
@@ -1008,7 +1014,7 @@ const DLD_DRUGS = [
     timing: 'รับประทานพร้อมอาหารและน้ำดื่มเต็มแก้ว',
     ldlEffect: 'ลด 15% - 18%',
     ldlPercentNum: 16,
-    tgEffect: 'อาจเพิ่ม TG 5% - 10% (ห้ามใช้หาก TG > 300 mg/dL)',
+    tgEffect: 'อาจเพิ่ม TG 5% - 10% (ห้ามใช้หาก TG > 500 mg/dL; ระวังหาก TG > 300)',
     hdlEffect: 'เพิ่ม 3% - 5%',
     solubility: 'Insoluble high-capacity hydrogel (ไม่ดูดซึมเข้าร่างกาย)',
     cypMetabolism: 'None (ขับออกทางอุจจาระ 100%)',
@@ -1017,7 +1023,8 @@ const DLD_DRUGS = [
     hepaticDosing: 'ไม่ต้องปรับขนาดยา ปลอดภัยในโรคตับ',
     drugInteractions: [
       'ไม่รบกวนการดูดซึมของ Statins ส่วนใหญ่ สามารถรับประทานพร้อมกันได้',
-      'Levothyroxine, Glyburide, Oral contraceptives, Cyclosporine: ควรเว้นระยะห่างอย่างน้อย 4 ชั่วโมง'
+      'Levothyroxine, Glyburide, Oral contraceptives, Cyclosporine: ควรเว้นระยะห่างอย่างน้อย 4 ชั่วโมง',
+      'Warfarin: INR อาจลดลง ต้องติดตาม INR บ่อยขึ้นเมื่อเริ่มยา'
     ],
     adverseEffects: {
       common: ['Constipation (พบน้อยกว่า Cholestyramine มาก)', 'Dyspepsia', 'Nausea'],
@@ -1028,7 +1035,7 @@ const DLD_DRUGS = [
       'Lipid Profile: ติดตามที่ 8-12 สัปดาห์',
       'HbA1c: ติดตามในผู้ป่วยเบาหวาน (มักลดลง ~0.5%)'
     ],
-    pregnancy: 'Category B (ปลอดภัยค่อนข้างสูงในสตรีมีครรภ์เนื่องจากไม่ดูดซึมเข้าร่างกาย)',
+    pregnancy: 'ไม่ถูกดูดซึมเข้าร่างกาย คาดว่าทารกไม่ได้รับยา (ฉลาก US); ระวังการดูดซึมวิตามินที่ละลายในไขมันลดลง',
     pearls: 'Bile Acid Sequestrant ยุคใหม่ที่พัฒนาแก้ไขข้อเสียของ Cholestyramine: รสชาติดีกว่า ไม่สากคอ ไม่รบกวนวิตามินที่ละลายในไขมันเท่ารุ่นเดิม และมีข้อบ่งชี้พิเศษลดน้ำตาล HbA1c ในเบาหวาน T2D'
   },
   {
@@ -1074,7 +1081,7 @@ const DLD_DRUGS = [
       'ALT/AST: Baseline และติดตามตามอาการ',
       'Lipid Profile: ติดตามที่ 6-12 สัปดาห์'
     ],
-    pregnancy: 'Category X (ห้ามใช้ในสตรีมีครรภ์และสตรีให้นมบุตร)',
+    pregnancy: 'โดยทั่วไปให้หยุดยาเมื่อตั้งครรภ์ และไม่ใช้ขณะให้นมบุตร (ESC: ห้ามใช้ยาลดไขมัน; ACC/AHA 2026 และฉลาก US ปัจจุบัน: ไม่ถือเป็นข้อห้ามเด็ดขาด พิจารณาเป็นรายบุคคล)',
     pearls: 'Statin ขนานแรกของโลก (สกัดจากเชื้อราธรรมชาติโดย Merck) ในอดีตมีจำหน่ายใน MIMS Thailand อย่างแพร่หลาย ปัจจุบันโรงพยาบาลรัฐส่วนใหญ่ปรับมาใช้ Simvastatin GPO แทน'
   },
   {
@@ -1236,7 +1243,7 @@ const DLD_DRUGS = [
     ldlEffect: 'ลด 40% - 50%',
     ldlPercentNum: 45,
     tgEffect: 'ลด 40% - 50%',
-    hdlEffect: 'ลด 10% - 15%',
+    hdlEffect: 'ลด ~7%',
     solubility: 'Lipophilic synthetic compound',
     cypMetabolism: 'CYP3A4 (Major substrate)',
     renalSafety: 'safe',
@@ -1602,6 +1609,14 @@ const INITIAL_GUIDE_STEPS = [
 const FOLLOWUP_GUIDE = {
   timeline: [
     {
+      period: 'ก่อนเริ่มยา',
+      title: 'การตรวจพื้นฐาน (Baseline)',
+      tasks: [
+        'Lipid Profile พื้นฐาน',
+        'AST / ALT เพื่อแยกตับอักเสบรุนแรง (RCPT 2024)'
+      ]
+    },
+    {
       period: '4 - 12 สัปดาห์หลังเริ่มยา หรือปรับขนาดยา',
       title: 'ประเมินประสิทธิภาพและความปลอดภัยระยะแรก',
       tasks: [
@@ -1633,7 +1648,7 @@ const FOLLOWUP_GUIDE = {
       {
         step: 2,
         title: 'เพิ่มยา Ezetimibe 10 mg/day (NLEM บัญชี ค)',
-        desc: 'การเสริม Ezetimibe เข้าไป จะช่วยลด LDL เพิ่มได้อีก 15% - 20% ทันที โดยไม่เพิ่มความเสี่ยงปวดกล้ามเนื้อ ถือเป็นวิธีที่คุ้มค่าและมีประสิทธิภาพสูงสุด'
+        desc: 'การเสริม Ezetimibe เข้าไป จะช่วยลด LDL เพิ่มได้อีก ~25% ทันที โดยไม่เพิ่มความเสี่ยงปวดกล้ามเนื้อ ถือเป็นวิธีที่คุ้มค่าและมีประสิทธิภาพสูงสุด'
       },
       {
         step: 3,
@@ -1683,6 +1698,14 @@ const FOLLOWUP_GUIDE = {
 const FOLLOWUP_GUIDE_EN = {
   timeline: [
     {
+      period: 'Before starting',
+      title: 'Baseline tests',
+      tasks: [
+        'Baseline lipid panel',
+        'AST / ALT to exclude severe hepatitis (RCPT 2024)'
+      ]
+    },
+    {
       period: '4 - 12 weeks after initiation or dose escalation',
       title: 'Initial Efficacy & Safety Evaluation',
       tasks: [
@@ -1693,10 +1716,10 @@ const FOLLOWUP_GUIDE_EN = {
       ]
     },
     {
-      period: 'Every 6 - 12 months (Once at target goal)',
+      period: 'Every 3 - 12 months (Once at target goal)',
       title: 'Long-term Maintenance & Monitoring',
       tasks: [
-        'Annual or semiannual Lipid Panel monitoring (1-2 times/year)',
+        'Lipid Panel every 3-12 months (RCPT 2024)',
         'Evaluate medication adherence',
         'Reinforce therapeutic lifestyle changes: diet, exercise, and smoking cessation'
       ]
@@ -1714,7 +1737,7 @@ const FOLLOWUP_GUIDE_EN = {
       {
         step: 2,
         title: 'Add Ezetimibe 10 mg/day (Thailand NLEM Category C)',
-        desc: 'Adding Ezetimibe provides an immediate incremental 15% - 20% LDL reduction without increasing myopathy risk; highest efficacy and cost-effective add-on.'
+        desc: 'Adding Ezetimibe provides an immediate incremental LDL reduction of about 25% without increasing myopathy risk; highest efficacy and cost-effective add-on.'
       },
       {
         step: 3,
@@ -1889,7 +1912,7 @@ const DLD_REG_STATUS = {
   },
   rosuva_eze: {
     th: { s: 'current', p: ['Ezuvas', 'Lypstaplus'], fda: 'ขึ้นทะเบียนแล้ว (อย. Ezuvas 2C 2/67, 3/67, 4/67)', date: '2021' },
-    us: { s: 'current', p: ['Roszet'], fda: 'FDA Approved (NDA 214062)', date: 'Mar 2021' },
+    us: { s: 'past', p: ['Roszet'], fda: 'FDA Approved (NDA 214062); listed as discontinued in Drugs@FDA (checked 12/2026)', date: 'Mar 2021' },
     uk: { s: 'current', p: ['Rosuvastatin/Ezetimibe'], fda: 'MHRA Authorized', date: '2021' },
     eu: { s: 'current', p: ['Lipocomb', 'Rosumibe', 'Delipost'], fda: 'EMA MRP Authorized', date: '2014' },
     jp: { s: 'current', p: ['Rosuzet (ロスゼット配合錠)'], fda: 'PMDA Approved', date: 'May 2020' }
@@ -2031,12 +2054,27 @@ const DLD_REG_STATUS = {
 
 // English translations for Thai-only clinical strings (whole-string lookup used by the format* helpers in EN mode)
 const DLD_EN_TR = {
+ "โดยทั่วไปให้หยุดยาเมื่อตั้งครรภ์ และไม่ใช้ขณะให้นมบุตร (ESC: ห้ามใช้ยาลดไขมัน; ACC/AHA 2026 และฉลาก US ปัจจุบัน: ไม่ถือเป็นข้อห้ามเด็ดขาด พิจารณาเป็นรายบุคคล)": "Generally stop in pregnancy and do not use while breastfeeding (ESC: no lipid-lowering drugs; ACC/AHA 2026 and current US labels: no longer an absolute contraindication, decide case by case)",
+ "ไม่ถูกดูดซึมเข้าร่างกาย; ESC: พิจารณาใช้ได้ใน Severe FH (ฉลาก US ไม่ระบุ Pregnancy Category) ระวังการดูดซึมวิตามินที่ละลายในไขมันลดลง": "Not absorbed; ESC: may be considered in severe FH (the US label gives no pregnancy category). Watch for reduced fat-soluble vitamin absorption",
+ "ไม่ถูกดูดซึมเข้าร่างกาย คาดว่าทารกไม่ได้รับยา (ฉลาก US); ระวังการดูดซึมวิตามินที่ละลายในไขมันลดลง": "Not absorbed, so fetal exposure is not expected (US label). Watch for reduced fat-soluble vitamin absorption",
+ "ข้อมูลในมนุษย์ไม่เพียงพอ (IgG ข้ามรกได้) ควรหลีกเลี่ยงหากไม่จำเป็น": "Insufficient human data (IgG crosses the placenta); avoid unless necessary",
+ "ไม่ต้องปรับขนาดยาในไตเสื่อมระดับเล็กน้อยถึงรุนแรง; ยังไม่มีการศึกษาใน ESRD": "No dose adjustment in mild to severe renal impairment; not studied in end-stage kidney disease",
+ "Clarithromycin, Itraconazole: ไม่ควรใช้ Atorvastatin เกิน 20 mg/day": "Clarithromycin, itraconazole: do not exceed atorvastatin 20 mg/day",
+ "Gemfibrozil: หลีกเลี่ยงการใช้ร่วมกัน (เสี่ยง Myopathy / Rhabdomyolysis)": "Gemfibrozil: avoid combination (myopathy / rhabdomyolysis risk)",
+ "Cyclosporine: ไม่เกิน Fluvastatin 20 mg วันละ 2 ครั้ง": "Cyclosporine: do not exceed fluvastatin 20 mg twice daily",
+ "Fluconazole (CYP2C9 inhibitor): ไม่เกิน Fluvastatin 20 mg วันละ 2 ครั้ง": "Fluconazole (CYP2C9 inhibitor): do not exceed fluvastatin 20 mg twice daily",
+ "Rifampin: ไม่เกิน Pitavastatin 2 mg/day": "Rifampin: do not exceed pitavastatin 2 mg/day",
+ "Warfarin: INR อาจลดลง ต้องติดตาม INR บ่อยขึ้นเมื่อเริ่มยา": "Warfarin: INR may fall; monitor INR often when starting",
+ "อาจเพิ่ม TG 5% - 10% (ห้ามใช้หาก TG > 500 mg/dL; ระวังหาก TG > 300)": "May raise TG 5% - 10% (contraindicated if TG > 500 mg/dL; caution above 300)",
+ "อาจเพิ่มขึ้นถึง ~45% เมื่อ TG ≥ 500 (เนื่องจาก DHA)": "May increase up to about 45% when TG ≥ 500 (due to DHA)",
+ "ลด 5% - 20% (แต่อาจเพิ่ม LDL ในผู้ป่วย Very High TG จากการเร่ง VLDL catabolism)": "Reduces 5% - 20% (may raise LDL in very high TG)",
+ "ลด 10% - 18% (เมื่อเสริมกับ Statin จะลด LDL เพิ่มอีก ~25%)": "Reduces 10% - 18% (about 25% more when added to a statin)",
  "80 mg/day (ในคนไทยและเอเชียส่วนใหญ่ใช้ 20-40 mg ได้ผลดี)": "80 mg/day (most Thai/Asian patients do well on 20-40 mg)",
  "ระวังและจำกัดขนาดยาเมื่อใช้ร่วมกับ CYP3A4 inhibitors (เช่น Clarithromycin, Itraconazole, Ketoconazole, HIV Protease Inhibitors)": "Caution and dose limits with CYP3A4 inhibitors (e.g. clarithromycin, itraconazole, ketoconazole, HIV protease inhibitors)",
  "หลีกเลี่ยง Grapefruit juice ปริมาณมาก (> 1.2 ลิตร/วัน)": "Avoid large amounts of grapefruit juice (> 1.2 L/day)",
  "ALT/AST: ตรวจก่อนเริ่มยา; ตรวจซ้ำที่ 8-12 สัปดาห์หลังเริ่มยาหรือปรับขนาด หรือเมื่อมีอาการทางตับ": "ALT/AST: check before starting; repeat 8-12 weeks after starting or changing dose, or if liver symptoms occur",
  "Creatine Kinase (CK): ตรวจก่อนเริ่มยาในผู้ป่วยกลุ่มเสี่ยง; ตรวจซ้ำเมื่อมีอาการปวดเมื่อยกล้ามเนื้อ อ่อนแรง หรือปัสสาวะสีชาเข้ม": "Creatine kinase (CK): check before starting in high-risk patients; repeat if muscle pain, weakness or dark urine occurs",
- "Lipid Profile: ตรวจติดตามที่ 4-12 สัปดาห์หลังเริ่มยา/ปรับขนาดยา, หลังจากถึงเป้าหมายตรวจทุก 6-12 เดือน": "Lipid profile: check 4-12 weeks after starting or changing dose, then every 6-12 months once at goal",
+ "Lipid Profile: ตรวจติดตามที่ 4-12 สัปดาห์หลังเริ่มยา/ปรับขนาดยา, หลังจากถึงเป้าหมายตรวจทุก 3-12 เดือน": "Lipid profile: check 4-12 weeks after starting or changing dose, then every 3-12 months once at goal",
  "5 - 20 mg รับประทานวันละ 1 ครั้ง (ขนาดยาสูงสุดในคนไทยคือ 20 mg)": "5 - 20 mg once daily (maximum dose in Thai patients is 20 mg)",
  "20 mg/day ในชาวเอเชีย (US FDA อนุญาต 40 mg ในคนผิวขาว แต่คนเอเชียมีระดับยาในเลือดสูงกว่า 2 เท่า)": "20 mg/day in Asians (US FDA allows 40 mg in Caucasians, but Asians have about 2-fold higher plasma levels)",
  "CrCl < 30 mL/min: เริ่ม 5 mg วันละครั้ง และขนาดสูงสุดไม่เกิน 10 mg/day; ขับออกทางไต ~10%": "CrCl < 30 mL/min: start 5 mg once daily, maximum 10 mg/day; ~10% renally excreted",
@@ -2064,9 +2102,7 @@ const DLD_EN_TR = {
  "20 - 40 mg ก่อนนอน หรือ 80 mg XL วันละ 1 ครั้งเวลาใดก็ได้": "20 - 40 mg at bedtime or 80 mg XL once daily, at any time of day",
  "80 mg XL (หรือ 40 mg bid)": "80 mg XL (or 40 mg twice daily)",
  "ไม่ต้องปรับขนาดยาในผู้ป่วยโรคไต (ขับออกทางไต < 6%)": "No dose adjustment in renal disease (< 6% renally excreted)",
- "ระวังยาที่ยับยั้ง CYP2C9 เช่น Fluconazole": "Caution with CYP2C9 inhibitors such as fluconazole",
  "LFTs และ Lipid profile": "LFTs and lipid profile",
- "ลด 15% - 22% (เมื่อเสริมกับ Statin จะลด LDL เพิ่มอีก ~15-20%)": "Reduces 15% - 22% (an additional ~15-20% LDL reduction when added to a statin)",
  "ไม่ต้องปรับขนาดยาในผู้ป่วยโรคไตทุกระยะ หรือผู้ป่วยฟอกเลือด": "No dose adjustment in any stage of renal disease, including hemodialysis",
  "Cyclosporine: เพิ่มระดับยา Ezetimibe ในเลือด (ควรติดตามใกล้ชิด)": "Cyclosporine: raises ezetimibe levels (monitor closely)",
  "Bile acid sequestrants (Cholestyramine): ลดการดูดซึม Ezetimibe (ควรทาน Ezetimibe ก่อนอย่างน้อย 2 ชม. หรือหลัง 4 ชม.)": "Bile acid sequestrants (cholestyramine): reduce ezetimibe absorption (take ezetimibe at least 2 h before or 4 h after)",
@@ -2077,7 +2113,6 @@ const DLD_EN_TR = {
  "ระวังยาที่มีปฏิกิริยากับ Atorvastatin (CYP3A4 inhibitors, Gemfibrozil)": "Caution with drugs that interact with atorvastatin (CYP3A4 inhibitors, gemfibrozil)",
  "LFTs, Lipid profile ที่ 4-12 สัปดาห์": "LFTs and lipid profile at 4-12 weeks",
  "CrCl < 30 mL/min: เริ่มขนาดต่ำ 5/10 mg และระวังการใช้": "CrCl < 30 mL/min: start at the low dose 5/10 mg and use with caution",
- "ลด 5% - 15% (แต่อาจเพิ่ม LDL เล็กน้อยในผู้ป่วย Very High TG จากการเร่ง VLDL catabolism)": "Reduces 5% - 15% (may slightly raise LDL in very high TG due to accelerated VLDL catabolism)",
  "eGFR 30-59 mL/min: ไม่เกิน 54-67 mg/day; eGFR < 30 mL/min: ห้ามใช้เด็ดขาด (Contraindicated)": "eGFR 30-59 mL/min: maximum 54-67 mg/day; eGFR < 30 mL/min: strictly contraindicated",
  "สามารถใช้ร่วมกับ Statin ได้อย่างปลอดภัย (ปลอดภัยกว่า Gemfibrozil มาก)": "Can be used safely with statins (much safer than gemfibrozil)",
  "Warfarin: เสริมฤทธิ์กัน ทำให้ INR สูงขึ้น ต้องลดขนาด Warfarin ลง 30-50% และติดตาม INR": "Warfarin: potentiated, INR rises; reduce warfarin dose by 30-50% and monitor INR",
@@ -2092,7 +2127,6 @@ const DLD_EN_TR = {
  "Warfarin: เสริมฤทธิ์กัน ต้องลดขนาด Warfarin ลงครึ่งหนึ่ง": "Warfarin: potentiated; reduce warfarin dose by half",
  "ลด 55% - 65% (เมื่อเติมเข้ากับ Statin จะลด LDL รวมได้ถึง 75-85%)": "Reduces 55% - 65% (up to 75-85% total LDL reduction when added to a statin)",
  "ไม่ต้องปรับขนาดยาในผู้ป่วยไตเสื่อมทุกระดับ รวมถึง ESRD ที่ฟอกไต": "No dose adjustment in any stage of renal disease, including ESRD on dialysis",
- "Category B (IgG ข้ามรกได้ ควรหลีกเลี่ยงหากไม่จำเป็น)": "Category B (IgG crosses the placenta; avoid unless necessary)",
  "ไม่มีปฏิกิริยากับยากลุ่ม Cytochrome P450 หรือยากินทั่วไป": "No interaction with cytochrome P450 drugs or common oral drugs",
  "Lipid panel ที่ 4-12 สัปดาห์หลังเริ่มฉีด (ลด LDL ได้รวดเร็วมากภายใน 2 สัปดาห์)": "Lipid panel 4-12 weeks after starting injections (LDL falls very quickly, within 2 weeks)",
  "เริ่ม 75 mg SC ทุก 2 สัปดาห์; หากต้องการลด LDL เพิ่มปรับเป็น 150 mg SC ทุก 2 สัปดาห์": "Start 75 mg SC every 2 weeks; if more LDL reduction is needed, increase to 150 mg SC every 2 weeks",
@@ -2101,7 +2135,6 @@ const DLD_EN_TR = {
  "Lipid panel ติดตามที่ 4-8 สัปดาห์": "Lipid panel at 4-8 weeks",
  "284 mg SC เข็มแรก, ตามด้วยเข็มที่ 2 ที่ 3 เดือน, จากนั้นฉีดทุก 6 เดือน": "284 mg SC first dose, second dose at 3 months, then every 6 months",
  "ฉีดใต้ผิวหนังโดยบุคลากรทางการแพทย์ (Clinic/Hospital administration)": "Subcutaneous injection by a healthcare professional (clinic/hospital administration)",
- "ไม่ต้องปรับขนาดยาในโรคไตทุกระดับ รวมถึงฟอกเลือด": "No dose adjustment in any stage of renal disease, including hemodialysis",
  "ไม่มีปฏิกิริยากับยาตัวอื่น": "No interaction with other drugs",
  "Lipid profile ติดตามก่อนนัดฉีดเข็มถัดไป": "Lipid profile before the next scheduled injection",
  "ลด 15% - 25% (เมื่อใช้ร่วมกับ Ezetimibe ลดได้ ~35-40%)": "Reduces 15% - 25% (about 35-40% when combined with ezetimibe)",
@@ -2118,7 +2151,6 @@ const DLD_EN_TR = {
  "4 - 16 กรัม/วัน แบ่งให้วันละ 1-2 ครั้งก่อนอาหาร": "4 - 16 g/day in 1-2 divided doses before meals",
  "4 - 16 g/วัน แบ่งให้ 1-2 ครั้งก่อนอาหาร": "4 - 16 g/day in 1-2 divided doses before meals",
  "ไม่ต้องปรับขนาดยาในผู้ป่วยโรคไต (ไม่ออกฤทธิ์เชิงระบบ)": "No dose adjustment in renal disease (not systemically active)",
- "Category B (เป็นยาลดไขมันตัวเดียวที่ปลอดภัยในสตรีมีครรภ์ เพราะไม่ดูดซึมเข้าร่างกาย)": "Category B (the only lipid-lowering drug considered safe in pregnancy because it is not absorbed)",
  "จับกับยาอื่นในทางเดินอาหาร: ต้องทานยาอื่นก่อน Cholestyramine อย่างน้อย 1 ชั่วโมง หรือทานหลัง Cholestyramine 4-6 ชั่วโมง": "Binds other drugs in the gut: take other drugs at least 1 hour before or 4-6 hours after cholestyramine",
  "ลดการดูดซึมวิตามินที่ละลายในไขมัน (A, D, E, K), Digoxin, Warfarin, Levothyroxine": "Reduces absorption of fat-soluble vitamins (A, D, E, K), digoxin, warfarin, levothyroxine",
  "Triglycerides (ห้ามใช้ถ้า TG > 400 mg/dL หรือระวังถ้า TG > 200 mg/dL)": "Triglycerides (do not use if TG > 400 mg/dL; use caution if TG > 200 mg/dL)",
@@ -2137,7 +2169,6 @@ const DLD_EN_TR = {
  "Cyclosporine: ระวังระดับ Ezetimibe สูงขึ้น": "Cyclosporine: watch for raised ezetimibe levels",
  "Uric acid: ตรวจระดับกรดยูริก โดยเฉพาะผู้ที่มีประวัติโรคเกาต์": "Uric acid: check levels, especially in patients with a history of gout",
  "Lipid Profile: ติดตามที่ 8-12 สัปดาห์": "Lipid profile: check at 8-12 weeks",
- "อาจเพิ่มขึ้น 5% - 10% (เนื่องจาก DHA)": "May increase 5% - 10% (due to DHA)",
  "2 - 4 g (2 - 4 แคปซูล) ต่อวัน พร้อมอาหาร (แบ่งทานวันละ 1-2 ครั้ง)": "2 - 4 g (2 - 4 capsules) daily with meals (once or twice daily)",
  "4 g (4 แคปซูล) ต่อวัน": "4 g (4 capsules) daily",
  "ไม่ต้องปรับขนาดยาในผู้ป่วยโรคไตหรือผู้ป่วยฟอกเลือด": "No dose adjustment in renal disease or hemodialysis",
@@ -2297,7 +2328,6 @@ const DLD_EN_TR = {
  "นวัตกรรมชีววัตถุแอนติบอดีสำหรับผู้ป่วยโรคทางพันธุกรรมไขมันสูงรุนแรง Homozygous Familial Hypercholesterolemia (HoFH) อายุตั้งแต่ 5 ปีขึ้นไป": "Antibody biologic for severe genetic hypercholesterolemia: homozygous familial hypercholesterolemia (HoFH), age 5 years and older",
  "ใช้เฉพาะในผู้ป่วย Homozygous Familial Hypercholesterolemia (HoFH) ภายใต้โปรแกรมติดตามความปลอดภัยพิเศษ REMS": "Only for homozygous familial hypercholesterolemia (HoFH), under the special REMS safety program",
  "⚠️ อาจเพิ่ม Triglycerides 10% - 20% (ห้ามใช้หาก TG > 300-400 mg/dL)": "⚠️ May raise triglycerides 10% - 20% (do not use if TG > 300-400 mg/dL)",
- "อาจเพิ่ม TG 5% - 10% (ห้ามใช้หาก TG > 300 mg/dL)": "May raise TG 5% - 10% (do not use if TG > 300 mg/dL)",
  "ไม่มีผลเปลี่ยนแปลงอย่างมีนัยสำคัญ": "No significant change",
  "Withdrawn Drug (ถอนทะเบียนทั่วโลก สิงหาคม 2544)": "Withdrawn drug (worldwide, August 2001)",
  "ขึ้นทะเบียนแล้ว (อย. Lipitor 1C 72/63 - 75/63)": "Registered (Thai FDA Lipitor 1C 72/63 - 75/63)",
@@ -3560,6 +3590,8 @@ const DLD_CHANGELOG = [
     title: 'LDL simulator, guideline comparison, PREVENT risk score',
     titleEn: 'LDL simulator, guideline comparison, PREVENT risk score',
     features: [
+      'ตรวจเนื้อหาเทียบฉลาก FDA สหรัฐฯ และแนวทาง: แก้คำแนะนำในสตรีมีครรภ์ ปฏิกิริยาระหว่างยา การปรับยาในโรคไต และผลต่อไขมันของยาหลายตัว',
+      'การติดตาม: เพิ่มการตรวจ AST/ALT ก่อนเริ่มยา และตรวจไขมันทุก 3-12 เดือนเมื่อถึงเป้าหมาย',
       'เปลี่ยนชื่อเป็น Dyslipidemia Guide และคำโปรยระบุแนวทาง RCPT, ESC/EAS, ACC/AHA',
       'ปุ่ม "คะแนนความเสี่ยง" เลือกได้ระหว่าง Thai CV Risk, PREVENT (สหรัฐอเมริกา) และ SCORE2 (ยุโรป อายุ 40-69 ปี)',
       'เลือกยาในรายการแล้วกดปุ่ม "จำลองการลด LDL" ข้างปุ่มเปรียบเทียบ จะแสดงค่าของยาที่เลือกไว้',
@@ -3598,6 +3630,8 @@ const DLD_CHANGELOG = [
       'หน้าใหม่ "เทียบแนวทาง" มีป้ายบอกที่มา RCPT / ESC / ACC ครอบคลุม RCPT 2024, ESC/EAS 2019+2025 และ ACC/AHA 2026; ตัวจำลองเลือกเป้าหมายตามแนวทางได้'
     ],
     featuresEn: [
+      'Content audit against US labels and guidelines: corrected pregnancy advice, interactions, kidney dosing and several lipid effects',
+      'Follow-up: added baseline AST/ALT, and lipid testing every 3-12 months at goal',
       'Renamed to Dyslipidemia Guide; the subtitle names the RCPT, ESC/EAS and ACC/AHA guidelines',
       'The "Risk Score" button offers Thai CV Risk, PREVENT (USA) or SCORE2 (Europe, ages 40-69)',
       'Selected drugs carry into the LDL simulator with their values, from a button beside Compare',
