@@ -1781,7 +1781,7 @@ function App() {
                     {lang === 'en' ? 'Initial Treatment Selection Wizard' : 'แนวทางการเริ่มต้นยาทีละขั้นตอน (Initial Treatment Wizard)'}
                   </h3>
                   <p className="text-xs text-slate-500 dark:text-slate-400">
-                    {lang === 'en' ? 'Emergency screening and statin intensity selection matching required % LDL reduction' : 'คัดกรองภาวะฉุกเฉินและเลือกระดับความแรงยา Statin ให้สอดคล้องกับ % LDL ที่ต้องลด'}
+                    {lang === 'en' ? 'Statin intensity and dose by patient group, Thai CPG 2567' : 'ความแรงและขนาด statin ตามกลุ่มผู้ป่วย แนวทางไทย พ.ศ. 2567'}
                   </p>
                 </div>
               </div>
@@ -4685,494 +4685,184 @@ function GuidelineCompareTab({ lang = 'th' }) {
 // ==========================================
 function TreatmentWizardTab({ onOpenDrugDetail, lang = 'th', t = DLD_TRANSLATIONS.th }) {
   const isEn = lang === 'en';
-  const [currentStep, setCurrentStep] = useState(1);
-  const [hasAscvd, setHasAscvd] = useState(false);
-  const [isVeryHighTg, setIsVeryHighTg] = useState(false);
-  const [isLdlOver190, setIsLdlOver190] = useState(false);
-  const [isAcs, setIsAcs] = useState(false);
-  const [isFh, setIsFh] = useState(false);
-  const [hasDm2rf, setHasDm2rf] = useState(false);
-  const [baselineLdl, setBaselineLdl] = useState(160);
-  const [renalStatus, setRenalStatus] = useState('normal'); // 'normal' | 'ckd3' | 'ckd45'
-  const [hivPi, setHivPi] = useState(false);
+  const L = (th, en) => (isEn ? en : th);
+  const [step, setStep] = useState(1);
+  const [f, setF] = useState({ group: 'none', ldl: 160, kidney: 'g60', dmOld: true, dmRf2: false, risk: 'low', age50: true, age75: false, onStatin: false, tg500: false, hivPi: false });
+  const set = (k, v) => setF(prev => ({ ...prev, [k]: v }));
+  const plan = wizardPlan(f);
+  const need = wizardNeed(plan, f.ldl);
+  const intensity = wizardIntensity(plan, f.ldl);
+  const doses = wizardDoses(intensity, f.kidney, f.hivPi);
+  const secondary = ['acs', 'ccs', 'stroke_athero', 'stroke_other'].includes(f.group);
 
-  // Calculate needed % reduction
-  const targetLdl = hasAscvd ? (isAcs ? 55 : 70) : (isFh || hasDm2rf) ? 70 : 100; // RCPT 2024
-  const neededReductionPercent = Math.max(Math.round(((baselineLdl - targetLdl) / baselineLdl) * 100), 0);
+  const card = 'bg-white dark:bg-slate-900 p-4 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-4';
+  const choice = on => `p-3 rounded-xl border text-left text-xs transition-colors break-words ${on
+    ? 'border-teal-500 bg-teal-50 dark:bg-teal-950/40 text-teal-900 dark:text-teal-200 font-bold'
+    : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400'}`;
+  const choices = (key, list, cols = 'sm:grid-cols-2') => (
+    <div className={`grid grid-cols-1 ${cols} gap-2`}>
+      {list.map(([v, label]) => (
+        <button key={String(v)} type="button" aria-pressed={f[key] === v} data-wizard-choice={`${key}:${v}`} onClick={() => set(key, v)} className={choice(f[key] === v)}>{label}</button>
+      ))}
+    </div>
+  );
+  const tick = (key, label) => (
+    <label className="flex items-start space-x-2 p-3 rounded-xl border border-slate-200 dark:border-slate-700 cursor-pointer text-xs">
+      <input type="checkbox" checked={f[key]} onChange={e => set(key, e.target.checked)} className="rounded text-teal-600 w-4 h-4 mt-0.5 shrink-0" />
+      <span className="font-semibold text-slate-800 dark:text-slate-200">{label}</span>
+    </label>
+  );
+  const heading = text => <span className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">{text}</span>;
+  const hint = text => <p className="text-[11px] text-slate-500 dark:text-slate-400">{text}</p>;
+  const nav = (label, to, primary) => (
+    <button type="button" data-wizard-go={to} onClick={() => setStep(to)} className={primary
+      ? 'px-5 py-2.5 bg-teal-600 text-white rounded-xl text-xs font-bold hover:bg-teal-700'
+      : 'px-4 py-2 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-xl text-xs font-semibold'}>{label}</button>
+  );
+  const kindText = {
+    statin: L('ให้ statin ร่วมกับปรับพฤติกรรม', 'Statin plus lifestyle change'),
+    after_tlc: L('ปรับพฤติกรรม 3-6 เดือนก่อน แล้วจึงพิจารณา statin', 'Lifestyle change for 3-6 months, then consider a statin'),
+    lifestyle: L('ปรับพฤติกรรม ยังไม่ต้องให้ยา', 'Lifestyle change; no drug yet'),
+    no_start: L('ไม่แนะนำให้เริ่ม statin', 'Do not start a statin')
+  }[plan.kind];
+  const intensityText = { high: 'High intensity', moderate: 'Moderate intensity', moderate_high: 'Moderate to high intensity', low_moderate: 'Low to moderate intensity' }[intensity];
+  const goal = [
+    plan.target !== null ? `LDL-C < ${plan.target} mg/dL` : null,
+    plan.cut !== null ? L(`ลด ≥ ${plan.cut}%`, `≥ ${plan.cut}% reduction`) : null
+  ].filter(Boolean).join(plan.cutOr ? L(' หรือ ', ' or ') : L(' และ ', ' and '));
+  const fibrate = {
+    g60: L('Fenofibrate สูงสุด 300 mg/day (micronized 200; nano 145)', 'Fenofibrate maximum 300 mg/day (micronised 200; nano-technology 145)'),
+    '3a': L('eGFR 45-59: fenofibrate ไม่เกิน 100 mg/day (micronized 100; nano 72.5)', 'eGFR 45-59: fenofibrate maximum 100 mg/day (micronised 100; nano-technology 72.5)')
+  }[f.kidney];
 
   return (
-    <div className="max-w-4xl mx-auto space-y-6">
-      {/* Wizard Header */}
-      <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
-        <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center space-x-2">
-          <CompassIcon className="w-5 h-5 text-teal-600" />
-          <span>{isEn ? "Initial Treatment Selection Wizard" : "แนวทางการเริ่มต้นยาทีละขั้นตอน (Initial Treatment Wizard)"}</span>
-        </h2>
-        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-          {isEn ? "Clinical decision support to select starting statin intensity, dosage, and combination therapy" : "ระบบช่วยตัดสินใจทางคลินิกเพื่อเลือกสูตรยาและขนาดยาเริ่มต้นที่ตรงตามเป้าหมายและสิทธิ์การรักษาของคนไข้"}
-        </p>
-
-        {/* Step Indicator Tracker */}
-        <div className="grid grid-cols-3 gap-2 mt-4 pt-4 border-t border-slate-100 dark:border-slate-800">
-          {[
-            { num: 1, labelTh: 'คัดกรองเร่งด่วน', labelEn: 'Emergency Screen' },
-            { num: 2, labelTh: 'ข้อมูลและค่าไต', labelEn: 'Profile & Renal' },
-            { num: 3, labelTh: 'สูตรยาที่แนะนำ', labelEn: 'Recommended Therapy' }
-          ].map(s => (
-            <button
-              key={s.num}
-              onClick={() => setCurrentStep(s.num)}
-              className={`p-2 sm:p-2.5 rounded-xl text-center text-[11px] sm:text-xs leading-tight font-bold transition-all border break-words ${
-                currentStep === s.num
-                  ? 'bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-300 border border-teal-200 dark:border-teal-900'
-                  : currentStep > s.num
-                  ? 'bg-teal-50 dark:bg-teal-950/40 border-teal-200 dark:border-teal-800 text-teal-700 dark:text-teal-300'
-                  : 'bg-slate-50 dark:bg-slate-800/40 border-slate-200 dark:border-slate-700 text-slate-400'
-              }`}
-            >
-              <span>{isEn ? `Step ${s.num}: ${s.labelEn}` : `ขั้นที่ ${s.num}: ${s.labelTh}`}</span>
-            </button>
-          ))}
-        </div>
+    <div className="max-w-4xl mx-auto space-y-4">
+      <div className="grid grid-cols-3 gap-2">
+        {[[1, L('กลุ่มผู้ป่วย', 'Patient group')], [2, L('ผลตรวจและข้อจำกัด', 'Labs and limits')], [3, L('คำแนะนำ', 'Result')]].map(([n, label]) => (
+          <button key={n} type="button" onClick={() => setStep(n)}
+            className={`p-2 sm:p-2.5 rounded-xl text-center text-[11px] sm:text-xs leading-tight font-bold border break-words ${step === n
+              ? 'bg-teal-50 dark:bg-teal-950/40 text-teal-900 dark:text-teal-200 border-teal-500'
+              : 'bg-slate-50 dark:bg-slate-800/40 border-slate-200 dark:border-slate-700 text-slate-500'}`}>
+            {n}. {label}
+          </button>
+        ))}
       </div>
 
-      {/* STEP 1: Emergency & High Risk Screen */}
-      {currentStep === 1 && (
-        <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-4 fluent-enter">
-          <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center space-x-2">
-            <span className="w-6 h-6 rounded-full bg-teal-100 text-teal-700 dark:bg-teal-900 dark:text-teal-300 inline-flex items-center justify-center text-xs font-bold">1</span>
-            <span>{isEn ? "Step 1: Emergency Screening & High-Risk Red Flags" : "ตรวจสอบภาวะฉุกเฉินหรือความผิดปกติระดับวิกฤต (Red Flags)"}</span>
-          </h3>
-
-          <div className="space-y-3 text-xs">
-            {/* Red Flag 1: ASCVD */}
-            <label className={`flex items-start space-x-3 p-3.5 rounded-xl border cursor-pointer transition-colors ${
-              hasAscvd ? 'bg-rose-50/80 dark:bg-rose-950/40 border-rose-400' : 'border-slate-200 dark:border-slate-700'
-            }`}>
-              <input
-                type="checkbox"
-                checked={hasAscvd}
-                onChange={(e) => setHasAscvd(e.target.checked)}
-                className="rounded text-rose-600 focus:ring-rose-500 w-4 h-4 mt-0.5"
-              />
-              <div>
-                <span className="font-bold text-slate-900 dark:text-white block text-sm">
-                  {isEn ? "1. Established ASCVD (CAD, ACS, PCI/CABG, Stroke, TIA, PAD)" : "1. ผู้ป่วยมีภาวะ Established ASCVD (โรคหลอดเลือดหัวใจหรือสมองตีบ)"}
-                </span>
-                <span className="text-slate-500 dark:text-slate-400 text-xs mt-0.5 block">
-                  {isEn ? "History of Acute Coronary Syndrome, MI, Stable CAD, Stroke/TIA, or Peripheral Artery Disease" : "ประวัติ Acute Coronary Syndrome (ACS), กล้ามเนื้อหัวใจขาดเลือด, สโตรก/TIA, หรือหลอดเลือดแดงส่วนปลายตีบ (PAD)"}
-                </span>
-              </div>
-            </label>
-
-            {hasAscvd && (
-              <label className={`flex items-start space-x-3 p-3 ml-6 rounded-xl border cursor-pointer transition-colors ${
-                isAcs ? 'bg-rose-50/80 dark:bg-rose-950/40 border-rose-400' : 'border-slate-200 dark:border-slate-700'
-              }`}>
-                <input
-                  type="checkbox"
-                  checked={isAcs}
-                  onChange={(e) => setIsAcs(e.target.checked)}
-                  className="rounded text-rose-600 focus:ring-rose-500 w-4 h-4 mt-0.5"
-                />
-                <div>
-                  <span className="font-bold text-slate-900 dark:text-white block">
-                    {isEn ? "Acute coronary syndrome (target LDL-C < 55 mg/dL)" : "Acute coronary syndrome (เป้าหมาย LDL-C < 55 mg/dL)"}
-                  </span>
-                  <span className="text-slate-500 dark:text-slate-400 text-xs mt-0.5 block">
-                    {isEn ? "Start high-intensity statin as early as possible regardless of LDL-C. Stroke/TIA: LDL-C ≥ 100 → high-intensity statin; < 100 → moderate-to-high." : "เริ่ม High-intensity Statin ให้เร็วที่สุดโดยไม่ต้องรอผล LDL-C. สโตรก/TIA: LDL-C ≥ 100 → High-intensity; < 100 → Moderate-High"}
-                  </span>
-                </div>
-              </label>
-            )}
-
-            {/* Red Flag 2: Severe TG */}
-            <label className={`flex items-start space-x-3 p-3.5 rounded-xl border cursor-pointer transition-colors ${
-              isVeryHighTg ? 'bg-amber-50/80 dark:bg-amber-950/40 border-amber-400' : 'border-slate-200 dark:border-slate-700'
-            }`}>
-              <input
-                type="checkbox"
-                checked={isVeryHighTg}
-                onChange={(e) => setIsVeryHighTg(e.target.checked)}
-                className="rounded text-amber-600 focus:ring-amber-500 w-4 h-4 mt-0.5"
-              />
-              <div>
-                <span className="font-bold text-amber-800 dark:text-amber-300 block text-sm">
-                  {isEn ? "2. Severe Hypertriglyceridemia (TG ≥ 500 mg/dL)" : "2. ระดับ Triglyceride สูงวิกฤต (TG ≥ 500 mg/dL)"}
-                </span>
-                <span className="text-slate-500 dark:text-slate-400 text-xs mt-0.5 block">
-                  {isEn ? "⚠️ Major risk: Acute Pancreatitis. Priority is to lower TG with Fenofibrate before addressing LDL-C." : "⚠️ ความเสี่ยงสำคัญคือ ตับอ่อนอักเสบเฉียบพลัน (Acute Pancreatitis) ต้องให้ความสำคัญอันดับหนึ่งก่อนการลด LDL"}
-                </span>
-              </div>
-            </label>
-
-            {/* Red Flag 3: Severe LDL */}
-            <label className={`flex items-start space-x-3 p-3.5 rounded-xl border cursor-pointer transition-colors ${
-              isLdlOver190 ? 'bg-blue-50/80 dark:bg-blue-950/40 border-blue-400' : 'border-slate-200 dark:border-slate-700'
-            }`}>
-              <input
-                type="checkbox"
-                checked={isLdlOver190}
-                onChange={(e) => setIsLdlOver190(e.target.checked)}
-                className="rounded text-blue-600 focus:ring-blue-500 w-4 h-4 mt-0.5"
-              />
-              <div>
-                <span className="font-bold text-slate-900 dark:text-white block text-sm">
-                  {isEn ? "3. Severe Isolated Hypercholesterolemia (Baseline LDL ≥ 190 mg/dL or TC > 310)" : "3. ระดับ LDL เริ่มต้นสูงเดี่ยวๆ มากกว่า 190 mg/dL (หรือ Total Chol > 310)"}
-                </span>
-                <span className="text-slate-500 dark:text-slate-400 text-xs mt-0.5 block">
-                  {isEn ? "Suspect Familial Hypercholesterolemia (FH) -> High Risk, initiate High-Intensity Statin + Ezetimibe" : "สงสัยภาวะไขมันสูงจากกรรมพันธุ์ (Familial Hypercholesterolemia - HeFH) จัดเป็น High Risk ทันที"}
-                </span>
-              </div>
-            </label>
-
-            {/* Red Flag 4: FH */}
-            <label className={`flex items-start space-x-3 p-3.5 rounded-xl border cursor-pointer transition-colors ${
-              isFh ? 'bg-blue-50/80 dark:bg-blue-950/40 border-blue-400' : 'border-slate-200 dark:border-slate-700'
-            }`}>
-              <input
-                type="checkbox"
-                checked={isFh}
-                onChange={(e) => setIsFh(e.target.checked)}
-                className="rounded text-blue-600 focus:ring-blue-500 w-4 h-4 mt-0.5"
-              />
-              <div>
-                <span className="font-bold text-slate-900 dark:text-white block text-sm">
-                  {isEn ? "4. Familial hypercholesterolemia (FH)" : "4. Familial hypercholesterolemia (FH)"}
-                </span>
-                <span className="text-slate-500 dark:text-slate-400 text-xs mt-0.5 block">
-                  {isEn ? "Target LDL-C < 70 mg/dL with ≥ 50% reduction (RCPT 2024)" : "เป้าหมาย LDL-C < 70 mg/dL และลด ≥ 50% (RCPT 2024)"}
-                </span>
-              </div>
-            </label>
-
-            {/* Red Flag 5: DM >= 2 risk factors */}
-            <label className={`flex items-start space-x-3 p-3.5 rounded-xl border cursor-pointer transition-colors ${
-              hasDm2rf ? 'bg-blue-50/80 dark:bg-blue-950/40 border-blue-400' : 'border-slate-200 dark:border-slate-700'
-            }`}>
-              <input
-                type="checkbox"
-                checked={hasDm2rf}
-                onChange={(e) => setHasDm2rf(e.target.checked)}
-                className="rounded text-blue-600 focus:ring-blue-500 w-4 h-4 mt-0.5"
-              />
-              <div>
-                <span className="font-bold text-slate-900 dark:text-white block text-sm">
-                  {isEn ? "5. Diabetes, age > 40, with ≥ 2 ASCVD risk factors" : "5. เบาหวาน อายุ > 40 ปี ที่มีปัจจัยเสี่ยง ASCVD ≥ 2 ข้อ"}
-                </span>
-                <span className="text-slate-500 dark:text-slate-400 text-xs mt-0.5 block">
-                  {isEn ? "Target LDL-C < 70 mg/dL with ≥ 50% reduction (0-1 risk factors: < 100, ≥ 30%)" : "เป้าหมาย LDL-C < 70 mg/dL และลด ≥ 50% (ปัจจัยเสี่ยง 0-1 ข้อ: < 100, ลด ≥ 30%)"}
-                </span>
-              </div>
-            </label>
-          </div>
-
-          <div className="flex justify-end pt-3">
-            <button
-              onClick={() => setCurrentStep(2)}
-              className="px-5 py-2.5 bg-teal-600 text-white rounded-xl text-xs font-bold hover:bg-teal-700 transition-colors flex items-center space-x-1.5"
-            >
-              <span>{isEn ? "Next: Baseline Labs ›" : "ขั้นตอนถัดไป (ระบุค่าตรวจ)"}</span>
-              <ChevronRightIcon className="w-4 h-4" />
-            </button>
-          </div>
+      {step === 1 && (
+        <div className={card}>
+          {choices('group', [
+            ['acs', 'Acute coronary syndrome (ACS)'],
+            ['ccs', L('Chronic coronary syndrome หรือ PAD', 'Chronic coronary syndrome or PAD')],
+            ['stroke_athero', L('Ischemic stroke/TIA ร่วมกับหลอดเลือด intracranial หรือ carotid ตีบ > 50%', 'Ischemic stroke/TIA with intracranial or carotid stenosis > 50%')],
+            ['stroke_other', L('Ischemic stroke/TIA อื่น (ไม่ใช่ cardioembolic)', 'Other ischemic stroke/TIA (non-cardioembolic)')],
+            ['fh', 'Familial hypercholesterolemia (FH)'],
+            ['dm', L('เบาหวาน (ยังไม่มี ASCVD)', 'Diabetes (no ASCVD)')],
+            ['none', L('ไม่มีข้อข้างต้น (ป้องกันปฐมภูมิ)', 'None of the above (primary prevention)')]
+          ])}
+          {tick('tg500', L('TG > 500 mg/dL (เสี่ยงตับอ่อนอักเสบ)', 'TG > 500 mg/dL (pancreatitis risk)'))}
+          <div className="flex justify-end">{nav(L('ถัดไป', 'Next'), 2, true)}</div>
         </div>
       )}
 
-      {/* STEP 2: Baseline Labs & Constraints */}
-      {currentStep === 2 && (
-        <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-5 fluent-enter">
-          <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center space-x-2">
-            <span className="w-6 h-6 rounded-full bg-teal-100 text-teal-700 dark:bg-teal-900 dark:text-teal-300 inline-flex items-center justify-center text-xs font-bold">2</span>
-            <span>{isEn ? "Step 2: Baseline LDL-C & Organ Safety Assessment" : "ระบุระดับ LDL ปัจจุบันและการทำงานของไต"}</span>
-          </h3>
-
-          <div className="space-y-4 text-xs">
-            {/* Baseline LDL Input */}
-            <div>
-              <div className="flex justify-between text-xs font-semibold mb-1">
-                <span className="text-slate-700 dark:text-slate-300">{isEn ? "Patient Baseline LDL-C (mg/dL)" : "ระดับ LDL-C ก่อนเริ่มยา (Baseline LDL)"}</span>
-                <span className="text-base font-bold text-teal-600 dark:text-teal-400">{baselineLdl} mg/dL</span>
-              </div>
-              <input
-                type="range"
-                min="70"
-                max="300"
-                step="5"
-                value={baselineLdl}
-                onChange={(e) => setBaselineLdl(Number(e.target.value))}
-                className="w-full accent-teal-600"
-              />
-              <div className="flex justify-between text-[10px] text-slate-400">
-                <span>70</span>
-                <span>100</span>
-                <span>130</span>
-                <span>160</span>
-                <span>190</span>
-                <span>300 mg/dL</span>
-              </div>
+      {step === 2 && (
+        <div className={card}>
+          <div>
+            <div className="flex justify-between text-xs font-semibold mb-1">
+              <span className="text-slate-700 dark:text-slate-300">{L('LDL-C ก่อนเริ่มยา (mg/dL)', 'Untreated LDL-C (mg/dL)')}</span>
+              <span className="text-base font-bold text-teal-600 dark:text-teal-400">{f.ldl}</span>
             </div>
-
-            {/* Renal Function */}
-            <div>
-              <span className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                {isEn ? "Renal Function (eGFR / CrCl)" : "การทำงานของไต (Renal Function / eGFR)"}
-              </span>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                <button
-                  type="button"
-                  onClick={() => setRenalStatus('normal')}
-                  className={`p-3 rounded-xl border text-left transition-colors ${
-                    renalStatus === 'normal'
-                      ? 'border-teal-500 bg-teal-50 dark:bg-teal-950/40 text-teal-900 dark:text-teal-200 font-bold'
-                      : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400'
-                  }`}
-                >
-                  <div className="font-bold">{isEn ? "Normal or Mild CKD" : "ไตปกติหรือเสื่อมเล็กน้อย"}</div>
-                  <div className="text-[10px] text-slate-500">eGFR ≥ 60 mL/min</div>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setRenalStatus('ckd3')}
-                  className={`p-3 rounded-xl border text-left transition-colors ${
-                    renalStatus === 'ckd3'
-                      ? 'border-teal-500 bg-teal-50 dark:bg-teal-950/40 text-teal-900 dark:text-teal-200 font-bold'
-                      : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400'
-                  }`}
-                >
-                  <div className="font-bold">{isEn ? "Moderate CKD (Stage 3)" : "CKD ระยะ 3"}</div>
-                  <div className="text-[10px] text-slate-500">eGFR 30 - 59 mL/min</div>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setRenalStatus('ckd45')}
-                  className={`p-3 rounded-xl border text-left transition-colors ${
-                    renalStatus === 'ckd45'
-                      ? 'border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200 font-bold'
-                      : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400'
-                  }`}
-                >
-                  <div className="font-bold text-rose-600">{isEn ? "Severe CKD / Dialysis" : "Severe CKD / ไตวาย"}</div>
-                  <div className="text-[10px] text-slate-500">{isEn ? "eGFR < 30 or Dialysis" : "eGFR < 30 หรือฟอกไต"}</div>
-                </button>
-              </div>
+            <input type="range" min="40" max="300" step="5" value={f.ldl} aria-label="LDL-C" onChange={e => set('ldl', Number(e.target.value))} className="w-full accent-teal-600" />
+          </div>
+          <div>
+            {heading(L('การทำงานของไต (eGFR)', 'Kidney function (eGFR)'))}
+            {choices('kidney', [['g60', 'eGFR ≥ 60'], ['3a', 'eGFR 45-59'], ['3b5', L('eGFR < 45 (ไม่ฟอก)', 'eGFR < 45, no dialysis')], ['dialysis', L('ฟอกเลือด / ล้างไต', 'On dialysis')], ['kt', L('ปลูกถ่ายไต', 'Kidney transplant')]], 'sm:grid-cols-5')}
+          </div>
+          {f.group === 'dm' && (
+            <div className="space-y-2">
+              {heading(L('เบาหวาน', 'Diabetes'))}
+              {choices('dmOld', [[true, L('อายุ ≥ 40 ปี', 'Age ≥ 40')], [false, L('อายุ < 40 ปี', 'Age < 40')]])}
+              {choices('dmRf2', [[false, L('ปัจจัยเสี่ยง 0-1 ข้อ', '0-1 risk factors')], [true, L('ปัจจัยเสี่ยง ≥ 2 ข้อ', '2 or more risk factors')]])}
+              {hint(L('ปัจจัยเสี่ยง: เบาหวานนาน > 10 ปี, อ้วน/น้ำหนักเกิน, สูบบุหรี่, ความดันสูง, ประวัติครอบครัวโรคหัวใจก่อนวัย, ไตเรื้อรัง, อัลบูมินนูเรีย', 'Risk factors: diabetes over 10 years, overweight or obesity, smoking, hypertension, family history of premature CVD, CKD, albuminuria'))}
             </div>
-
-            {/* Special Population: HIV Protease Inhibitor */}
-            <label className="flex items-center space-x-2 p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/40 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={hivPi}
-                onChange={(e) => setHivPi(e.target.checked)}
-                className="rounded text-teal-600 focus:ring-teal-500 w-4 h-4"
-              />
-              <div>
-                <span className="font-semibold text-slate-800 dark:text-slate-200 block">
-                  {isEn ? "HIV Patient on Protease Inhibitors (e.g. Lopinavir, Darunavir, Atazanavir)" : "ผู้ป่วยติดเชื้อ HIV ที่ได้รับยาต้านไวรัสกลุ่ม Protease Inhibitors (เช่น Lopinavir, Darunavir, Atazanavir)"}
-                </span>
-                <span className="text-[11px] text-slate-500">
-                  {isEn ? "Potent CYP3A4 inhibition: avoid Simvastatin/Atorvastatin; prefer Rosuvastatin or Pravastatin" : "มีปฏิกิริยายับยั้ง CYP3A4 รุนแรง จำเป็นต้องเลือก Statin ที่ไม่ผ่าน CYP3A4"}
-                </span>
-              </div>
-            </label>
-          </div>
-
-          <div className="flex justify-between pt-3">
-            <button
-              onClick={() => setCurrentStep(1)}
-              className="px-4 py-2 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-xl text-xs font-semibold"
-            >
-              {isEn ? "‹ Back" : "ย้อนกลับ"}
-            </button>
-            <button
-              onClick={() => setCurrentStep(3)}
-              className="px-5 py-2.5 bg-teal-600 text-white rounded-xl text-xs font-bold hover:bg-teal-700 transition-colors flex items-center space-x-1.5"
-            >
-              <span>{isEn ? "View Recommended Regimen ›" : "ดูผลวิเคราะห์และสูตรยาแนะนำ"}</span>
-              <ChevronRightIcon className="w-4 h-4" />
-            </button>
-          </div>
+          )}
+          {f.group === 'none' && (
+            <div className="space-y-2">
+              {heading(L('Thai CV Risk 10 ปี (อายุ ≥ 35 ปี)', '10-year Thai CV Risk (age 35 or over)'))}
+              {choices('risk', [['high', '≥ 10%'], ['enhancer', L('< 10% แต่มี subclinical atherosclerosis / risk enhancer', '< 10% with subclinical atherosclerosis or a risk enhancer')], ['low', '< 10%']], 'sm:grid-cols-3')}
+              {hint(L('Risk enhancer: CAC > 100, ABI < 0.9, ประวัติครอบครัวโรคหัวใจก่อนวัย, การอักเสบเรื้อรัง (psoriasis, rheumatoid arthritis, HIV)', 'Enhancers: CAC > 100, ABI < 0.9, family history of premature CHD, chronic inflammation (psoriasis, rheumatoid arthritis, HIV)'))}
+              {(f.kidney === '3a' || f.kidney === '3b5') && tick('age50', L('อายุ ≥ 50 ปี', 'Age 50 or over'))}
+            </div>
+          )}
+          {f.group === 'acs' && tick('age75', L('อายุ > 75 ปี หรือทน statin ขนาดสูงไม่ได้', 'Age over 75, or cannot tolerate high intensity'))}
+          {f.kidney === 'dialysis' && !secondary && tick('onStatin', L('ได้ statin อยู่ก่อนเริ่มฟอกไต', 'Was already on a statin before dialysis'))}
+          {tick('hivPi', L('ได้ยาต้านไวรัส HIV กลุ่ม protease inhibitor', 'On an HIV protease inhibitor'))}
+          <div className="flex justify-between">{nav(L('ย้อนกลับ', 'Back'), 1)}{nav(L('ดูคำแนะนำ', 'View recommendation'), 3, true)}</div>
         </div>
       )}
 
-      {/* STEP 3: Recommended Regimen */}
-      {currentStep === 3 && (
-        <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-5 fluent-enter">
-          <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
-            <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center space-x-2">
-              <span className="w-6 h-6 rounded-full bg-teal-600 text-white inline-flex items-center justify-center text-xs font-bold">3</span>
-              <span>{isEn ? "Step 3: Recommended Drug Therapy & Dosing Strategy" : "สูตรยาและคำแนะนำทางคลินิกที่เหมาะสมที่สุด"}</span>
-            </h3>
-            <button
-              onClick={() => setCurrentStep(1)}
-              className="text-xs text-teal-600 hover:underline font-semibold"
-            >
-              {isEn ? "Reset" : "ปรับค่าใหม่"}
-            </button>
+      {step === 3 && (
+        <div className={card} data-wizard-result>
+          <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 text-xs space-y-1">
+            <div className="text-sm font-bold text-slate-900 dark:text-white">{kindText}{intensityText ? ` · ${intensityText}` : ''}</div>
+            {goal && <div className="font-bold text-rose-600 dark:text-rose-400">{L('เป้าหมาย: ', 'Goal: ')}{goal}</div>}
+            {goal && !plan.cutOr && <div className="text-slate-600 dark:text-slate-300">{L(`จาก ${f.ldl} mg/dL ต้องลดอย่างน้อย ${need}%`, `From ${f.ldl} mg/dL this needs at least ${need}% lowering`)}</div>}
+            <div className="text-[11px] text-slate-500 dark:text-slate-400">{L('อ้างอิง: แนวทางไทย พ.ศ. 2567', 'Source: Thai CPG 2567 (2024)')} {plan.page}</div>
           </div>
 
-          {/* Special Scenario: Severe TG First */}
-          {isVeryHighTg && (
-            <div className="p-4 bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 rounded-2xl text-xs space-y-2">
-              <div className="flex items-center space-x-1.5 font-bold text-amber-900 dark:text-amber-200">
-                <AlertTriangleIcon className="w-4 h-4 text-amber-600" />
-                <span>{isEn ? "Urgent Action for Severe Triglyceride ≥ 500 mg/dL:" : "คำแนะนำเร่งด่วนสำหรับภาวะ Triglyceride ≥ 500 mg/dL:"}</span>
-              </div>
-              <p className="text-amber-800 dark:text-amber-300 leading-relaxed">
-                {isEn ? (
-                  <>Primary objective is <strong>acute pancreatitis prevention</strong>. Prompt initiation of <strong>Fenofibrate 145-200 mg/day</strong> (NLEM Category C) with strict dietary fat/alcohol restriction is advised. Defer statin titration until TG drops &lt; 500 mg/dL, then reassess LDL targets.</>
-                ) : (
-                  <>เป้าหมายอันดับแรกคือ <strong>ป้องกันตับอ่อนอักเสบเฉียบพลัน</strong> แนะนำเริ่ม <strong>Fenofibrate 145-200 mg/day</strong> (NLEM บัญชี ค) พร้อมควบคุมอาหารไขมันต่ำและงดแอลกอฮอล์เด็ดขาด ชะลอการให้ Statin ไว้ก่อนจนกว่าระดับ TG จะลดลงต่ำกว่า 500 mg/dL จึงเริ่มประเมินเป้าหมาย LDL ต่อไป</>
-                )}
-              </p>
-              <div className="text-[11px] text-amber-700 dark:text-amber-400 font-semibold">
-                {isEn ? "⚠️ Gemfibrozil is strictly contraindicated with any statin (severe rhabdomyolysis risk). Use Fenofibrate if combination is needed." : "⚠️ ห้ามใช้ Gemfibrozil ร่วมกับ Statin เด็ดขาด หากต้องใช้คู่กันต้องเป็น Fenofibrate เท่านั้น"}
-              </div>
+          {f.tg500 && (
+            <div className="p-4 bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 rounded-xl text-xs space-y-1.5 text-amber-900 dark:text-amber-200">
+              <div className="font-bold flex items-center space-x-1.5"><AlertTriangleIcon className="w-4 h-4 text-amber-600 shrink-0" /><span>{L('TG > 500: ป้องกันตับอ่อนอักเสบ', 'TG > 500: prevent pancreatitis')}</span></div>
+              <p>{fibrate
+                ? `${L('เริ่ม fibrate ร่วมกับปรับพฤติกรรม', 'Start a fibrate with lifestyle change')}. ${fibrate}`
+                : L('eGFR < 45, ฟอกไต หรือปลูกถ่ายไต: ไม่ควรใช้ fenofibrate; เมื่อให้ fibrate ไม่ได้ ใช้ omega-3 > 2 g/day', 'eGFR below 45, dialysis or transplant: do not use fenofibrate; when a fibrate cannot be given, use omega-3 over 2 g/day')}</p>
+              <p className="font-semibold">{L('ไม่แนะนำ gemfibrozil ร่วมกับ statin; ไม่ใช้ cholestyramine เมื่อ TG > 500', 'Do not combine gemfibrozil with a statin; do not use cholestyramine when TG is over 500')}</p>
             </div>
           )}
 
-          {/* Goal Metrics Banner */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 dark:bg-slate-800/60 p-4 rounded-xl text-xs">
-            <div>
-              <span className="text-[10px] text-slate-400 font-bold uppercase block">Baseline LDL</span>
-              <span className="text-base font-bold text-slate-800 dark:text-slate-200">{baselineLdl} mg/dL</span>
-            </div>
-            <div>
-              <span className="text-[10px] text-slate-400 font-bold uppercase block">Target LDL Goal</span>
-              <span className="text-base font-black text-rose-600 dark:text-rose-400">&lt; {targetLdl} mg/dL</span>
-            </div>
-            <div>
-              <span className="text-[10px] text-slate-400 font-bold uppercase block">{isEn ? "Required Reduction" : "ต้องการลด LDL"}</span>
-              <span className="text-base font-bold text-teal-600 dark:text-teal-400">{isEn ? `${neededReductionPercent}% reduction` : `ลดลง ${neededReductionPercent}%`}</span>
-            </div>
-          </div>
+          {plan.notes.length > 0 && (
+            <ul className="list-disc pl-4 space-y-1 text-xs text-slate-700 dark:text-slate-300">
+              {plan.notes.map((n, i) => <li key={i}>{isEn ? n.en : n.th}</li>)}
+            </ul>
+          )}
 
-          {/* Recommended Drugs Cards */}
-          <div className="space-y-3">
-            <h4 className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">
-              {isEn ? "Recommended Lipid-Lowering Regimens (Matching NLEM & Renal Safety):" : "ยาลดไขมันทางเลือกที่แนะนำ (ตามเกณฑ์ NLEM และความปลอดภัยของไต):"}
-            </h4>
-
-            {/* Option 1: Atorvastatin (High/Moderate Intensity) */}
-            <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/40 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
-              <div>
-                <div className="flex items-center space-x-2">
-                  <span className="font-bold text-slate-900 dark:text-white text-sm">Atorvastatin</span>
-                  <span className="text-[10px] px-1.5 py-0.2 rounded-md bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 font-bold">
-                    {neededReductionPercent >= 50 ? '40 - 80 mg/day (High)' : '20 - 40 mg/day (Mod)'}
-                  </span>
-                  <span className="text-[10px] px-1.5 py-0.2 rounded-md bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300 font-bold">                    {isEn ? 'NLEM C' : 'NLEM ค'}                  </span>
-                </div>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                  {isEn ? (
-                    <>Reduces LDL by ~50% • <strong>Safest in renal impairment / hemodialysis</strong>; hepatic elimination, no renal dose adjustment required</>
-                  ) : (
-                    <>ลด LDL ได้ ~50% • <strong>ปลอดภัยที่สุดในโรคไต/ฟอกเลือด</strong> ขับออกทางตับ ไม่ต้องปรับลดขนาด</>
-                  )}
-                </p>
-              </div>
-              <button
-                onClick={() => onOpenDrugDetail('atorvastatin')}
-                className="px-3 py-1.5 bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800 rounded-lg text-xs font-bold hover:bg-teal-100"
-              >
-                {isEn ? "View Drug" : "ดูข้อมูลยา"}
-              </button>
-            </div>
-
-            {/* Option 2: Rosuvastatin (High Intensity) */}
-            <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/40 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
-              <div>
-                <div className="flex items-center space-x-2">
-                  <span className="font-bold text-slate-900 dark:text-white text-sm">Rosuvastatin</span>
-                  <span className="text-[10px] px-1.5 py-0.2 rounded-md bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 font-bold">
-                    {renalStatus === 'ckd45' ? (isEn ? '5 - 10 mg/day (CKD 4-5)' : '5 - 10 mg/day (ไตเสื่อม)') : '10 - 20 mg/day'}
-                  </span>
-                  <span className="text-[10px] px-1.5 py-0.2 rounded-md bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300 font-bold">
-                    {isEn ? 'NLEM C' : 'NLEM ค'}
-                  </span>
-                </div>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                  {isEn ? "Highest LDL efficacy (50-60%) • Non-CYP3A4 metabolism with minimal drug interactions (max 10 mg/day in severe renal impairment)" : "ลด LDL ได้สูงที่สุด (50-60%) • ไม่ผ่าน CYP3A4 จึงมี drug interactions น้อย (ในไตเสื่อมรุนแรงไม่เกิน 10 mg)"}
-                </p>
-              </div>
-              <button
-                onClick={() => onOpenDrugDetail('rosuvastatin')}
-                className="px-3 py-1.5 bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800 rounded-lg text-xs font-bold hover:bg-teal-100"
-              >
-                {isEn ? "View Drug" : "ดูข้อมูลยา"}
-              </button>
-            </div>
-
-            {/* Option 3: Simvastatin (First line for moderate risk / NLEM A) */}
-            {neededReductionPercent < 45 && renalStatus !== 'ckd45' && !hivPi && (
-              <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/40 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
-                <div>
-                  <div className="flex items-center space-x-2">
-                    <span className="font-bold text-slate-900 dark:text-white text-sm">Simvastatin</span>
-                    <span className="text-[10px] px-1.5 py-0.2 rounded-md bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 font-bold">
-                      {isEn ? "20 - 40 mg at bedtime" : "20 - 40 mg ก่อนนอน"}
-                    </span>
-                    <span className="text-[10px] px-1.5 py-0.2 rounded-md bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-bold">
-                      {isEn ? "NLEM A (Core first-line)" : "NLEM ก (ยาพื้นฐานอันดับ 1)"}
-                    </span>
+          {doses.map(d => {
+            const drug = DLD_DRUGS.find(x => x.id === d.id);
+            return (
+              <div key={d.id} className="p-3 rounded-xl border border-slate-200 dark:border-slate-700 flex flex-wrap justify-between items-center gap-2" data-wizard-drug={d.id}>
+                <div className="min-w-0 text-xs space-y-0.5">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="font-bold text-sm text-slate-900 dark:text-white">{drug.name}</span>
+                    <span className="font-bold text-teal-700 dark:text-teal-300">{d.lo === d.hi ? d.lo : `${d.lo}-${d.hi}`} mg/day</span>
+                    <NlemTag drug={drug} lang={lang} />
                   </div>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                    {isEn ? "Reduces LDL by ~30-40% • Take at bedtime, highly cost-effective, fully covered under all healthcare schemes" : "ลด LDL ได้ ~30-40% • ทานก่อนนอน ราคาประหยัด เบิกได้ทุกสิทธิการรักษา"}
-                  </p>
+                  {d.belowIntensity
+                    ? <p className="text-rose-600 dark:text-rose-400">{L('ขนาดสูงสุดตามการทำงานของไตต่ำกว่า intensity ที่แนะนำ', 'Kidney maximum is below the recommended intensity')}</p>
+                    : d.capped && <p className="text-amber-700 dark:text-amber-400">{L('จำกัดขนาดตามการทำงานของไต (ตาราง 2.3)', 'Dose limited for kidney function (table 2.3)')}</p>}
                 </div>
-                <button
-                  onClick={() => onOpenDrugDetail('simvastatin')}
-                  className="px-3 py-1.5 bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800 rounded-lg text-xs font-bold hover:bg-teal-100"
-                >
-                  {isEn ? "View Drug" : "ดูข้อมูลยา"}
+                <button type="button" onClick={() => onOpenDrugDetail(d.id)} className="px-3 py-1.5 bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800 rounded-lg text-xs font-bold">
+                  {L('ดูข้อมูลยา', 'View drug')}
                 </button>
               </div>
-            )}
+            );
+          })}
 
-            {/* Option 4: HIV Special case Pravastatin */}
-            {hivPi && (
-              <div className="p-4 rounded-xl border border-blue-300 dark:border-blue-800 bg-blue-50/60 dark:bg-blue-950/30 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
-                <div>
-                  <div className="flex items-center space-x-2">
-                    <span className="font-bold text-blue-900 dark:text-blue-200 text-sm">{isEn ? "Pravastatin (Preferred in HIV Protease Inhibitor regimens)" : "Pravastatin (ตัวเลือกสำคัญใน HIV PI)"}</span>
-                    <span className="text-[10px] px-1.5 py-0.2 rounded-md bg-blue-200 text-blue-900 font-bold">
-                      {isEn ? "20 - 40 mg at bedtime" : "20 - 40 mg ก่อนนอน"}
-                    </span>
-                    <span className="text-[10px] px-1.5 py-0.2 rounded-md bg-blue-100 text-blue-800 font-bold">
-                      {isEn ? "NLEM J2" : "NLEM จ2"}
-                    </span>
-                  </div>
-                  <p className="text-xs text-blue-800 dark:text-blue-300 mt-1">
-                    {isEn ? "No hepatic CYP metabolism; safest statin profile when combined with HIV protease inhibitors" : "ไม่ผ่านเอนไซม์ CYP ในตับเลย จึงปลอดภัยสูงสุดเมื่อใช้ร่วมกับยาต้านไวรัสกลุ่ม Protease Inhibitors"}
-                  </p>
-                </div>
-                <button
-                  onClick={() => onOpenDrugDetail('pravastatin')}
-                  className="px-3 py-1.5 bg-blue-600 text-white rounded-lg text-xs font-bold hover:bg-blue-700"
-                >
-                  {isEn ? "View Drug" : "ดูข้อมูลยา"}
-                </button>
-              </div>
-            )}
+          {doses.length > 0 && (
+            <div className="text-[11px] space-y-1 text-slate-500 dark:text-slate-400">
+              {f.hivPi && <p className="font-semibold text-rose-600 dark:text-rose-400">{L('HIV protease inhibitor: ไม่ใช้ simvastatin; statin ตัวอื่นอาจต้องจำกัดขนาด ตรวจสอบกับยาต้านไวรัสที่ใช้', 'HIV protease inhibitor: do not use simvastatin; other statins may need dose limits, so check against the actual antiretroviral')}</p>}
+              {f.kidney === '3b5' && intensity === 'high' && <p>{L('eGFR < 45: ระมัดระวังการใช้ high intensity statin', 'eGFR below 45: use high-intensity statins with caution')}</p>}
+              <p>{L('ใช้ยาในบัญชียาหลักแห่งชาติเป็นอันดับแรก; ระมัดระวัง high intensity เมื่ออายุ > 75 ปี หรือเสี่ยงอันตรกิริยา', 'Prefer medicines on the national essential list; take care with high intensity over age 75 or with interacting drugs')}</p>
+            </div>
+          )}
 
-            {/* Combination Advice if need > 60% reduction */}
-            {neededReductionPercent >= 60 && (
-              <div className="p-4 rounded-xl border border-purple-200 dark:border-purple-800/60 bg-purple-50/60 dark:bg-purple-950/30 text-xs space-y-1.5">
-                <div className="font-bold text-purple-900 dark:text-purple-200 flex items-center space-x-1.5">
-                  <span>💡 {isEn ? "Special Recommendation: Target LDL Reduction > 60%" : "คำแนะนำพิเศษ: ต้องการลด LDL เกิน 60%"}</span>
-                </div>
-                <p className="text-purple-800 dark:text-purple-300 leading-relaxed">
-                  {isEn ? (
-                    <>When LDL reduction requirement exceeds 60%, statin monotherapy is unlikely to reach goal. Consider initiating <strong>Upfront Statin + Ezetimibe 10 mg</strong> from the outset (e.g. Atorvastatin 20-40 mg + Ezetimibe 10 mg), adding ~20% incremental LDL lowering without increasing myopathy risk.</>
-                  ) : (
-                    <>เนื่องจากคนไข้ต้องการลด LDL มากกว่า 60% การใช้ Statin ตัวเดียวอาจไม่ถึงเป้าหมาย แนะนำให้พิจารณาเริ่ม <strong>Upfront Statin + Ezetimibe 10 mg</strong> ตั้งแต่เริ่มต้น (เช่น Atorvastatin 20-40 mg + Ezetimibe 10 mg) ซึ่งจะเพิ่มการลด LDL ได้อีก ~20% โดยไม่เพิ่มความเสี่ยงต่อกล้ามเนื้ออักเสบ</>
-                  )}
-                </p>
-              </div>
-            )}
-          </div>
+          {plan.steps.length > 0 && (
+            <div className="p-4 rounded-xl border border-purple-200 dark:border-purple-800/60 bg-purple-50/60 dark:bg-purple-950/30 text-xs">
+              <div className="font-bold text-purple-900 dark:text-purple-200 mb-1">{L('ขั้นถัดไป', 'Next steps')}</div>
+              <ol className="list-decimal pl-4 space-y-1 text-purple-800 dark:text-purple-300">
+                {plan.steps.map((s, i) => <li key={i}>{isEn ? s.en : s.th}</li>)}
+              </ol>
+            </div>
+          )}
+          <div className="flex justify-between">{nav(L('ย้อนกลับ', 'Back'), 2)}{nav(L('เริ่มใหม่', 'Start over'), 1)}</div>
         </div>
       )}
     </div>

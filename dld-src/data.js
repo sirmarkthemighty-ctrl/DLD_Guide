@@ -1446,6 +1446,120 @@ function simFromDrugs(drugs, tiers = {}, chosen = null) {
   return { rows, ids, statinId: counted ? counted.drug.id : null };
 }
 
+// ---- Treatment Wizard logic (Thai CPG 2567: recommendations p.23-28, appendix 1, table 2.3, flowcharts 1-5) ----
+// Daily statin doses in mg by intensity (table 1.1).
+const WIZARD_DOSES = {
+  atorvastatin: { high: [40, 80], moderate: [10, 20] },
+  rosuvastatin: { high: [20, 20], moderate: [5, 10] },
+  simvastatin: { moderate: [20, 40], low: [10, 10] },
+  pravastatin: { moderate: [40, 40], low: [10, 20] }
+};
+// Maximum daily dose by kidney function (table 2.3). '3b5' and 'dialysis' share the eGFR < 45 column.
+const WIZARD_CAPS = {
+  atorvastatin: { g60: 80, '3a': 80, '3b5': 40, dialysis: 40, kt: 20 },
+  rosuvastatin: { g60: 40, '3a': 20, '3b5': 10, dialysis: 10, kt: 5 },
+  simvastatin: { g60: 40, '3a': 40, '3b5': 40, dialysis: 40, kt: 20 },
+  pravastatin: { g60: 40, '3a': 40, '3b5': 20, dialysis: 20, kt: 20 }
+};
+
+// group: acs | ccs | stroke_athero | stroke_other | fh | dm | none
+function wizardPlan({ group, ldl, kidney = 'g60', dmOld = true, dmRf2 = false, risk = 'low', age50 = false, age75 = false, onStatin = false }) {
+  const p = { kind: 'statin', target: null, cut: null, cutOr: false, intensity: 'moderate', adjust: false, steps: [], notes: [], page: '' };
+  const say = (list, th, en) => list.push({ th, en });
+  const secondary = ['acs', 'ccs', 'stroke_athero', 'stroke_other'].includes(group);
+  const pcsk9 = () => say(p.steps, 'ยังไม่ถึงเป้าเมื่อใช้ ezetimibe ร่วมแล้ว: พิจารณาส่งต่อเพื่อให้ PCSK9 inhibitor', 'Still not at target on ezetimibe: consider referral for a PCSK9 inhibitor');
+
+  if (!secondary && kidney === 'dialysis') {
+    p.page = 'p.25';
+    if (!onStatin) {
+      p.kind = 'no_start'; p.intensity = null;
+      say(p.notes, 'ผู้ป่วยฟอกเลือด/ล้างไตทางช่องท้องที่ไม่เคยได้ยาลดไขมัน: ไม่แนะนำให้เริ่ม statin หรือ statin/ezetimibe', 'On dialysis and never treated: do not start a statin or statin/ezetimibe');
+    } else {
+      say(p.notes, 'ได้ statin อยู่ก่อนฟอกไต: ให้ต่อ และปรับขนาดยาให้เหมาะสม (ขนาดด้านล่างไม่เกินเพดานตามการทำงานของไต)', 'Already on a statin before dialysis: continue it and adjust the dose (doses below stay within the kidney limits)');
+    }
+    return p;
+  }
+
+  if (group === 'acs') {
+    Object.assign(p, { target: 55, cut: 50, intensity: age75 ? 'moderate' : 'high', page: 'p.26' });
+    say(p.notes, 'เริ่มโดยเร็วที่สุดหากไม่มีข้อห้าม; อายุ > 75 ปี หรือทนยาขนาดสูงไม่ได้ ให้ใช้ moderate intensity', 'Start as early as possible if not contraindicated; use moderate intensity if age > 75 or high intensity is not tolerated');
+    say(p.steps, 'ติดตาม LDL-C ที่ 4-6 สัปดาห์: ไม่ถึงเป้าให้เพิ่ม ezetimibe', 'Recheck LDL-C at 4-6 weeks: add ezetimibe if not at target');
+    pcsk9();
+  } else if (group === 'ccs') {
+    Object.assign(p, { target: 70, cut: 50, adjust: true, page: 'p.26' });
+    say(p.notes, 'พิจารณาเป้า < 55 mg/dL หากทำได้; ปรับขนาด statin จนถึงเป้าหมาย', 'Consider < 55 mg/dL if achievable; titrate the statin to goal');
+    say(p.steps, 'ติดตาม LDL-C ที่ 4-12 สัปดาห์: ไม่ถึงเป้าให้เพิ่ม ezetimibe', 'Recheck LDL-C at 4-12 weeks: add ezetimibe if not at target');
+    pcsk9();
+  } else if (group === 'stroke_athero') {
+    Object.assign(p, { target: 70, intensity: 'high', page: 'p.26' });
+    say(p.notes, 'ให้ high intensity statin ร่วมกับ ezetimibe ตามความเหมาะสม', 'High-intensity statin, with ezetimibe as appropriate');
+    say(p.steps, 'ความเสี่ยงสูงมาก และ LDL-C ยัง ≥ 70 เมื่อได้ statin สูงสุด + ezetimibe: พิจารณาส่งต่อเพื่อให้ PCSK9 inhibitor', 'Very high risk and LDL-C still ≥ 70 on maximum statin + ezetimibe: consider referral for a PCSK9 inhibitor');
+  } else if (group === 'stroke_other') {
+    p.page = 'p.26';
+    if (ldl >= 100) Object.assign(p, { target: 100, intensity: 'high' });
+    else { p.intensity = 'moderate_high'; say(p.notes, 'LDL-C < 100: แนวทางไม่กำหนดเป้าหมาย LDL-C', 'LDL-C < 100: the guideline sets no LDL-C target'); }
+    say(p.notes, 'ใช้กับ stroke/TIA ที่ไม่ได้เกิดจากลิ่มเลือดจากหัวใจ; cardioembolic stroke พิจารณาเมื่อมีปัจจัยเสี่ยงอื่น', 'For non-cardioembolic stroke/TIA; in cardioembolic stroke consider a statin only with other risk factors');
+  } else if (group === 'fh') {
+    Object.assign(p, { target: 70, cut: 50, intensity: 'high', page: 'p.24' });
+    say(p.steps, 'ติดตาม LDL-C ที่ 4-12 สัปดาห์: ไม่ถึงเป้าให้เพิ่ม ezetimibe', 'Recheck LDL-C at 4-12 weeks: add ezetimibe if not at target');
+    pcsk9();
+  } else if (group === 'dm' && dmOld) {
+    Object.assign(p, { page: 'p.24', adjust: true }, dmRf2 ? { target: 70, cut: 50 } : { target: 100, cut: ldl >= 190 ? 50 : 30 });
+    say(p.steps, 'ปรับ statin เพิ่มไม่ได้แล้วแต่ยังไม่ถึงเป้า: เพิ่ม ezetimibe', 'If the statin cannot be increased and LDL-C is not at target: add ezetimibe');
+    if (dmRf2) pcsk9();
+    say(p.notes, 'ถึงเป้า LDL-C แล้วแต่ TG 150-499 และมีปัจจัยเสี่ยง ≥ 1 ข้อ: แนะนำ pure EPA; ไม่แนะนำ fibrate หรือ niacin ร่วมกับ statin', 'At LDL-C target but TG 150-499 with ≥ 1 risk factor: pure EPA; do not add a fibrate or niacin to the statin');
+  } else if (ldl >= 190) {
+    Object.assign(p, { target: 100, cut: 50, page: 'p.23' });
+    say(p.notes, 'สงสัย FH (ตรวจประวัติครอบครัว, xanthoma) และสาเหตุทุติยภูมิ; หากเป็น FH ให้เลือกกลุ่ม FH', 'Look for FH (family history, xanthoma) and secondary causes; if FH, choose the FH group');
+    say(p.steps, 'ติดตาม LDL-C ที่ 4-12 สัปดาห์: ไม่ถึงเป้าให้เปลี่ยนเป็น high intensity statin', 'Recheck LDL-C at 4-12 weeks: step up to a high-intensity statin if not at target');
+  } else if (group === 'dm') {
+    p.page = 'p.25';
+    say(p.notes, 'เบาหวานอายุ < 40 ปี: ปรับพฤติกรรม 3-6 เดือนก่อน', 'Diabetes under 40: lifestyle change for 3-6 months first');
+    if (ldl < 100) { p.kind = 'lifestyle'; p.intensity = null; }
+    else {
+      Object.assign(p, { kind: 'after_tlc', target: 100, adjust: true });
+      say(p.notes, `หากหลังปรับพฤติกรรม LDL-C ยัง ≥ 100: ${dmRf2 ? 'แนะนำให้ statin (IIa)' : 'อาจให้ statin (IIb)'}`, `If LDL-C is still ≥ 100 after lifestyle change: ${dmRf2 ? 'give a statin (IIa)' : 'a statin may be given (IIb)'}`);
+    }
+  } else if (kidney === 'kt') {
+    p.page = 'p.25';
+    say(p.notes, 'ปลูกถ่ายไต: ให้ statin ในขนาดที่เหมาะสม โดยไม่คำนึงถึงเป้าหมาย LDL-C', 'Kidney transplant: a statin at a suitable dose, regardless of LDL-C target');
+  } else if ((kidney === '3a' || kidney === '3b5') && age50 && ldl >= 100) {
+    Object.assign(p, { target: 100, cut: 30, cutOr: true, intensity: 'low_moderate', page: 'p.25' });
+    say(p.notes, 'ใช้ low-to-moderate intensity statin หรือ statin/ezetimibe', 'Low-to-moderate intensity statin, or statin/ezetimibe');
+  } else if (risk === 'high' || risk === 'enhancer') {
+    Object.assign(p, { target: 100, cut: 30, intensity: 'low_moderate', page: 'p.23-24' });
+    if (risk === 'enhancer') say(p.notes, 'Thai CV risk < 10% แต่มี subclinical atherosclerosis หรือ risk enhancer: อาจให้ statin (IIb B)', 'Thai CV risk < 10% with subclinical atherosclerosis or a risk enhancer: a statin may be given (IIb B)');
+    say(p.steps, 'ปรับชนิด/ขนาดยาสูงสุดที่ทนได้จนถึงเป้า (ผังแนวทาง: high-intensity statin หากไม่ถึงเป้า)', 'Titrate to the maximum tolerated dose until at target (flowchart: high-intensity statin if not at target)');
+  } else {
+    p.kind = 'lifestyle'; p.intensity = null; p.page = 'p.24';
+    say(p.notes, 'Thai CV risk < 10% และไม่มี subclinical atherosclerosis: ปรับพฤติกรรมอย่างต่อเนื่อง', 'Thai CV risk < 10% without subclinical atherosclerosis: continue lifestyle change');
+  }
+  return p;
+}
+
+// Required LDL-C reduction (%): the larger of the guideline minimum and what the "< target" needs.
+function wizardNeed(plan, ldl) {
+  if (plan.cutOr || (plan.target === null && plan.cut === null)) return plan.cut;
+  const toTarget = plan.target === null ? 0 : Math.max(Math.floor((ldl - plan.target) / ldl * 100) + 1, 0);
+  return Math.max(plan.cut || 0, toTarget);
+}
+
+function wizardIntensity(plan, ldl) {
+  return plan.adjust && wizardNeed(plan, ldl) >= 50 ? 'high' : plan.intensity;
+}
+
+// Statin choices for an intensity, clipped to the kidney-function maximum. Simvastatin is left out with HIV protease inhibitors.
+function wizardDoses(intensity, kidney = 'g60', hivPi = false) {
+  const levels = { high: ['high'], moderate: ['moderate'], moderate_high: ['moderate', 'high'], low_moderate: ['low', 'moderate'] }[intensity] || [];
+  return Object.keys(WIZARD_DOSES).flatMap(id => {
+    if (hivPi && id === 'simvastatin') return [];
+    const ranges = levels.map(l => WIZARD_DOSES[id][l]).filter(Boolean);
+    if (!ranges.length) return [];
+    const lo = Math.min(...ranges.map(r => r[0])), hi = Math.max(...ranges.map(r => r[1])), cap = WIZARD_CAPS[id][kidney];
+    return [{ id, lo: Math.min(lo, cap), hi: Math.min(hi, cap), capped: hi > cap, belowIntensity: lo > cap }];
+  });
+}
+
 const RISK_CATEGORIES = {
   ascvd: {
     id: 'ascvd',
@@ -3863,6 +3977,7 @@ const DLD_CHANGELOG = [
     title: 'LDL simulator, guideline comparison, PREVENT risk score',
     titleEn: 'LDL simulator, guideline comparison, PREVENT risk score',
     features: [
+      'Treatment Wizard สร้างใหม่ตามแนวทางไทย 2567: เลือกกลุ่มผู้ป่วย, คิด % ที่ต้องลด, จำกัดขนาดตามไต, ฟอกไต/CKD/เบาหวาน/stroke, เตือน fenofibrate ในไตเสื่อม และแก้ป้าย NLEM',
       'แก้สถานะ: Praluent ในญี่ปุ่นเป็น "เคยมี"; Simva+Eze และ Bempedoic+Eze ในญี่ปุ่น และ Rosuva+Eze ในอังกฤษ เป็น "ไม่เคยมี" (ไม่พบผลิตภัณฑ์)',
       'Lovastatin แสดงเป็น "ไม่เคยขึ้นทะเบียน" ในไทย: ไม่พบทะเบียนในฐานข้อมูล อย.',
       'แสดงผู้รับอนุญาตแยกตามประเทศ (N/A = ยังไม่ได้ตรวจ) และแก้เลขที่คำขอ US ของ Praluent, Roszet กับชื่อ Nexletol ภาษาญี่ปุ่น',
@@ -3908,6 +4023,7 @@ const DLD_CHANGELOG = [
       'หน้าใหม่ "เทียบแนวทาง" มีป้ายบอกที่มา RCPT / ESC / ACC ครอบคลุม RCPT 2024, ESC/EAS 2019+2025 และ ACC/AHA 2026; ตัวจำลองเลือกเป้าหมายตามแนวทางได้'
     ],
     featuresEn: [
+      'Treatment Wizard rebuilt on the Thai CPG 2567: patient groups, required % reduction, kidney dose limits, dialysis/CKD/diabetes/stroke paths, fenofibrate kidney warning and corrected NLEM labels',
       'Status corrections: Praluent in Japan is now past; simvastatin+ezetimibe and bempedoic acid+ezetimibe in Japan, and rosuvastatin+ezetimibe in the UK, now show as never (no product found)',
       'Lovastatin now shows as never registered in Thailand: no registration found in the Thai FDA database',
       'Licence holder shown per country (N/A = not yet read); corrected US application numbers for Praluent and Roszet, and the Japanese name of Nexletol',

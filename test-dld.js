@@ -29,7 +29,7 @@ const helpers = ['trEn', 'nlemLetter', 'formatDose', 'formatLdlEffect', 'formatT
 const ctx = {};
 vm.createContext(ctx);
 vm.runInContext(dataSrc + '\n' + helpers.map(fnSource).join('\n') + `
-this.T = { DLD_DRUGS, DLD_REG_STATUS, RISK_CATEGORIES, DLD_EN_TR, RCPT_RECS, DLD_SOURCES, GUIDELINES, COMPARE_TOPICS, COMPARE_TABLE, calculatePrevent, preventBand, calculateScore2, score2Band, simFromDrugs, ldlNearby, ESC_AVERAGE, escAverage, simGroups, LDL_AGENTS, LDL_COMBOS, LDL_MIN_REDUCTION, ldlFigure, simulateLdl, DLD_CHANGELOG, FOLLOWUP_GUIDE, FOLLOWUP_GUIDE_EN,
+this.T = { wizardPlan, wizardNeed, wizardIntensity, wizardDoses, DLD_DRUGS, DLD_REG_STATUS, RISK_CATEGORIES, DLD_EN_TR, RCPT_RECS, DLD_SOURCES, GUIDELINES, COMPARE_TOPICS, COMPARE_TABLE, calculatePrevent, preventBand, calculateScore2, score2Band, simFromDrugs, ldlNearby, ESC_AVERAGE, escAverage, simGroups, LDL_AGENTS, LDL_COMBOS, LDL_MIN_REDUCTION, ldlFigure, simulateLdl, DLD_CHANGELOG, FOLLOWUP_GUIDE, FOLLOWUP_GUIDE_EN,
   calculateThaiCvRisk, formatDose, formatLdlEffect, formatTiming, formatRenalDosing, formatNlemFull, formatNlemNote,
   formatNonStatinRole, formatPearls, formatPregnancy, formatInteraction, formatMonitoring, trEn };`, ctx);
 const T = ctx.T;
@@ -67,6 +67,32 @@ for (const d of T.DLD_DRUGS) {
   const th = T.DLD_REG_STATUS[d.id].th;
   if (th.s === 'current' && /อย\./.test(th.fda)) check(`${d.id} registration number format`, /\b[12][ABC] \d+\/\d{2}\b/.test(th.fda), th.fda);
 }
+
+// ---- Treatment Wizard (Thai CPG 2567) ----
+const W = o => { const x = { group: 'none', ldl: 160, ...o }; const p = T.wizardPlan(x); return { ...p, level: T.wizardIntensity(p, x.ldl) }; };
+const dose = (level, kidney, hiv) => Object.fromEntries(T.wizardDoses(level, kidney, hiv).map(d => [d.id, d.lo === d.hi ? String(d.lo) : d.lo + '-' + d.hi]));
+const is = (name, got, want) => check('wizard ' + name, JSON.stringify(got) === JSON.stringify(want), JSON.stringify(got));
+const pick = p => [p.kind, p.target, p.cut, p.level];
+is('ACS keeps 50% at low baseline', pick(W({ group: 'acs', ldl: 100 })), ['statin', 55, 50, 'high']);
+is('ACS over 75', W({ group: 'acs', age75: true }).level, 'moderate');
+is('CCS', pick(W({ group: 'ccs', ldl: 100 })), ['statin', 70, 50, 'high']);
+is('stroke, no stenosis, LDL >= 100', pick(W({ group: 'stroke_other', ldl: 120 })), ['statin', 100, null, 'high']);
+is('stroke, LDL < 100: no target', pick(W({ group: 'stroke_other', ldl: 90 })), ['statin', null, null, 'moderate_high']);
+is('stroke with stenosis', pick(W({ group: 'stroke_athero' })), ['statin', 70, null, 'high']);
+is('LDL 200 starts moderate', pick(W({ ldl: 200 })), ['statin', 100, 50, 'moderate']);
+is('FH', pick(W({ group: 'fh', ldl: 200 })), ['statin', 70, 50, 'high']);
+is('DM >= 2 risk factors', pick(W({ group: 'dm', dmRf2: true, ldl: 120 })), ['statin', 70, 50, 'high']);
+is('DM 0-1 risk factors', pick(W({ group: 'dm', ldl: 130 })), ['statin', 100, 30, 'moderate']);
+is('DM under 40', W({ group: 'dm', dmOld: false, ldl: 130 }).kind, 'after_tlc');
+is('low risk gets no drug', [W({}).kind, T.wizardDoses(W({}).level).length], ['lifestyle', 0]);
+is('risk >= 10%', pick(W({ risk: 'high' })), ['statin', 100, 30, 'low_moderate']);
+is('CKD 3 age 50', [W({ kidney: '3a', age50: true }).level, W({ kidney: '3a', age50: true }).cutOr], ['low_moderate', true]);
+is('dialysis, never treated', [W({ kidney: 'dialysis', risk: 'high' }).kind, W({ kidney: 'dialysis', group: 'dm' }).kind], ['no_start', 'no_start']);
+is('dialysis, secondary prevention', W({ kidney: 'dialysis', group: 'acs' }).kind, 'statin');
+is('high doses', dose('high'), { atorvastatin: '40-80', rosuvastatin: '20' });
+is('moderate doses', dose('moderate'), { atorvastatin: '10-20', rosuvastatin: '5-10', simvastatin: '20-40', pravastatin: '40' });
+is('eGFR < 45 limits', dose('high', '3b5'), { atorvastatin: '40', rosuvastatin: '10' });
+is('HIV PI drops simvastatin', 'simvastatin' in dose('moderate', 'g60', true), false);
 
 // ---- 3. Thai CV Risk Score (equation from Rama formular.js v2.5) ----
 const ref = { age: 55, sex: 'male', sbp: 135, dm: false, smoking: false, tc: 220, waist: 88, height: 165 };
