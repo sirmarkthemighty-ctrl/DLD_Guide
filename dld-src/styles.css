@@ -76,3 +76,21 @@ html.frame-clipped .fixed.inset-0 > * { max-height: 100%; }
   .fluent-enter { animation: none; }
   :where(button, a, select, input) { transition: none; }
 }
+
+/* Filter tray: height, fade and a small slide, both opening and closing. */
+.filter-tray {
+  display: grid; grid-template-rows: 0fr; margin-top: 0 !important; opacity: 0; visibility: hidden;
+  transition: grid-template-rows var(--fluent-slow) var(--fluent-easy), margin-top var(--fluent-slow) var(--fluent-easy),
+              opacity var(--fluent-gentle) var(--fluent-easy), visibility 0s linear var(--fluent-slow);
+}
+.filter-tray > div > div { transform: translateY(-10px); transition: transform var(--fluent-slow) var(--fluent-decelerate); }
+.filter-tray.is-open {
+  grid-template-rows: 1fr; margin-top: var(--tray-gap, 0.75rem) !important; opacity: 1; visibility: visible;
+  transition: grid-template-rows var(--fluent-slow) var(--fluent-decelerate), margin-top var(--fluent-slow) var(--fluent-decelerate),
+              opacity var(--fluent-gentle) var(--fluent-easy), visibility 0s;
+}
+.filter-tray.is-open > div > div { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .filter-tray, .filter-tray.is-open, .filter-tray > div > div { transition: none; }
+}
+@media (min-width: 640px) { .filter-tray { --tray-gap: 1rem; } }

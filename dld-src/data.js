@@ -1498,6 +1498,32 @@ const DLD_TH_ALL_HOLDERS = {
   omega3_ee: [['Abbott Laboratories', 'Omacor']]
 };
 
+// Thai national reference price (ราคากลางยา, Ministry of Public Health, announcement of 25 Aug 2025; dmsic.moph.go.th,
+// read 22 Dec 2026), THB per tablet / capsule / pen incl. VAT. monthly = [cheapest, dearest] usual regimen per month.
+// A drug with no entry has no reference price for its form: the app shows N/A.
+const perDay = (unit, n = 1) => unit * n * 30;
+const DLD_PRICE = {
+  atorvastatin: { monthly: [perDay(2.5), perDay(5)] }, // 10-80 mg once daily; ฿2.50-5 per tablet
+  rosuvastatin: { monthly: [perDay(7.18), perDay(8.56)] }, // 10-20 mg once daily; ฿7.18-8.56 per tablet (no price for 5 mg)
+  simvastatin: { monthly: [perDay(0.6), perDay(1.5)] }, // 10-40 mg once daily; ฿0.60-1.50 per tablet
+  pitavastatin: { monthly: [perDay(11.35), perDay(22.7)] }, // 2-4 mg once daily; ฿11.35-22.70 per tablet
+  pravastatin: { monthly: [perDay(10.7), perDay(11)] }, // 20-40 mg once daily; ฿10.70-11 per tablet
+  fluvastatin: { monthly: [perDay(21.77), perDay(21.77)] }, // 80 mg SR once daily; ฿21.77 per tablet
+  ezetimibe: { monthly: [perDay(5.35), perDay(5.35)] }, // 10 mg once daily; ฿5.35 per tablet
+  simva_eze: { monthly: [perDay(16.55), perDay(17.4)] }, // 1 tablet daily (10/10 to 40/10 mg); ฿16.55-17.40 per tablet
+  fenofibrate: { monthly: [perDay(3.33), perDay(17.67)] }, // once daily, 135-200 mg; ฿3.33-17.67 per tablet or capsule, by formulation
+  gemfibrozil: { monthly: [perDay(1.2, 2), perDay(1.2, 2)] }, // 600 mg twice daily; ฿1.20 per tablet
+  bezafibrate: { monthly: [perDay(1.7, 3), perDay(1.7, 3)] }, // 200 mg three times daily; ฿1.70 per tablet (no price for the 400 mg retard)
+  evolocumab: { monthly: [4488.65 * 26 / 12, 4488.65 * 26 / 12] }, // 140 mg every 2 weeks; ฿4,488.65 per pen
+  alirocumab: { monthly: [3959.86 * 26 / 12, 4399.84 * 26 / 12] }, // 75-150 mg every 2 weeks; ฿3,959.86-4,399.84 per pen
+  inclisiran: { monthly: [46010 / 6, 46010 / 6] }, // maintenance, 1 injection every 6 months; ฿46,010 per syringe (first year has 3 injections)
+  icosapent: { monthly: [perDay(53.5, 4), perDay(53.5, 4)] }, // 4 sachets of 900 mg daily (3.6 g); ฿53.50 per sachet
+  omega3_ee: { monthly: [perDay(28.44, 2), perDay(28.44, 4)] }, // 2-4 g daily; ฿28.44 per 1 g capsule
+  cholestyramine: { monthly: [perDay(20), perDay(20, 4)] } // 4-16 g daily (1-4 sachets); ฿20 per 4 g sachet
+};
+// Price level from the cheapest usual regimen: under 200, 200-999, 1,000-4,999, 5,000 THB a month and over.
+const priceLevel = id => DLD_PRICE[id] ? 1 + [200, 1000, 5000].filter(x => DLD_PRICE[id].monthly[0] >= x).length : 0;
+
 // ---- Treatment Wizard logic (Thai CPG 2567: recommendations p.23-28, appendix 1, table 2.3, flowcharts 1-5) ----
 // Daily statin doses in mg by intensity (table 1.1).
 const WIZARD_DOSES = {
@@ -4060,6 +4086,9 @@ const DLD_CHANGELOG = [
       'ตัวจำลอง LDL: สองคอลัมน์บนคอมพิวเตอร์ แถบแสดง LDL เทียบเป้า และช่องกรอกอยู่แถวเดียว',
       'ตัวจำลอง LDL: บอกชัดว่ายาใดไม่ถูกนับ (Statin ครั้งละหนึ่ง) และไฮไลต์แถวที่ตรงในตาราง',
       'ตัวจำลอง LDL: เมื่อไม่มีตัวเลขของสูตรที่เลือก จะแสดงสูตรใกล้เคียงที่มีผลการศึกษา',
+      'เพิ่มระดับราคา (฿) จากราคากลางยา กระทรวงสาธารณสุข (25 ส.ค. 2568) พร้อมการเรียงตามราคา',
+      'แผงตัวกรองเปิดและปิดแบบเคลื่อนไหวลื่นไหล',
+      'แผงตัวกรองแบ่งเป็นแถว ยา / ทะเบียน / ทางคลินิก และแสดงเครื่องหมายถูกเฉพาะปุ่มที่เปิด',
       'แสดงผู้รับอนุญาตในไทยครบทุกบริษัทพร้อมชื่อการค้า และปิดปุ่มผู้รับอนุญาตเป็นค่าเริ่มต้น',
       'บรรทัดผู้รับอนุญาตแสดงชื่อการค้าคู่กับชื่อบริษัทเป็นภาษาอังกฤษ',
       'การ์ดยาบอกว่ามียาสามัญ (generic) ที่บรรทัดของไทย (ตรวจทะเบียน อย. 22 ธ.ค. 2569)',
@@ -4105,6 +4134,9 @@ const DLD_CHANGELOG = [
       'Drugs can be added or removed inside the LDL simulator',
       'LDL simulator: ESC/EAS 2025 average reductions (Figure 2), shown separately from trial figures',
       'LDL simulator: a table view of regimens and their LDL-C reduction, with the same drug picker',
+      'Cost level ($) from the Thai national reference price (25 Aug 2025), with sorting by cost',
+      'The filter panel opens and closes with a smooth animation',
+      'Filter panel grouped into Drug, Availability and Clinical rows; ticks show only on switched-on buttons',
       'Every Thai licence holder is listed with its brands; the licence holder button is off by default',
       'Licence holder lines show the brand name beside the company, in English in both languages',
       'Drug cards show "Generic available" on the Thailand line (Thai FDA register checked 22 Dec 2026)',

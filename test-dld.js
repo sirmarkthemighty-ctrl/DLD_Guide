@@ -29,7 +29,7 @@ const helpers = ['trEn', 'nlemLetter', 'formatDose', 'formatLdlEffect', 'formatT
 const ctx = {};
 vm.createContext(ctx);
 vm.runInContext(dataSrc + '\n' + helpers.map(fnSource).join('\n') + `
-this.T = { DLD_TH_ALL_HOLDERS, DLD_TH_GENERIC, DLD_RHABDO, CPG_RENAL_MAX, WIZARD_CAPS, wizardPlan, wizardNeed, wizardIntensity, wizardDoses, DLD_DRUGS, DLD_REG_STATUS, RISK_CATEGORIES, DLD_EN_TR, RCPT_RECS, DLD_SOURCES, GUIDELINES, COMPARE_TOPICS, COMPARE_TABLE, calculatePrevent, preventBand, calculateScore2, score2Band, simFromDrugs, ldlNearby, ESC_AVERAGE, escAverage, simGroups, LDL_AGENTS, LDL_COMBOS, LDL_MIN_REDUCTION, ldlFigure, simulateLdl, DLD_CHANGELOG, FOLLOWUP_GUIDE, FOLLOWUP_GUIDE_EN,
+this.T = { DLD_PRICE, priceLevel, DLD_TH_ALL_HOLDERS, DLD_TH_GENERIC, DLD_RHABDO, CPG_RENAL_MAX, WIZARD_CAPS, wizardPlan, wizardNeed, wizardIntensity, wizardDoses, DLD_DRUGS, DLD_REG_STATUS, RISK_CATEGORIES, DLD_EN_TR, RCPT_RECS, DLD_SOURCES, GUIDELINES, COMPARE_TOPICS, COMPARE_TABLE, calculatePrevent, preventBand, calculateScore2, score2Band, simFromDrugs, ldlNearby, ESC_AVERAGE, escAverage, simGroups, LDL_AGENTS, LDL_COMBOS, LDL_MIN_REDUCTION, ldlFigure, simulateLdl, DLD_CHANGELOG, FOLLOWUP_GUIDE, FOLLOWUP_GUIDE_EN,
   calculateThaiCvRisk, formatDose, formatLdlEffect, formatTiming, formatRenalDosing, formatNlemFull, formatNlemNote,
   formatNonStatinRole, formatPearls, formatPregnancy, formatInteraction, formatMonitoring, trEn };`, ctx);
 const T = ctx.T;
@@ -105,6 +105,9 @@ check('generic list: drugs currently registered in TH', T.DLD_TH_GENERIC.every(i
 
 check('Thai holder lists: current TH drugs, Latin text only', Object.entries(T.DLD_TH_ALL_HOLDERS).every(([id, r]) => drug(id) && T.DLD_REG_STATUS[id].th.s === 'current' && !/[\u0E00-\u0E7F]/.test(r.join())));
 check('every current TH drug has a holder list', T.DLD_DRUGS.every(d => T.DLD_REG_STATUS[d.id].th.s !== 'current' || T.DLD_TH_ALL_HOLDERS[d.id]));
+
+check('prices: known drugs, ordered positive ranges', Object.entries(T.DLD_PRICE).every(([id, p]) => drug(id) && p.monthly[0] > 0 && p.monthly[1] >= p.monthly[0]));
+check('price levels', T.priceLevel('simvastatin') === 1 && T.priceLevel('pitavastatin') === 2 && T.priceLevel('omega3_ee') === 3 && T.priceLevel('inclisiran') === 4 && T.priceLevel('rosuva_eze') === 0);
 
 check('rhabdo rates belong to drugs and have both languages', Object.entries(T.DLD_RHABDO).every(([id, r]) => drug(id) && /%/.test(r.v) && r.th && r.en));
 

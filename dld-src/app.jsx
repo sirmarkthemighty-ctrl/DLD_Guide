@@ -289,6 +289,8 @@ const DLD_TRANSLATIONS = {
     sortLdl: 'เรียงตาม: ลด LDL สูงสุด',
     sortNameAsc: 'เรียงตาม: ชื่อ A - Z',
     sortNameDesc: 'เรียงตาม: ชื่อ Z - A',
+    sortCostAsc: 'เรียงตาม: ราคา ต่ำ-สูง',
+    sortCostDesc: 'เรียงตาม: ราคา สูง-ต่ำ',
     viewTile: 'การ์ด',
     viewList: 'รายการ',
     viewTable: 'ตาราง',
@@ -418,6 +420,8 @@ const DLD_TRANSLATIONS = {
     sortLdl: 'Sort by: Max LDL Reduction',
     sortNameAsc: 'Sort by: Name (A - Z)',
     sortNameDesc: 'Sort by: Name (Z - A)',
+    sortCostAsc: 'Sort by: Cost (low-high)',
+    sortCostDesc: 'Sort by: Cost (high-low)',
     viewTile: 'Cards',
     viewList: 'List',
     viewTable: 'Table',
@@ -1327,6 +1331,18 @@ const ThHolderList = ({ id }) => (
   </span>
 );
 
+// Cost level symbols ($ / ฿) only, as in the Bronchodilator guide.
+const PriceTag = ({ drug, lang }) => {
+  const p = DLD_PRICE[drug.id], en = lang === 'en';
+  if (!p) return <span className="text-[11px] font-medium text-slate-400 dark:text-slate-500" data-price="0">{en ? 'Cost: N/A' : 'ราคา: N/A'}</span>;
+  const sign = en ? '$' : '฿', n = priceLevel(drug.id);
+  return (
+    <span className="text-xs font-extrabold tracking-wide" data-price={n} role="img" aria-label={`${en ? 'Cost level' : 'ระดับราคา'} ${n}/4`} title={`${en ? 'Cost level' : 'ระดับราคา'} ${n}/4`}>
+      <span className="text-emerald-600 dark:text-emerald-400">{sign.repeat(n)}</span><span className="text-slate-300 dark:text-slate-700">{sign.repeat(4 - n)}</span>
+    </span>
+  );
+};
+
 // Same layout as the Bronchodilator guide: one line per country selected in the filter where the drug is or
 // was registered (status chip, trade names there, NLEM on the Thailand line). The other chips share a last row:
 // a selected country with no registration (grey) and any unselected country where it is or was registered.
@@ -1362,6 +1378,7 @@ const CountryLines = ({ drug, t, lang = 'th', regions = ['th'], showAll = false,
           {rest.map(([r, reg]) => <React.Fragment key={r}><StatusChip drug={drug} r={r} t={t} lang={lang} />{tag(r, reg)}</React.Fragment>)}
         </div>
       )}
+      {nlem && <PriceTag drug={drug} lang={lang} />}
     </div>
   );
 };
@@ -1572,6 +1589,11 @@ function App() {
       if (sortOrder === 'ldlDesc') return b.ldlPercentNum - a.ldlPercentNum;
       if (sortOrder === 'nameAsc') return a.name.localeCompare(b.name);
       if (sortOrder === 'nameDesc') return b.name.localeCompare(a.name);
+      if (sortOrder === 'costAsc' || sortOrder === 'costDesc') {
+        const pa = DLD_PRICE[a.id]?.monthly[0], pb = DLD_PRICE[b.id]?.monthly[0];
+        if (pa === undefined || pb === undefined) return (pa === undefined) - (pb === undefined) || a.name.localeCompare(b.name);
+        return sortOrder === 'costAsc' ? pa - pb : pb - pa;
+      }
       return 0;
     });
   }, [searchTerm, selectedClass, selectedIntensities, selectedCountries, nlemOnly, renalSafeOnly, formFilter, sortOrder]);
@@ -2736,6 +2758,8 @@ function DrugDirectoryTab({
               <option value="ldlDesc">{t.sortLdl}</option>
               <option value="nameAsc">{t.sortNameAsc}</option>
               <option value="nameDesc">{t.sortNameDesc}</option>
+              <option value="costAsc">{t.sortCostAsc}</option>
+              <option value="costDesc">{t.sortCostDesc}</option>
             </select>
             <ArrowUpDownIcon className="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           </div>
@@ -2821,11 +2845,14 @@ function DrugDirectoryTab({
       </div>
 
       {/* Collapsible Filter Panel */}
-      {filtersOpen && (
-        <div className="bg-white dark:bg-slate-900 p-3 sm:p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-2.5 animate-in fade-in duration-150">
+      <div className={`filter-tray${filtersOpen ? ' is-open' : ''}`} data-filter-tray>
+        <div className="min-h-0 overflow-hidden">
+        <div className="bg-white dark:bg-slate-900 p-3 sm:p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-2.5">
 
         {/* Drug Class Filter Chips */}
-        <div className="flex flex-wrap items-center gap-1.5 pt-1">
+        <div className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-2 pt-1" data-filter-row="drug">
+  <span className="sm:w-20 shrink-0 sm:pt-1.5 text-[10px] font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">{lang === 'en' ? 'Drug' : 'ยา'}</span>
+<div className="flex flex-wrap items-center gap-1.5 min-w-0">
           {DLD_DRUG_CLASSES.filter(cls => cls.id !== 'combination').map(cls => (
             <button
               key={cls.id}
@@ -2840,9 +2867,12 @@ function DrugDirectoryTab({
             </button>
           ))}
         </div>
+        </div>
 
         {/* Secondary Filters: Countries Availability, Statin Intensity & Quick Toggles */}
-        <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800/60 text-xs">
+        <div className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-2 pt-2 border-t border-slate-100 dark:border-slate-800/60 text-xs" data-filter-row="availability">
+  <span className="sm:w-20 shrink-0 sm:pt-1.5 text-[10px] font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">{lang === 'en' ? 'Availability' : 'ทะเบียน'}</span>
+<div className="flex flex-wrap items-center gap-2 min-w-0 flex-1">
           {/* Countries Filter Toggle Group (matching Bronchodilator app) */}
           <div className="flex bg-slate-100 dark:bg-slate-800 p-0.5 rounded-xl border border-slate-200 dark:border-slate-700 items-center h-7 gap-0.5 shadow-2xs">
             <span className="pl-1.5 pr-0.5 text-[10px] font-bold text-slate-400 dark:text-slate-500 whitespace-nowrap">
@@ -2915,7 +2945,7 @@ function DrugDirectoryTab({
                   : 'text-emerald-700 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/40'
               }`}
             >
-              <CheckIcon className="w-3 h-3" />
+              {nlemOnly && <CheckIcon className="w-3 h-3" />}
               <span>{t.nlemFilter || (lang === 'en' ? 'NLEM Only' : 'บัญชียาหลัก (NLEM)')}</span>
             </button>
           </div>
@@ -2928,6 +2958,12 @@ function DrugDirectoryTab({
             </button>
           </div>
 
+          </div>
+        </div>
+
+        <div className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-2 pt-2 border-t border-slate-100 dark:border-slate-800/60 text-xs" data-filter-row="clinical">
+          <span className="sm:w-20 shrink-0 sm:pt-1.5 text-[10px] font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">{lang === 'en' ? 'Clinical' : 'ทางคลินิก'}</span>
+          <div className="flex flex-wrap items-center gap-2 min-w-0 flex-1">
           {/* Statin Intensity Multiselect Chips (replacing dropdown) */}
           <div className="flex bg-slate-100 dark:bg-slate-800 p-0.5 rounded-xl border border-slate-200 dark:border-slate-700 items-center flex-wrap min-h-7 gap-0.5 shadow-2xs" role="group" aria-label={t.statinIntensity} title={t.statinIntensity}>
             <span className="pl-1.5 pr-0.5 text-[10px] font-bold text-slate-400 dark:text-slate-500 whitespace-nowrap">
@@ -3009,7 +3045,7 @@ function DrugDirectoryTab({
                   : 'text-teal-700 dark:text-teal-300 hover:bg-teal-50 dark:hover:bg-teal-950/40'
               }`}
             >
-              <CheckIcon className="w-3 h-3" />
+              {renalSafeOnly && <CheckIcon className="w-3 h-3" />}
               <span>{t.renalSafeFilter || (lang === 'en' ? 'Renal Safe' : 'ปลอดภัยในโรคไต')}</span>
             </button>
           </div>
@@ -3023,8 +3059,10 @@ function DrugDirectoryTab({
             </button>
           )}
         </div>
+        </div>
       </div>
-      )} {/* End filtersOpen */}
+        </div>
+      </div>
 
       {/* Drug Count Indicator (matching Bronchodilator app) */}
       <div className="flex items-center justify-between text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 px-1" aria-live="polite">
@@ -3168,6 +3206,7 @@ function DrugDirectoryTab({
                       {/* FDA & Countries Column */}
                       <td className="py-3 px-4 align-top border-b border-slate-100 dark:border-slate-800">
                         <CountryLines drug={drug} t={t} lang={lang} regions={selectedCountries} showNames={false} />
+                        <div className="mt-1"><PriceTag drug={drug} lang={lang} /></div>
                         {DLD_REG_STATUS[drug.id]?.us?.date && (
                           <div className="text-[10px] text-slate-400 dark:text-slate-500 mt-1 font-medium">
                             US FDA: {DLD_REG_STATUS[drug.id].us.date}
@@ -5221,6 +5260,13 @@ function LegendModal({ t, lang = 'th', onClose }) {
             <p className="text-slate-600 dark:text-slate-300 font-medium leading-snug">{isTh ? 'การ์ดที่ไม่มีกล่องเตือนเรื่องไต หมายถึงไม่ต้องปรับขนาดยาในโรคไต' : 'A card with no kidney warning box means no renal dose adjustment is needed.'}</p>
           )}
 
+          {section(isTh ? 'ราคา' : 'Cost', <>
+            {[1, 2, 3, 4].map(n => (
+              <React.Fragment key={n}>{row(<span className="font-extrabold text-emerald-600 dark:text-emerald-400">{(isTh ? '฿' : '$').repeat(n)}</span>, (isTh ? ['ถูกที่สุด', 'ปานกลาง', 'สูง', 'สูงมาก'] : ['Lowest', 'Moderate', 'High', 'Very high'])[n - 1])}</React.Fragment>
+            ))}
+            <p className="text-slate-500 dark:text-slate-400 leading-snug pt-1">{isTh ? 'ราคาเปรียบเทียบต่อเดือน จากราคากลางยา กระทรวงสาธารณสุข (25 ส.ค. 2568) คิดที่ขนาดยาปกติที่ถูกที่สุด ราคาจริงต่างกันในแต่ละโรงพยาบาล N/A = ไม่มีราคากลาง' : 'Relative cost per month from the Thai national reference price (25 Aug 2025), at the cheapest usual regimen. Hospital prices differ. N/A = no reference price.'}</p>
+          </>)}
+
           {/* Regulatory Approval Section */}
           {section(t.legendReg, <>
             {row(
@@ -5830,6 +5876,10 @@ function DrugDetailModal({ drug, onClose, isComparing, onToggleCompare, lang = '
                   <div>
                     <span className="text-slate-400 block text-[11px]">{lang === "en" ? "Max Dose:" : "ขนาดยาสูงสุด:"}</span>
                     <span className="font-bold text-rose-600 dark:text-rose-400">{formatDose(drug.maxDose, lang)}</span>
+                  </div>
+                  <div className="sm:col-span-2" data-cost>
+                    <span className="text-slate-400 block text-[11px]">{lang === "en" ? "Cost level:" : "ระดับราคา:"}</span>
+                    <PriceTag drug={drug} lang={lang} />
                   </div>
                   <div className="sm:col-span-2" data-strengths>
                     <span className="text-slate-400 block text-[11px]">{lang === "en" ? "Strengths registered in Thailand (Thai FDA, 22 Dec 2026):" : "ความแรงที่ขึ้นทะเบียนในไทย (อย. 22 ธ.ค. 2569):"}</span>
