@@ -1302,11 +1302,31 @@ const StatusChip = ({ drug, r, t, lang = 'th' }) => {
   );
 };
 
-const holderIn = (id, r, lang) => {
+// Licence holders and brand names are shown in English in both languages: Thai / Japanese text in brackets is dropped.
+const latinOnly = (text) => text.replace(/\s*\([^()]*[\u0E00-\u0E7F\u3040-\u30FF\u3400-\u9FFF][^()]*\)/g, '');
+const holderRaw = (id, r) => {
   const h = DLD_HOLDERS[id]?.[r];
-  if (!h) return 'N/A';
-  return typeof h === 'string' ? h : (lang === 'en' ? h.en : h.th);
+  return !h ? 'N/A' : typeof h === 'string' ? h : h.en;
 };
+const holderIn = (id, r) => latinOnly(holderRaw(id, r));
+// Trade names in a country, split into the holder's own (first listed, its variants, any the holder entry mentions)
+// and the rest, so other companies' products are never shown as the holder's.
+const countryBrands = (id, r) => {
+  const names = DLD_REG_STATUS[id]?.[r]?.p || [];
+  const first = (n) => n.split(' ')[0];
+  const own = (n) => first(n) === first(names[0]) || holderRaw(id, r).includes(first(n));
+  return [names.filter(own), names.filter((n) => !own(n))].map((list) => latinOnly(list.join(', ')));
+};
+
+// One row per Thai company: its brands, then its name.
+const ThHolderList = ({ id }) => (
+  <span className="flex flex-col gap-0.5 min-w-0" data-all-holders>
+    {DLD_TH_ALL_HOLDERS[id].map(([company, brands]) => (
+      <span key={company} className="break-words min-w-0"><b className="font-bold text-slate-700 dark:text-slate-200">{brands}</b> · {company}</span>
+    ))}
+  </span>
+);
+
 // Same layout as the Bronchodilator guide: one line per country selected in the filter where the drug is or
 // was registered (status chip, trade names there, NLEM on the Thailand line). The other chips share a last row:
 // a selected country with no registration (grey) and any unselected country where it is or was registered.
@@ -1319,10 +1339,22 @@ const CountryLines = ({ drug, t, lang = 'th', regions = ['th'], showAll = false,
   return (
     <div className={`flex flex-col gap-1 min-w-0 ${className}`} data-countries>
       {lined.map(([r, reg]) => (
-        <p key={r} className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 min-w-0 text-[11px] text-slate-500 dark:text-slate-400 font-medium leading-snug" data-holder-line={r}>
+        <p key={r} className="flex items-start gap-x-1.5 min-w-0 text-[11px] text-slate-500 dark:text-slate-400 font-medium leading-relaxed" data-holder-line={r}>
           <StatusChip drug={drug} r={r} t={t} lang={lang} />
-          <span className="break-words min-w-0" data-holder-name>{holderIn(drug.id, r, lang)}</span>
-          {tag(r, reg)}
+          {r === 'th' && DLD_TH_ALL_HOLDERS[drug.id] ? (
+            <span className="flex flex-col items-start gap-1 min-w-0" data-holder-name>
+              <ThHolderList id={drug.id} />
+              <span>{tag(r, reg)}{' '}<GenericTag drug={drug} lang={lang} /></span>
+            </span>
+          ) : (
+          <span className="break-words min-w-0" data-holder-name>
+            <b className="font-bold text-slate-700 dark:text-slate-200" data-holder-brand>{countryBrands(drug.id, r)[0]}</b>
+            {countryBrands(drug.id, r)[0] && ' · '}{holderIn(drug.id, r)}
+            {countryBrands(drug.id, r)[1] && <span className="text-slate-400 dark:text-slate-500" data-other-brands>{' + '}{countryBrands(drug.id, r)[1]}</span>}
+            {' '}{tag(r, reg)}{' '}
+            {r === 'th' && <GenericTag drug={drug} lang={lang} />}
+          </span>
+          )}
         </p>
       ))}
       {rest.length > 0 && (
@@ -1413,7 +1445,7 @@ function App() {
     }
   };
 
-  const [showNames, setShowNames] = useState(true);
+  const [showNames, setShowNames] = useState(false);
   const [compareList, setCompareList] = useState([]);
   const [isCompareOpen, setIsCompareOpen] = useState(false);
   const [isLegendOpen, setIsLegendOpen] = useState(false);
@@ -2268,15 +2300,20 @@ const CLASS_TAG = {
 };
 const classTag = (drug) => CLASS_TAG[drug.classId] || [drug.className, 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300', 'text-slate-600 dark:text-slate-300'];
 
+function GenericTag({ drug, lang }) {
+  if (!DLD_TH_GENERIC.includes(drug.id)) return null;
+  return (
+    <span data-generic className="mr-1 inline-block whitespace-nowrap rounded border border-teal-200 bg-teal-50 px-1 text-[10px] font-bold text-teal-800 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-300">
+      {lang === 'en' ? 'Generic available' : 'มียาสามัญ (generic)'}
+    </span>
+  );
+}
+
 // Brand names, led by a tag when a generic is registered in Thailand.
 function BrandNames({ drug, lang }) {
   return (
     <>
-      {DLD_TH_GENERIC.includes(drug.id) && (
-        <span data-generic className="mr-1 inline-block whitespace-nowrap rounded border border-teal-200 bg-teal-50 px-1 text-[10px] font-bold text-teal-800 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-300">
-          {lang === 'en' ? 'Generic in TH' : 'มียาสามัญ (generic)'}
-        </span>
-      )}
+      <GenericTag drug={drug} lang={lang} />
       {drug.brandNames.join(', ')}
     </>
   );
@@ -2394,7 +2431,9 @@ function DrugTileCard({ drug, showNames = true, showClass = true, isComparing, o
             </div>
           </div>
         </div>
-        <p className="text-[11px] text-slate-500 dark:text-slate-400 break-words mb-2"><BrandNames drug={drug} lang={lang} /></p>
+        {!(showNames && regions.some(r => (DLD_REG_STATUS[drug.id]?.[r]?.s || 'never') !== 'never')) && (
+          <p className="text-[11px] text-slate-500 dark:text-slate-400 break-words mb-2"><BrandNames drug={drug} lang={lang} /></p>
+        )}
 
         <CountryLines drug={drug} t={t} lang={lang} regions={regions} showNames={showNames} nlem className="mb-2" />
         {!regions.includes('th') && <NlemTag drug={drug} lang={lang} />}
@@ -5706,7 +5745,9 @@ function DrugDetailModal({ drug, onClose, isComparing, onToggleCompare, lang = '
                           {reg.s !== 'never' && (
                             <div className="mt-2">
                               <span className="text-[10px] font-bold text-slate-400 uppercase block">{t.namesToggle}:</span>
-                              <span className="font-medium text-slate-700 dark:text-slate-300">{holderIn(drug.id, r, lang)}</span>
+                              {r === 'th' && DLD_TH_ALL_HOLDERS[drug.id]
+                                ? <ThHolderList id={drug.id} />
+                                : <span className="font-medium text-slate-700 dark:text-slate-300">{holderIn(drug.id, r)}</span>}
                             </div>
                           )}
 

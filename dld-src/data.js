@@ -1475,6 +1475,29 @@ const DLD_RHABDO = {
 // 22 Dec 2026 ("NG" registrations; gemfibrozil and fenofibrate also older non-originator registrations). Not listed = none seen or not a generic-type product.
 const DLD_TH_GENERIC = ['atorvastatin', 'rosuvastatin', 'simvastatin', 'pitavastatin', 'pravastatin', 'ezetimibe', 'simva_eze', 'fenofibrate', 'gemfibrozil'];
 
+// Every company with a current Thai registration of the drug (statuses "คงอยู่" or "ปลด SMP"), with its brands: Thai FDA drug
+// search by ingredient, 22 Dec 2026. The register gives company names in Thai only; English forms are written here.
+const DLD_TH_ALL_HOLDERS = {
+  atorvastatin: [['Viatris (Thailand)', 'Lipitor'], ['Viatris Healthcare (Thailand)', 'Xarator'], ['Siam Pharmaceutical', 'Lipostat'], ['Government Pharmaceutical Organization (GPO)', 'Astorva'], ['Sandoz (Thailand)', 'Atorvastatin Sandoz, Xantor'], ['Unison', 'Atorvin'], ['T.O. Chemicals (1979)', 'Tovastin'], ['T. Man Pharma', 'Attor'], ['Millimed', 'Chlovas'], ['Millimed BFS', 'X-Tin, Avotas, Chlovas-Zis, Chlovas, Milistat']],
+  rosuvastatin: [['AstraZeneca (Thailand)', 'Crestor, Vivacor'], ['Sandoz (Thailand)', 'Rosuvastatin Sandoz, Rosucor'], ['Siam Pharmaceutical', 'Surotin'], ['Government Pharmaceutical Organization (GPO)', 'Innorosu'], ['Millimed BFS', 'Zuvator, K-Zuva'], ['Millimed', 'K-Zuva'], ['Unison', 'Otagil'], ['Macrophar', 'Rostin, Cholestor'], ['Community Pharmacy PCL', 'Rovas'], ['Pond Chemical', 'Rosuva'], ['T.O. Chemicals (1979)', 'Rovastor, Rovastor 20'], ['Atlantic Pharmaceutical', 'Rostatin'], ['Polipharm', 'Crestatin'], ['Berlin Pharmaceutical Industry', 'Rosetta'], ['Lotus Pharmaceutical (Thailand)', 'Rosuvastatin Lotus'], ['Torrent Pharma (Thailand)', 'Rostor'], ['Pharmaland (1982)', 'Rosmi'], ['Taisho Pharmaceutical (Thailand)', 'Rosuvastatin Taisho'], ['Viva Healthcare', 'Rosiva']],
+  simvastatin: [['Organon (Thailand)', 'Zocor'], ['Government Pharmaceutical Organization (GPO)', 'Zimva'], ['Siam Pharmaceutical', 'Lochol'], ['Berlin Pharmaceutical Industry', 'Bestatin'], ['Greater Pharma', 'Eucor'], ['Inter Pharma PCL', 'Zimmex']],
+  pitavastatin: [['Biolab', 'Livalo'], ['Biopharm Chemicals', 'Livalo'], ['Unison', 'Pitasor'], ['Polipharm', 'Livtatin'], ['Nichi-Iko (Thailand)', 'NIKP-Pitavastatin']],
+  pravastatin: [['Daiichi Sankyo (Thailand)', 'Mevalotin Protect'], ['Sandoz (Thailand)', 'Pravastatin Sandoz'], ['Unison', 'Vogdia'], ['Berlin Pharmaceutical Industry', 'Prava']],
+  ezetimibe: [['Organon (Thailand)', 'Ezetrol, Zetia'], ['Government Pharmaceutical Organization (GPO)', 'Ezetimibe GPO, Innoezet'], ['Sandoz (Thailand)', 'Ezetimibe Sandoz, Ezomib'], ['Millimed BFS', 'EZB'], ['Siam Pharmaceutical', 'Mibeaz'], ['Berlin Pharmaceutical Industry', 'Zettrol'], ['Lotus Pharmaceutical (Thailand)', 'Ezetimibe Lotus'], ['Viva Healthcare', 'Ezet-10'], ['Ranbaxy (Thailand)', 'Ezentia']],
+  atorva_eze: [['Organon (Thailand)', 'Atozet, Liptruzet']],
+  rosuva_eze: [['Sandoz (Thailand)', 'Ezuvas'], ['Daewoong Pharmaceutical (Thailand)', 'Crezet'], ['Abbott Laboratories', 'Lypstaplus'], ['Sanofi-Aventis (Thailand)', 'Suvezen']],
+  simva_eze: [['Organon (Thailand)', 'Vytorin'], ['Lotus Pharmaceutical (Thailand)', 'Co-Ezetimibe Lotus'], ['Pharmaland (1982)', 'Ezta-SM']],
+  bempedoic: [['Daiichi Sankyo (Thailand)', 'Nexletol']],
+  bempedoic_eze: [['Daiichi Sankyo (Thailand)', 'Nexlizet']],
+  fenofibrate: [['Abbott Laboratories', 'Lipanthyl, Supralip, Trilipix'], ['Government Pharmaceutical Organization (GPO)', 'Fenofibrate GPO'], ['Unison', 'Lexemin, Omnipix'], ['Polipharm', 'Lofibrate'], ['T.O. Chemicals (1979)', 'Lipothin'], ['Berlin Pharmaceutical Industry', 'Fibril'], ['Ranbaxy (Thailand)', 'Stanlip'], ['Umeda', 'Febrate'], ['Pinyo Pharmacy', 'Lipidof'], ['Apcar Pharmalab (Thailand)', 'Lipofib'], ['Caspa Pharmaceutical (Thailand)', 'Fenochol']],
+  gemfibrozil: [['Pfizer (Thailand)', 'Lopid O.D.'], ['Olic (Thailand)', 'Lopid'], ['T. Man Pharma', 'Delipid'], ['Millimed', 'Milpid'], ['Community Pharmacy PCL', 'Lesdown'], ['Berlin Pharmaceutical Industry', 'Hidil'], ['Umeda', 'G.F.B., Deopid'], ['Medicine Products', 'Dropid'], ['T.O. Pharma', 'Locholes'], ['V.S. Pharma (1971)', 'Fibropid'], ['Seven Stars Pharmaceutical', 'Starfizil, Kressfizil, Lipidess, Gemfi Star'], ['Utopian', 'Tolip'], ['General Drugs House', 'Gozid'], ['President Inter Pharma', 'Pipbozil'], ['Patar Lab (2517)', 'U-Pid'], ['Chemephan Medical', 'Cocithin'], ['Pharmasant Laboratories', 'Polyxit'], ['Forty-Two Siam Medicare', 'Lopicare'], ['New Life Pharma', 'Lopat'], ['Advanced Pharmaceutical Manufacturing', 'Brozil'], ['Charoen Bhaesaj Lab', 'Ronox'], ['Laemthong Medical Pharmaceutical', 'Manobrozil']],
+  evolocumab: [['Amgen (Thailand)', 'Repatha']],
+  alirocumab: [['Sanofi-Aventis (Thailand)', 'Praluent']],
+  inclisiran: [['Novartis (Thailand)', 'Sybrava']],
+  icosapent: [['Thai Meiji Pharmaceutical', 'Epadel S900']],
+  omega3_ee: [['Abbott Laboratories', 'Omacor']]
+};
+
 // ---- Treatment Wizard logic (Thai CPG 2567: recommendations p.23-28, appendix 1, table 2.3, flowcharts 1-5) ----
 // Daily statin doses in mg by intensity (table 1.1).
 const WIZARD_DOSES = {
@@ -4037,7 +4060,9 @@ const DLD_CHANGELOG = [
       'ตัวจำลอง LDL: สองคอลัมน์บนคอมพิวเตอร์ แถบแสดง LDL เทียบเป้า และช่องกรอกอยู่แถวเดียว',
       'ตัวจำลอง LDL: บอกชัดว่ายาใดไม่ถูกนับ (Statin ครั้งละหนึ่ง) และไฮไลต์แถวที่ตรงในตาราง',
       'ตัวจำลอง LDL: เมื่อไม่มีตัวเลขของสูตรที่เลือก จะแสดงสูตรใกล้เคียงที่มีผลการศึกษา',
-      'การ์ดยาบอกว่ามียาสามัญ (generic) ในไทย ก่อนชื่อการค้า (ตรวจทะเบียน อย. 22 ธ.ค. 2569)',
+      'แสดงผู้รับอนุญาตในไทยครบทุกบริษัทพร้อมชื่อการค้า และปิดปุ่มผู้รับอนุญาตเป็นค่าเริ่มต้น',
+      'บรรทัดผู้รับอนุญาตแสดงชื่อการค้าคู่กับชื่อบริษัทเป็นภาษาอังกฤษ',
+      'การ์ดยาบอกว่ามียาสามัญ (generic) ที่บรรทัดของไทย (ตรวจทะเบียน อย. 22 ธ.ค. 2569)',
       'การ์ดยาแสดงผลต่อ TG และ HDL-C',
       'ตารางเทียบแนวทางอ่านง่ายขึ้น: หัวตารางค้างอยู่ด้านบน ตัวเลขเป้าหมายเด่น สีประจำแนวทาง และปุ่มข้ามไปหัวข้อ',
       'เปลี่ยนชื่อปุ่มติดตาม & SAMS เป็น การติดตาม',
@@ -4080,7 +4105,9 @@ const DLD_CHANGELOG = [
       'Drugs can be added or removed inside the LDL simulator',
       'LDL simulator: ESC/EAS 2025 average reductions (Figure 2), shown separately from trial figures',
       'LDL simulator: a table view of regimens and their LDL-C reduction, with the same drug picker',
-      'Drug cards show "Generic in TH" before the brand names (Thai FDA register checked 22 Dec 2026)',
+      'Every Thai licence holder is listed with its brands; the licence holder button is off by default',
+      'Licence holder lines show the brand name beside the company, in English in both languages',
+      'Drug cards show "Generic available" on the Thailand line (Thai FDA register checked 22 Dec 2026)',
       'LDL simulator: the stronger statin is counted first, and statin doses can be chosen',
       'LDL simulator: one drug list, the result first, extra detail folded away',
       'LDL simulator: a compact drug picker',
