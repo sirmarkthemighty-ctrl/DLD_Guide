@@ -150,7 +150,7 @@ const DLD_DRUGS = [
     nlem: 'ก',
     nlemFull: 'บัญชียาหลักแห่งชาติ บัญชี ก (ยาพื้นฐานอันดับ 1 ในรพ.รัฐและสิทธิบัตรทอง)',
     nlemNote: 'ยาอันดับแรกสำหรับผู้ป่วยความเสี่ยงปานกลางหรือเริ่มต้นรักษาไขมันในเลือด',
-    strengths: ['10 mg', '20 mg', '40 mg', '80 mg'],
+    strengths: ['10 mg', '20 mg', '40 mg'],
     doseRange: '10 - 40 mg รับประทานวันละ 1 ครั้ง',
     maxDose: '40 mg/day (ห้ามเริ่มใช้ขนาด 80 mg/day เนื่องจากเสี่ยง Rhabdomyolysis สูงมาก)',
     timing: 'รับประทานก่อนนอน (Evening/Bedtime) เนื่องจาก Half-life สั้น ~2-3 ชม. และตับสังเคราะห์คอเลสเตอรอลช่วงกลางคืน',
@@ -378,7 +378,7 @@ const DLD_DRUGS = [
     nlem: 'non-nlem',
     nlemFull: 'ยานอกบัญชียาหลักแห่งชาติ (เบิกแยก Atorvastatin + Ezetimibe ในบัญชี ค ได้)',
     nlemNote: 'ช่วยเพิ่มความร่วมมือในการกินยา (Adherence) เม็ดเดียววันละครั้ง',
-    strengths: ['10/10 mg', '10/20 mg', '10/40 mg'],
+    strengths: ['10/10 mg', '20/10 mg', '40/10 mg'],
     doseRange: '1 เม็ด วันละ 1 ครั้ง',
     maxDose: '80/10 mg/day (ทั่วไปใช้ 20/10 หรือ 40/10 mg)',
     timing: 'รับประทานเวลาใดก็ได้ พร้อมหรือไม่พร้อมอาหาร',
@@ -457,7 +457,7 @@ const DLD_DRUGS = [
     nlem: 'ค',
     nlemFull: 'บัญชียาหลักแห่งชาติ บัญชี ค',
     nlemNote: 'ข้อบ่งใช้หลัก: Severe Hypertriglyceridemia (TG ≥ 500 mg/dL) เพื่อป้องกันตับอ่อนอักเสบ หรือ High-risk ที่มี High TG + Low HDL',
-    strengths: ['145 mg (nanocrystal tablet)', '200 mg (capsule)'],
+    strengths: ['100 mg capsule', '145 mg tablet', '160 mg tablet', '200 mg capsule', '300 mg capsule', '135 mg modified-release capsule (choline fenofibrate)'],
     doseRange: '145 - 200 mg รับประทานวันละ 1 ครั้ง',
     maxDose: '200 mg/day (micronized) หรือ 145 mg/day (nanoparticle)',
     timing: 'พร้อมอาหาร (Micro-formulations ดูดซึมดีขึ้นเมื่อทานพร้อมอาหาร)',
@@ -502,7 +502,7 @@ const DLD_DRUGS = [
     nlem: 'ก',
     nlemFull: 'บัญชียาหลักแห่งชาติ บัญชี ก',
     nlemNote: 'ยาบัญชี ก ลด TG ได้ดี แต่มีข้อห้ามสำคัญคือ ห้ามใช้ร่วมกับ Statin เด็ดขาด',
-    strengths: ['300 mg', '600 mg', '900 mg'],
+    strengths: ['300 mg capsule', '600 mg tablet', '900 mg tablet'],
     doseRange: '600 mg รับประทานวันละ 2 ครั้ง ก่อนอาหารเช้าและเย็น 30 นาที',
     maxDose: '1200 mg/day',
     timing: 'รับประทานก่อนอาหาร 30 นาที (เช้า-เย็น)',
@@ -785,7 +785,7 @@ const DLD_DRUGS = [
     nlem: 'non-nlem',
     nlemFull: 'ยานอกบัญชียาหลักแห่งชาติ (ไม่มีในบัญชียาหลักฯ พ.ศ. 2569) (เบิกแยก Simvastatin บัญชี ก + Ezetimibe บัญชี ค)',
     nlemNote: 'ใช้ในผู้ป่วยที่ไม่สามารถควบคุมระดับ LDL-C ได้ตามเป้าหมายด้วย Statin ขนาดสูง หรือทนผลข้างเคียงของ Statin ขนาดสูงไม่ได้',
-    strengths: ['10/10 mg', '10/20 mg', '10/40 mg'],
+    strengths: ['10/10 mg', '20/10 mg', '40/10 mg'],
     doseRange: '1 เม็ด (10/10 - 10/40 mg) รับประทานวันละ 1 ครั้ง ก่อนนอน',
     maxDose: '10/40 mg/day (ห้ามใช้ขนาด 10/80 mg)',
     timing: 'รับประทานก่อนนอน (Evening/Bedtime) พร้อมอาหารหรือไม่ก็ได้',
@@ -1040,7 +1040,7 @@ const DLD_DRUGS = [
     id: 'lovastatin',
     name: 'Lovastatin',
     genericName: 'Lovastatin',
-    brandNames: ['Mevacor', 'Lovastatin GPO', 'Medostatin', 'Altoprev'],
+    brandNames: ['Mevacor', 'Altoprev'],
     classId: 'statin',
     className: 'Statin (1st Generation)',
     intensity: 'moderate',
@@ -1470,6 +1470,10 @@ const DLD_RHABDO = {
   gemfibrozil: GRAHAM_FIBRATE,
   simva_eze: { v: '0.09%', th: 'เทียบยาหลอก 0.02%, ติดตามมัธยฐาน 4.9 ปี (ฉลากยาสหรัฐ)', en: 'Versus 0.02% on placebo, median 4.9 years (US label)' }
 };
+
+// Drugs with a generic of this ingredient (or combination) currently registered in Thailand: Thai FDA drug search by ingredient,
+// 22 Dec 2026 ("NG" registrations; gemfibrozil and fenofibrate also older non-originator registrations). Not listed = none seen or not a generic-type product.
+const DLD_TH_GENERIC = ['atorvastatin', 'rosuvastatin', 'simvastatin', 'pitavastatin', 'pravastatin', 'ezetimibe', 'simva_eze', 'fenofibrate', 'gemfibrozil'];
 
 // ---- Treatment Wizard logic (Thai CPG 2567: recommendations p.23-28, appendix 1, table 2.3, flowcharts 1-5) ----
 // Daily statin doses in mg by intensity (table 1.1).
@@ -4004,7 +4008,7 @@ const DLD_CHANGELOG = [
     title: 'LDL simulator, guideline comparison, PREVENT risk score',
     titleEn: 'LDL simulator, guideline comparison, PREVENT risk score',
     features: [
-      'ปรับความแรงยาตาม MIMS Thailand: rosuvastatin, simvastatin, pitavastatin, pravastatin, atorvastatin/ezetimibe, fenofibrate และ icosapent (900 mg)',
+      'หน้ารายละเอียดยาแสดงความแรงที่ขึ้นทะเบียนในไทย (ตรวจทะเบียน อย. 22 ธ.ค. 2569); ปรับชื่อการค้า lovastatin',
       'ผล TG/HDL ของ fenofibrate และ gemfibrozil ใช้ตัวเลขกลุ่ม fibrate ตามแนวทางไทย 2567 (TG ลด 20-35%, HDL เพิ่ม 6-18%)',
       'เพิ่มอัตราการเกิด rhabdomyolysis ท้ายการ์ดยา (ไม่มีตัวเลขตีพิมพ์ = N/A)',
       'ตรวจกับแนวทางไทย 2567: เพิ่มตารางขนาดสูงสุดตามการทำงานของไตในข้อมูลยา, อายุเบาหวาน ≥ 40, เกณฑ์ LDL ≥, ข้อบ่งชี้ pure EPA, การลอง statin เดิมซ้ำ, นัดตรวจ 4-12 สัปดาห์ และแก้ตัวเลขผลข้างเคียง',
@@ -4033,6 +4037,7 @@ const DLD_CHANGELOG = [
       'ตัวจำลอง LDL: สองคอลัมน์บนคอมพิวเตอร์ แถบแสดง LDL เทียบเป้า และช่องกรอกอยู่แถวเดียว',
       'ตัวจำลอง LDL: บอกชัดว่ายาใดไม่ถูกนับ (Statin ครั้งละหนึ่ง) และไฮไลต์แถวที่ตรงในตาราง',
       'ตัวจำลอง LDL: เมื่อไม่มีตัวเลขของสูตรที่เลือก จะแสดงสูตรใกล้เคียงที่มีผลการศึกษา',
+      'การ์ดยาบอกว่ามียาสามัญ (generic) ในไทย ก่อนชื่อการค้า (ตรวจทะเบียน อย. 22 ธ.ค. 2569)',
       'การ์ดยาแสดงผลต่อ TG และ HDL-C',
       'ตารางเทียบแนวทางอ่านง่ายขึ้น: หัวตารางค้างอยู่ด้านบน ตัวเลขเป้าหมายเด่น สีประจำแนวทาง และปุ่มข้ามไปหัวข้อ',
       'เปลี่ยนชื่อปุ่มติดตาม & SAMS เป็น การติดตาม',
@@ -4054,7 +4059,7 @@ const DLD_CHANGELOG = [
       'หน้าใหม่ "เทียบแนวทาง" มีป้ายบอกที่มา RCPT / ESC / ACC ครอบคลุม RCPT 2024, ESC/EAS 2019+2025 และ ACC/AHA 2026; ตัวจำลองเลือกเป้าหมายตามแนวทางได้'
     ],
     featuresEn: [
-      'Drug strengths updated to match MIMS Thailand: rosuvastatin, simvastatin, pitavastatin, pravastatin, atorvastatin/ezetimibe, fenofibrate and icosapent (900 mg)',
+      'Drug details show the strengths registered in Thailand (Thai FDA register, 22 Dec 2026); lovastatin brand names corrected',
       'Fenofibrate TG/HDL changes shown as in the Thai CPG 2567 fibrate row (TG down 20-35%, HDL up 6-18%); gemfibrozil too',
       'Rhabdomyolysis rate added at the bottom of each drug card (N/A where no published figure was found)',
       'Checked against the Thai CPG 2567: kidney maximum-dose table added to drug details; diabetes age ≥ 40, LDL thresholds, pure EPA indications, same-statin rechallenge, 4-12 week recheck and side-effect figures corrected',
@@ -4075,6 +4080,7 @@ const DLD_CHANGELOG = [
       'Drugs can be added or removed inside the LDL simulator',
       'LDL simulator: ESC/EAS 2025 average reductions (Figure 2), shown separately from trial figures',
       'LDL simulator: a table view of regimens and their LDL-C reduction, with the same drug picker',
+      'Drug cards show "Generic in TH" before the brand names (Thai FDA register checked 22 Dec 2026)',
       'LDL simulator: the stronger statin is counted first, and statin doses can be chosen',
       'LDL simulator: one drug list, the result first, extra detail folded away',
       'LDL simulator: a compact drug picker',

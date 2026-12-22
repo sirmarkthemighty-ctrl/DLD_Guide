@@ -2268,6 +2268,20 @@ const CLASS_TAG = {
 };
 const classTag = (drug) => CLASS_TAG[drug.classId] || [drug.className, 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300', 'text-slate-600 dark:text-slate-300'];
 
+// Brand names, led by a tag when a generic is registered in Thailand.
+function BrandNames({ drug, lang }) {
+  return (
+    <>
+      {DLD_TH_GENERIC.includes(drug.id) && (
+        <span data-generic className="mr-1 inline-block whitespace-nowrap rounded border border-teal-200 bg-teal-50 px-1 text-[10px] font-bold text-teal-800 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-300">
+          {lang === 'en' ? 'Generic in TH' : 'มียาสามัญ (generic)'}
+        </span>
+      )}
+      {drug.brandNames.join(', ')}
+    </>
+  );
+}
+
 function NlemTag({ drug, lang }) {
   const tone = drug.nlem === 'non-nlem'
     ? 'border-slate-200 bg-slate-50 text-slate-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400'
@@ -2380,7 +2394,7 @@ function DrugTileCard({ drug, showNames = true, showClass = true, isComparing, o
             </div>
           </div>
         </div>
-        <p className="text-[11px] text-slate-500 dark:text-slate-400 break-words mb-2">{drug.brandNames.join(', ')}</p>
+        <p className="text-[11px] text-slate-500 dark:text-slate-400 break-words mb-2"><BrandNames drug={drug} lang={lang} /></p>
 
         <CountryLines drug={drug} t={t} lang={lang} regions={regions} showNames={showNames} nlem className="mb-2" />
         {!regions.includes('th') && <NlemTag drug={drug} lang={lang} />}
@@ -3101,7 +3115,7 @@ function DrugDirectoryTab({
                               {drug.name}
                             </div>
                             <div className="text-[11px] text-slate-500 dark:text-slate-400 leading-tight mt-0.5 break-words max-w-[140px]">
-                              {drug.brandNames.join(', ')}
+                              <BrandNames drug={drug} lang={lang} />
                             </div>
                           </div>
                         </div>
@@ -5775,6 +5789,10 @@ function DrugDetailModal({ drug, onClose, isComparing, onToggleCompare, lang = '
                   <div>
                     <span className="text-slate-400 block text-[11px]">{lang === "en" ? "Max Dose:" : "ขนาดยาสูงสุด:"}</span>
                     <span className="font-bold text-rose-600 dark:text-rose-400">{formatDose(drug.maxDose, lang)}</span>
+                  </div>
+                  <div className="sm:col-span-2" data-strengths>
+                    <span className="text-slate-400 block text-[11px]">{lang === "en" ? "Strengths registered in Thailand (Thai FDA, 22 Dec 2026):" : "ความแรงที่ขึ้นทะเบียนในไทย (อย. 22 ธ.ค. 2569):"}</span>
+                    <span className="font-semibold text-slate-800 dark:text-slate-200">{DLD_REG_STATUS[drug.id]?.th?.s === 'current' ? drug.strengths.join(' · ') : (lang === 'en' ? 'N/A (no current Thai registration)' : 'N/A (ไม่มีทะเบียนในไทยขณะนี้)')}</span>
                   </div>
                   <div className="sm:col-span-2">
                     <span className="text-slate-400 block text-[11px]">{lang === "en" ? "Administration Timing:" : "เวลาที่ควรรับประทาน:"}</span>
