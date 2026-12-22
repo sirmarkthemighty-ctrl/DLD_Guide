@@ -2085,8 +2085,8 @@ function formatNonStatinRole(drug, lang = 'th') {
   if (!drug) return '';
   if (lang !== 'en') return drug.nonStatinRole;
   if (drug.id === 'ezetimibe') return 'Inhibits NPC1L1; adds about 25% LDL reduction with statin or monotherapy in statin intolerance';
-  if (drug.id === 'fenofibrate') return 'Reduces TG 30-55%; safe in combination with statin (pancreatitis prevention)';
-  if (drug.id === 'gemfibrozil') return 'Reduces TG 35-50% (⚠️ Strictly contraindicated with statins due to rhabdomyolysis risk)';
+  if (drug.id === 'fenofibrate') return 'Reduces TG 20-35%; safe in combination with statin (pancreatitis prevention)';
+  if (drug.id === 'gemfibrozil') return 'Reduces TG 20-35% (⚠️ Not recommended with statins: rhabdomyolysis risk)';
   if (drug.id === 'evolocumab') return 'Reduces LDL 55-65% (up to 75-85% when combined with statin)';
   if (drug.id === 'alirocumab') return 'Reduces LDL 50-60%; reduces recurrent MACE in post-ACS patients';
   if (drug.id === 'inclisiran') return 'Silences hepatic PCSK9 mRNA; reduces LDL ~50-55% with twice-yearly dosing';

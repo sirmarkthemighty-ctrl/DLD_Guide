@@ -103,6 +103,8 @@ check('renal table ids are drugs', Object.keys(T.CPG_RENAL_MAX).every(id => drug
 
 check('rhabdo rates belong to drugs and have both languages', Object.entries(T.DLD_RHABDO).every(([id, r]) => drug(id) && /%/.test(r.v) && r.th && r.en));
 
+check('strengths follow MIMS where it differed', drug('rosuvastatin').strengths.join() === '10 mg,20 mg' && drug('simvastatin').strengths.includes('80 mg'));
+
 // ---- 3. Thai CV Risk Score (equation from Rama formular.js v2.5) ----
 const ref = { age: 55, sex: 'male', sbp: 135, dm: false, smoking: false, tc: 220, waist: 88, height: 165 };
 check('lab model reference = 10.6%', T.calculateThaiCvRisk({ ...ref, model: 'lab' }) === 10.6, String(T.calculateThaiCvRisk({ ...ref, model: 'lab' })));
