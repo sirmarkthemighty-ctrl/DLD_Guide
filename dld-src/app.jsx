@@ -1241,6 +1241,17 @@ const DrugPicture = ({ drug, className = "w-11 h-11" }) => {
     );
   }
 
+  if (id === 'pemafibrate') {
+    return (
+      <svg viewBox="0 0 64 64" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="32" cy="32" r="18" fill="#ffffff" stroke="#94a3b8" strokeWidth="1.3" />
+        <circle cx="32" cy="32" r="14.5" fill="none" stroke="#e2e8f0" strokeWidth="1" />
+        <text x="32" y="30" textAnchor="middle" fontSize="7" fontWeight="bold" fill="#64748b" fontFamily="sans-serif">Kowa</text>
+        <text x="32" y="40" textAnchor="middle" fontSize="7" fontWeight="bold" fill="#64748b" fontFamily="sans-serif">217</text>
+      </svg>
+    );
+  }
+
   // 28. Lomitapide (Juxtapid) - Orange & White Hard Capsule
   if (id === 'lomitapide') {
     return (
@@ -1664,6 +1675,7 @@ function App() {
           onOpenCalculator={() => setActiveModal('calculator')}
           onOpenWizard={() => setActiveModal('wizard')}
           onOpenFollowup={() => setActiveModal('followup')}
+          onOpenLifestyle={() => setActiveModal('lifestyle')}
           onOpenSimulator={() => setActiveModal('simulator')}
           onOpenCompare={() => setActiveModal('compare')}
           onOpenRef={() => setIsRefOpen(prev => !prev)}
@@ -1893,6 +1905,22 @@ function App() {
             <div className="flex-1 overflow-y-auto p-4 sm:p-5">
               <GuidelineCompareTab lang={lang} />
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Pop-up Modal: Lifestyle (LSM) */}
+      {activeModal === 'lifestyle' && (
+        <div className="fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 animate-in fade-in" onClick={e => { if (e.target === e.currentTarget) setActiveModal(null); }}>
+          <div className="bg-white dark:bg-slate-900 w-full max-w-4xl max-h-[92vh] rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden animate-in zoom-in-95 duration-150" role="dialog" aria-modal="true">
+            <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0 bg-slate-50 dark:bg-slate-800/60">
+              <h3 className="text-base font-bold text-slate-900 dark:text-white leading-tight flex items-center gap-2 min-w-0">
+                <HeartIcon className="w-5 h-5 text-teal-600 dark:text-teal-400 shrink-0" />
+                <span>{lang === 'en' ? 'Lifestyle (LSM) Guide' : 'คู่มือปรับพฤติกรรม (LSM)'}</span>
+              </h3>
+              <button onClick={() => setActiveModal(null)} aria-label="Close" className="p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 shrink-0"><XIcon className="w-5 h-5" /></button>
+            </div>
+            <div className="p-3 sm:p-5 overflow-y-auto"><LifestyleGuide isEn={lang === 'en'} /></div>
           </div>
         </div>
       )}
@@ -2149,6 +2177,7 @@ function formatNonStatinRole(drug, lang = 'th') {
   if (drug.id === 'cholestyramine') return 'Non-systemic bile acid binder; reduces LDL 15-25%; not absorbed';
   if (drug.id === 'omega3_ee') return 'Reduces TG 20-45% for severe hypertriglyceridemia (TG ≥ 500 mg/dL)';
   if (drug.id === 'bezafibrate') return 'Pan-PPAR agonist (α, δ, γ); reduces TG and raises HDL; safe with statin';
+  if (drug.id === 'pemafibrate') return 'Lowers TG (about 26% vs placebo) but did not reduce cardiovascular events (PROMINENT)';
   if (drug.id === 'ciprofibrate') return 'Once-daily potent fibrate (Lipanor); reduces TG 30-45%';
   if (drug.id === 'colesevelam') return 'Second-generation bile acid sequestrant with dual LDL and HbA1c reduction';
   if (drug.id === 'niacin_er') return 'Broad lipid modulator (raises HDL, lowers TG/Lp(a)); historical landmark';
@@ -2181,6 +2210,7 @@ function formatPearls(drug, lang = 'th') {
   if (drug.id === 'bempedoic_eze') return 'Oral non-statin combination with two complementary mechanisms (hepatic ACL inhibition plus intestinal NPC1L1 blockade), lowering LDL-C close to a moderate-intensity statin without statin-type muscle symptoms. Monitor uric acid.';
   if (drug.id === 'omega3_ee') return 'Contains both EPA and DHA; suited to severe hypertriglyceridemia (TG ≥ 500 mg/dL). Unlike pure EPA (icosapent ethyl), DHA can raise LDL-C. Monitor for atrial fibrillation at 4 g/day.';
   if (drug.id === 'bezafibrate') return 'Pan-PPAR (α, γ, δ) agonist that lowers TG and raises HDL; safer than gemfibrozil with statins. Renal dose adjustment is required (Retard form contraindicated at CrCl < 60 mL/min). Bezalip registration is cancelled in Thailand.';
+  if (drug.id === 'pemafibrate') return 'PROMINENT (10,497 patients with diabetes, TG 200-499): lowered TG but not cardiovascular events (HR 1.03), and ApoB rose. Also contraindicated with gallstones.';
   if (drug.id === 'ciprofibrate') return 'Very long half-life (~80 hours) allows once-daily 100 mg dosing, but it accumulates in renal impairment. No Thai FDA registration found for Lipanor.';
   if (drug.id === 'colesevelam') return 'Second-generation bile acid sequestrant: better tolerated than cholestyramine, fewer fat-soluble vitamin effects, and also lowers HbA1c in type 2 diabetes (~0.5%). Avoid if TG > 500 mg/dL; not marketed in Thailand.';
   if (drug.id === 'lovastatin') return 'The first statin (fungal-derived, Merck). Once widely available, now largely replaced by simvastatin and atorvastatin in public hospitals.';
@@ -2254,6 +2284,7 @@ function getDoseDisplay(drug, lang = 'th') {
   if (drug.id === 'rosuva_eze') return '5/10 - 20/10' + mgDay;
   if (drug.id === 'fenofibrate') return '145 - 200' + mgDay;
   if (drug.id === 'gemfibrozil') return isEn ? '600 mg bid (1,200 mg/day)' : '600 mg bid (1,200 mg/วัน)';
+  if (drug.id === 'pemafibrate') return isEn ? '0.1 mg bid (max 0.4 mg/day)' : '0.1 mg bid (สูงสุด 0.4 mg/วัน)';
   if (drug.id === 'evolocumab') return '140 mg Q2W / 420 mg M';
   if (drug.id === 'alirocumab') return '75 - 150 mg Q2W';
   if (drug.id === 'inclisiran') return q6m;
@@ -2553,6 +2584,7 @@ function DrugDirectoryTab({
   onOpenCalculator = () => {},
   onOpenWizard = () => {},
   onOpenFollowup = () => {},
+  onOpenLifestyle = () => {},
   onOpenSimulator = () => {},
   onOpenCompare = () => {},
   onOpenRef = () => {},
@@ -2669,7 +2701,7 @@ function DrugDirectoryTab({
       {/* Sticky Pinned Clinical Tools & Controls Bar (matching Bronchodilator) */}
       <div className="sticky top-0 z-30 pt-2 pb-2 -mt-2 bg-slate-50/95 dark:bg-slate-950/95 backdrop-blur-md space-y-2 print:hidden">
         {/* Guides button row */}
-        <div className="grid grid-cols-5 gap-1 sm:gap-2 w-full">
+        <div className="grid grid-cols-6 gap-1 sm:gap-2 w-full">
           <button
             onClick={onOpenCalculator}
             className="flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 dark:hover:bg-rose-950/70 border border-rose-200 dark:border-rose-900 text-rose-700 dark:text-rose-300 px-0.5 py-1.5 sm:px-3 sm:py-2 rounded-xl font-bold shadow-xs transition-all active:scale-95 min-w-0 text-[10px] sm:text-sm leading-tight cursor-pointer"
@@ -2710,6 +2742,17 @@ function DrugDirectoryTab({
             <ArrowUpDownIcon className="w-4 h-4 shrink-0" />
             <span className="sm:hidden">{t.simShort}</span>
             <span className="hidden sm:inline">{t.simBtn}</span>
+          </button>
+          <button
+            onClick={onOpenLifestyle}
+            data-open-lsm
+            className="flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 bg-teal-50 hover:bg-teal-100 dark:bg-teal-950/40 dark:hover:bg-teal-950/70 border border-teal-200 dark:border-teal-900 text-teal-700 dark:text-teal-300 px-0.5 py-1.5 sm:px-2 sm:py-3 rounded-xl text-[10px] sm:text-sm font-bold leading-tight text-center transition-all cursor-pointer min-w-0"
+            title={lang === 'en' ? 'Lifestyle (LSM) Guide' : 'คู่มือปรับพฤติกรรม (LSM)'}
+            aria-label={lang === 'en' ? 'Lifestyle (LSM) Guide' : 'คู่มือปรับพฤติกรรม (LSM)'}
+          >
+            <HeartIcon className="w-4 h-4 shrink-0" />
+            <span className="sm:hidden">LSM</span>
+            <span className="hidden sm:inline">{lang === 'en' ? 'LSM Guide' : 'ปรับพฤติกรรม'}</span>
           </button>
           <button
             onClick={onOpenCompare}
@@ -4975,6 +5018,185 @@ function TreatmentWizardTab({ onOpenDrugDetail, lang = 'th', t = DLD_TRANSLATION
 }
 
 // ==========================================
+// STATIN INTERACTION TABLE
+// ==========================================
+const DDI_CELL = {
+  X: ['Contra', 'ห้าม', 'bg-rose-600 text-white'],
+  S: ['Stop', 'หยุด', 'bg-rose-600 text-white'],
+  A: ['Avoid', 'เลี่ยง', 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300'],
+  M: ['Watch', 'ระวัง', 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300'],
+  '-': ['—', '—', 'text-slate-400 dark:text-slate-600']
+};
+const ddiCell = (code, isEn) => {
+  const known = DDI_CELL[code.replace('*', '')];
+  const amber = 'bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-300';
+  if (known) return [(isEn ? known[0] : known[1]) + (code.endsWith('*') ? '*' : ''), known[2]];
+  if (code === 'low') return [isEn ? 'Lowest' : 'ต่ำสุด', amber];
+  if (code === 'half') return ['½', amber];
+  return ['≤' + code, amber];
+};
+
+function InteractionTable({ isEn }) {
+  const [q, setQ] = useState('');
+  const [open, setOpen] = useState(null);
+  const needle = q.trim().toLowerCase();
+  const rows = DLD_DDI.filter(r => r[0].toLowerCase().includes(needle));
+  return (
+    <div className="bg-white dark:bg-slate-900 p-3 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-3 fluent-enter" data-ddi>
+      <div>
+        <h3 className="text-base font-bold text-rose-600 dark:text-rose-400 flex items-center gap-2">
+          <AlertTriangleIcon className="w-5 h-5" />
+          <span>{isEn ? 'Statin interactions' : 'ยาที่ตีกับ Statin'}</span>
+        </h3>
+        <p className="text-xs text-slate-500 mt-1">{isEn ? 'Numbers are the maximum dose in mg/day. Tap a drug for the reason.' : 'ตัวเลขคือขนาดสูงสุด mg/วัน แตะชื่อยาเพื่อดูเหตุผล'}</p>
+      </div>
+      <input type="search" value={q} onChange={e => setQ(e.target.value)}
+        placeholder={isEn ? 'Search an interacting drug' : 'ค้นหายาที่ใช้ร่วม'} aria-label={isEn ? 'Search an interacting drug' : 'ค้นหายาที่ใช้ร่วม'}
+        className="w-full h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs focus:outline-hidden focus:ring-2 focus:ring-indigo-500" />
+      <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+        <table className="w-full min-w-[420px] sm:min-w-[560px] text-[10px] sm:text-[11px] border-collapse">
+          <thead className="bg-slate-50 dark:bg-slate-800/70">
+            <tr>
+              <th scope="col" className="sticky left-0 z-10 bg-slate-50 dark:bg-slate-800 text-left p-2 w-24 min-w-[6rem] sm:w-36 sm:min-w-[9rem]">{isEn ? 'With' : 'ใช้ร่วมกับ'}</th>
+              {DLD_DDI_STATINS.map(([id, label]) => <th key={id} scope="col" title={id} className="px-0.5 py-1.5 sm:px-1.5 font-bold text-slate-600 dark:text-slate-300">{label}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(([name, cells, en, th]) => (
+              <React.Fragment key={name}>
+                <tr className="border-t border-slate-100 dark:border-slate-800" data-ddi-row>
+                  <th scope="row" className="sticky left-0 z-10 bg-white dark:bg-slate-900 text-left p-0 align-middle">
+                    <button type="button" onClick={() => setOpen(open === name ? null : name)} aria-expanded={open === name}
+                      className="w-full text-left px-1.5 py-2 sm:p-2 font-bold text-slate-800 dark:text-slate-100 break-words cursor-pointer">{name}</button>
+                  </th>
+                  {cells.split(' ').map((code, i) => {
+                    const [text, tone] = ddiCell(code, isEn);
+                    return <td key={i} className="p-0.5 sm:p-1 text-center"><span className={'inline-block min-w-[2.1rem] sm:min-w-[2.5rem] px-0.5 sm:px-1 py-1 rounded-md font-bold whitespace-nowrap ' + tone}>{text}</span></td>;
+                  })}
+                </tr>
+                {open === name && (
+                  <tr className="bg-slate-50 dark:bg-slate-800/40">
+                    <td colSpan={8} className="p-0"><p className="sticky left-0 max-w-[17rem] sm:max-w-2xl px-2 py-2 text-slate-600 dark:text-slate-300 leading-relaxed" data-ddi-note>{isEn ? en : th}</p></td>
+                  </tr>
+                )}
+              </React.Fragment>
+            ))}
+            {!rows.length && <tr><td colSpan={8} className="p-3 text-slate-500">{isEn ? 'Not in this table. Check the drug label.' : 'ไม่มีในตารางนี้ โปรดตรวจฉลากยา'}</td></tr>}
+          </tbody>
+        </table>
+      </div>
+      <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+        {isEn ? 'Contra = contraindicated · Stop = hold the statin · Watch = weigh the risk and monitor · — = no limit found in these sources, not proof of safety. Not a complete list.'
+          : 'ห้าม = ข้อห้ามใช้ · หยุด = หยุด statin ชั่วคราว · ระวัง = ชั่งความเสี่ยงและติดตาม · — = ไม่พบข้อจำกัดในแหล่งอ้างอิงนี้ ไม่ได้แปลว่าปลอดภัย และรายการไม่ครบทุกตัว'}
+      </p>
+      <p className="text-[10px] text-slate-400 dark:text-slate-500 leading-relaxed">
+        {isEn ? 'Sources (checked 22 Dec 2026): ' : 'แหล่งอ้างอิง (ตรวจ 22 ธ.ค. 2569): '}
+        <a className="underline" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11650434/" target="_blank" rel="noreferrer">RCPT CPG 2024</a>{' · '}
+        <a className="underline" href="https://open.fda.gov/apis/drug/label/" target="_blank" rel="noreferrer">US FDA labels</a>{' · '}
+        <a className="underline" href="https://www.gov.uk/drug-safety-update/systemic-fusidic-acid-and-interaction-with-statins" target="_blank" rel="noreferrer">MHRA (fusidic acid)</a>
+      </p>
+    </div>
+  );
+}
+
+// ==========================================
+// LIFESTYLE (LSM) GUIDE
+// ==========================================
+const LSM_GUIDES = [
+  { id: 'th', label: 'Thai CPG 2024', groups: () => DLD_LSM,
+    note: ['For every patient at every stage, both before drugs and alongside them.', 'ใช้กับผู้ป่วยทุกคนในทุกระยะ ทั้งก่อนใช้ยาและร่วมกับยา'],
+    key: ['++ strongly recommended · + recommended · then class of recommendation · level of evidence.', '++ แนะนำอย่างยิ่ง · + แนะนำ · ตามด้วยระดับคำแนะนำ · คุณภาพหลักฐาน'],
+    links: [['RCPT CPG 2024', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11650434/']] },
+  { id: 'esc', label: 'ESC/EAS 2019 + 2025', groups: () => DLD_LSM_ESC,
+    note: ['Size of the effect of each change on blood lipids, with the 2025 focused update on supplements.', 'ขนาดผลของแต่ละวิธีต่อไขมันในเลือด พร้อมการปรับปรุงปี 2025 เรื่องอาหารเสริม'],
+    key: ['+++ more than 10% · ++ 5-10% · + under 5% change · A or B = level of evidence · III = not recommended.', '+++ เปลี่ยนมากกว่า 10% · ++ 5-10% · + น้อยกว่า 5% · A/B = คุณภาพหลักฐาน · III = ไม่แนะนำ'],
+    links: [['ESC/EAS 2019', 'https://doi.org/10.1093/eurheartj/ehz455'], ['2025 focused update', 'https://doi.org/10.1093/eurheartj/ehaf190']] },
+  { id: 'acc', label: 'ACC/AHA 2026', groups: () => DLD_LSM_ACC,
+    note: ['Lifestyle is the foundation and goes with drug treatment.', 'การปรับพฤติกรรมเป็นพื้นฐาน และทำควบคู่กับยา'],
+    key: ['Class of recommendation · level of evidence. 1 = recommended.', 'ระดับคำแนะนำ · คุณภาพหลักฐาน; 1 = แนะนำ'],
+    links: [['ACC/AHA 2026', 'https://doi.org/10.1016/j.jacc.2025.11.016']] }
+];
+
+function LifestyleCompare({ isEn }) {
+  const l = isEn ? 0 : 1;
+  return (
+    <div className="space-y-2" data-lsm-compare>
+      <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{isEn ? 'The three guidelines side by side. Badges follow each guideline’s own system (see its tab).' : 'เปรียบเทียบสามแนวทาง สัญลักษณ์เป็นของแต่ละแนวทาง (ดูในแท็บของแนวทางนั้น)'}</p>
+      <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+        <table className="w-full min-w-[560px] table-fixed text-[11px] border-collapse">
+          <thead className="bg-slate-50 dark:bg-slate-800/70">
+            <tr>
+              <th scope="col" className="sticky left-0 z-10 bg-slate-50 dark:bg-slate-800 text-left p-2 w-24">{isEn ? 'Topic' : 'หัวข้อ'}</th>
+              {['Thai CPG 2024', 'ESC/EAS 2019 + 2025', 'ACC/AHA 2026'].map(h => <th key={h} scope="col" className="text-left p-2 font-bold text-slate-700 dark:text-slate-200">{h}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {DLD_LSM_COMPARE.map(([en, th, ...cells]) => (
+              <tr key={en} className="border-t border-slate-100 dark:border-slate-800 align-top">
+                <th scope="row" className="sticky left-0 z-10 bg-white dark:bg-slate-900 text-left p-2 font-bold text-slate-800 dark:text-slate-100 break-words">{isEn ? en : th}</th>
+                {cells.map((c, i) => (
+                  <td key={i} className="p-2 text-slate-600 dark:text-slate-300 leading-relaxed break-words">
+                    {c ? <>{c[l]}{c[2] && <span className="block w-fit mt-1 text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">{c[2]}</span>}</> : <span className="text-slate-400 dark:text-slate-600">—</span>}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">{isEn ? '— = not stated in the sections summarised here.' : '— = ไม่ได้ระบุในส่วนที่สรุปไว้ที่นี่'}</p>
+    </div>
+  );
+}
+
+function LifestyleGuide({ isEn }) {
+  const [tab, setTab] = useState('th');
+  const guide = LSM_GUIDES.find(g => g.id === tab); // undefined on the compare tab
+  const l = isEn ? 0 : 1;
+  return (
+    <div className="max-w-4xl mx-auto space-y-3" data-lsm>
+      <div role="tablist" className="flex flex-wrap gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800">
+        {[...LSM_GUIDES, { id: 'compare', label: isEn ? 'Compare' : 'เปรียบเทียบ' }].map(g => (
+          <button key={g.id} type="button" role="tab" aria-selected={tab === g.id} onClick={() => setTab(g.id)} data-lsm-tab={g.id}
+            className={'flex-1 px-2 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold whitespace-nowrap cursor-pointer ' + (tab === g.id ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-2xs' : 'text-slate-500 dark:text-slate-400')}>{g.label}</button>
+        ))}
+      </div>
+      {!guide ? <LifestyleCompare isEn={isEn} /> : <>
+      <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{guide.note[l]}</p>
+      {guide.groups().map(g => (
+        <section key={tab + g.id} className="rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden fluent-enter">
+          <h4 className={'px-3 py-2 text-xs font-extrabold ' + LSM_TONE[g.id]}>{isEn ? g.en : g.th}</h4>
+          <ul>
+            {g.items.map(([en, th, a, cls, level]) => {
+              const badge = cls ? a + ' ' + cls + '·' + level : a;
+              return (
+                <li key={en} className="flex items-start justify-between gap-3 px-3 py-2 border-t border-slate-100 dark:border-slate-800 text-xs">
+                  <span className="min-w-0 text-slate-700 dark:text-slate-200 leading-relaxed">{isEn ? en : th}</span>
+                  {badge && <span className="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-right">{badge}</span>}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
+      <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+        {guide.key[l]} {isEn ? 'Source: ' : 'แหล่งอ้างอิง: '}
+        {guide.links.map(([label, url], n) => <React.Fragment key={url}>{n > 0 && ' · '}<a className="underline" href={url} target="_blank" rel="noreferrer">{label}</a></React.Fragment>)}
+      </p>
+      </>}
+    </div>
+  );
+}
+const LSM_TONE = {
+  diet: 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300',
+  ldl: 'bg-cyan-50 text-cyan-800 dark:bg-cyan-950/50 dark:text-cyan-300',
+  tg: 'bg-amber-50 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300',
+  act: 'bg-violet-50 text-violet-800 dark:bg-violet-950/50 dark:text-violet-300',
+  hdl: 'bg-sky-50 text-sky-800 dark:bg-sky-950/50 dark:text-sky-300',
+  supp: 'bg-rose-50 text-rose-800 dark:bg-rose-950/50 dark:text-rose-300'
+};
+
+// ==========================================
 // TAB 4: FOLLOW-UP & SAMS GUIDE
 // ==========================================
 function FollowupMonitoringTab({ lang = 'th', t = DLD_TRANSLATIONS.th }) {
@@ -5139,69 +5361,7 @@ function FollowupMonitoringTab({ lang = 'th', t = DLD_TRANSLATIONS.th }) {
       )}
 
       {/* SECTION 4: DRUG INTERACTIONS */}
-      {activeSection === 'interactions' && (
-        <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-5 fluent-enter">
-          <div>
-            <h3 className="text-base font-bold text-rose-600 dark:text-rose-400 flex items-center space-x-2">
-              <AlertTriangleIcon className="w-5 h-5" />
-              <span>{isEn ? "Critical Clinical Drug-Drug Interactions" : "ข้อห้ามและปฏิกิริยาระหว่างยาที่สำคัญทางคลินิก (Drug-Drug Interactions)"}</span>
-            </h3>
-            <p className="text-xs text-slate-500 mt-1">
-              {isEn ? "Essential high-risk medication contraindications to verify prior to prescribing" : "จุดอันตรายที่แพทย์และเภสัชกรต้องตรวจสอบก่อนสั่งยาทุกครั้ง"}
-            </p>
-          </div>
-
-          <div className="space-y-3 text-xs">
-            {/* Danger 1: Gemfibrozil + Statin */}
-            <div className="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-300 dark:border-rose-800 text-rose-900 dark:text-rose-200 space-y-1.5">
-              <div className="font-bold text-sm flex items-center space-x-1.5">
-                <span>{isEn ? "⛔ Avoid Gemfibrozil with all Statins (contraindicated with simvastatin)" : "⛔ หลีกเลี่ยง Gemfibrozil คู่กับ Statin ทุกชนิด (ห้ามใช้คู่กับ Simvastatin) (Contraindicated)"}</span>
-              </div>
-              <p className="text-xs text-rose-800 dark:text-rose-300 leading-relaxed">
-                {isEn ? (
-                  <>Gemfibrozil strongly inhibits the hepatic OATP1B1 transporter, preventing statin hepatic uptake and elevating systemic exposure 4- to 6-fold, resulting in <strong>Severe Rhabdomyolysis</strong>, acute kidney injury, and death. If a fibrate must be combined with a statin, <strong>prescribe Fenofibrate only</strong>.</>
-                ) : (
-                  <>Gemfibrozil จะไปยับยั้งตัวขนส่ง OATP1B1 ที่ตับ ทำให้ Statin เข้าตับไม่ได้และคั่งในกระแสเลือดสูงขึ้น 4-6 เท่า ส่งผลให้เกิด <strong>กล้ามเนื้อสลายขั้นรุนแรง (Severe Rhabdomyolysis)</strong> ไตวายเฉียบพลัน และเสียชีวิต หากจำเป็นต้องให้ Fibrate ร่วมกับ Statin <strong>ต้องสั่งจ่ายเป็น Fenofibrate เท่านั้น</strong></>
-                )}
-              </p>
-            </div>
-
-            {/* Danger 2: CYP3A4 inhibitors */}
-            <div className="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-200 space-y-1.5">
-              <div className="font-bold text-sm">
-                {isEn ? "⚠️ CYP3A4 Inhibitors with Simvastatin / Atorvastatin" : "⚠️ CYP3A4 Inhibitors กับ Simvastatin / Atorvastatin"}
-              </div>
-              <p className="text-xs text-amber-800 dark:text-amber-300 leading-relaxed">
-                {isEn ? (
-                  <>Macrolide antibiotics (Clarithromycin, Erythromycin), Azole antifungals (Itraconazole, Ketoconazole), and HIV protease inhibitors markedly elevate Simvastatin levels. Avoid combination or switch to <strong>Pravastatin or Rosuvastatin</strong>.</>
-                ) : (
-                  <>ยาปฏิชีวนะกลุ่ม Macrolides (Clarithromycin, Erythromycin), ยาต้านเชื้อรากลุ่ม Azoles (Itraconazole, Ketoconazole), ยาต้านไวรัส HIV Protease Inhibitors จะเพิ่มระดับ Simvastatin สูงขึ้นมหาศาล แนะนำหลีกเลี่ยงหรือเปลี่ยนเป็น <strong>Pravastatin หรือ Rosuvastatin</strong></>
-                )}
-              </p>
-            </div>
-
-            {/* Danger 3: Amiodarone & Diltiazem */}
-            <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 space-y-1.5">
-              <div className="font-bold text-sm">
-                {isEn ? "💊 Simvastatin Dose Caps with Cardiovascular Medications" : "💊 ข้อจำกัดขนาด Simvastatin เมื่อใช้ร่วมกับยาโรคหัวใจ"}
-              </div>
-              <ul className="list-disc list-inside space-y-1 text-slate-600 dark:text-slate-300">
-                {isEn ? (
-                  <>
-                    <li>When co-prescribed with <strong>Amlodipine or Amiodarone</strong>: Maximum Simvastatin dose is <strong>20 mg/day</strong></li>
-                    <li>When co-prescribed with <strong>Diltiazem or Verapamil</strong>: Maximum Simvastatin dose is <strong>10 mg/day</strong></li>
-                  </>
-                ) : (
-                  <>
-                    <li>เมื่อใช้ร่วมกับ <strong>Amlodipine หรือ Amiodarone</strong>: ขนาด Simvastatin ต้องไม่เกิน <strong>20 mg/day</strong></li>
-                    <li>เมื่อใช้ร่วมกับ <strong>Diltiazem หรือ Verapamil</strong>: ขนาด Simvastatin ต้องไม่เกิน <strong>10 mg/day</strong></li>
-                  </>
-                )}
-              </ul>
-            </div>
-          </div>
-        </div>
-      )}
+      {activeSection === 'interactions' && <InteractionTable isEn={isEn} />}
     </div>
   );
 }

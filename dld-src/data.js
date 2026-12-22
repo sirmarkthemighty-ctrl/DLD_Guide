@@ -905,6 +905,67 @@ const DLD_DRUGS = [
     pregnancy: 'Category C (ใช้เมื่อประโยชน์เหนือกว่าความเสี่ยง)',
     pearls: 'MIMS Thailand ยอดนิยม Omacor ประกอบด้วยทั้ง EPA และ DHA เหมาะอย่างยิ่งสำหรับลดไตรกลีเซอไรด์ที่สูงวิกฤต (TG ≥ 500) ต่างจาก Icosapent ethyl (Vascepa) ที่มีเฉพาะ EPA บริสุทธิ์ซึ่งไม่เพิ่ม LDL-C'
   },
+  // Label: Kowa SmPC (Singapore, revised 18 Nov 2022); outcomes: PROMINENT, N Engl J Med 2022 (PMID 36342113).
+  {
+    "id": "pemafibrate",
+    "name": "Pemafibrate",
+    "genericName": "Pemafibrate",
+    "brandNames": [
+      "Parmodia"
+    ],
+    "classId": "fibrate",
+    "className": "Fibrate (Selective PPAR-α Modulator)",
+    "intensity": "non_statin",
+    "intensities": [
+      "non_statin"
+    ],
+    "intensityLabel": "Non-Statin (Triglyceride-Lowering Fibrate)",
+    "intensityDosing": null,
+    "nonStatinRole": "ลด TG (เทียบยาหลอกราว 26%) แต่ไม่ลดเหตุการณ์หัวใจและหลอดเลือด (PROMINENT)",
+    "nonStatinDose": "0.1 mg วันละ 2 ครั้ง (สูงสุด 0.2 mg วันละ 2 ครั้ง)",
+    "nlem": "non-nlem",
+    "nlemFull": "ไม่อยู่ในบัญชียาหลักแห่งชาติ",
+    "nlemNote": "ยานอกบัญชียาหลักแห่งชาติ",
+    "strengths": [
+      "0.1 mg film-coated tablet"
+    ],
+    "doseRange": "0.1 - 0.2 mg วันละ 2 ครั้ง",
+    "maxDose": "0.4 mg/day",
+    "timing": "เช้าและเย็น พร้อมหรือไม่พร้อมอาหารก็ได้",
+    "ldlEffect": "อาจเพิ่ม LDL-C และ ApoB (PROMINENT: ApoB +4.8%)",
+    "ldlPercentNum": 0,
+    "tgEffect": "ลด 26% เทียบยาหลอก (PROMINENT); ลด 47% - 52% จากค่าเริ่มต้นใน 12 สัปดาห์ (การศึกษาในญี่ปุ่น)",
+    "hdlEffect": "เพิ่ม (ฉลากยาไม่ระบุร้อยละ)",
+    "solubility": "N/A",
+    "cypMetabolism": "CYP2C8, CYP2C9, CYP3A; OATP1B1/1B3 substrate",
+    "renalSafety": "danger",
+    "renalDosing": "ฉลากฉบับไทย: ห้ามใช้เมื่อ eGFR < 30 mL/min/1.73 m²; ฉลากสิงคโปร์ (2022): ใช้ด้วยความระวังเมื่อ eGFR < 30 ลดขนาดหรือเว้นช่วงให้ห่างขึ้น ไม่เกิน 0.2 mg/วัน",
+    "hepaticDosing": "ห้ามใช้ใน Child-Pugh B หรือ C และทางเดินน้ำดีอุดตัน; Child-Pugh A ใช้ด้วยความระวังและพิจารณาลดขนาด",
+    "drugInteractions": [
+      "⚠️ ห้ามใช้ร่วมกับ Cyclosporine หรือ Rifampicin (ระดับ Pemafibrate สูงขึ้น)",
+      "Statin: ใช้ด้วยความระวัง หยุด Pemafibrate หากสงสัยพิษต่อกล้ามเนื้อ",
+      "Clopidogrel, Clarithromycin, ยาต้าน HIV กลุ่ม protease inhibitor, Fluconazole: ระดับ Pemafibrate สูงขึ้น พิจารณาลดขนาด",
+      "Cholestyramine / Colestimide: รับประทานห่างกันให้นานที่สุด",
+      "ยาเหนี่ยวนำ CYP3A ฤทธิ์แรง (Carbamazepine, Phenobarbital, Phenytoin, St John’s wort): อาจลดฤทธิ์ยา"
+    ],
+    "adverseEffects": {
+      "common": [
+        "นิ่วในถุงน้ำดี (1.4%)",
+        "เบาหวาน (1.4%)",
+        "CK สูง (0.8%)"
+      ],
+      "rare": [
+        "Rhabdomyolysis (มีรายงานกับยาลดไขมันกลุ่มอื่น)",
+        "PROMINENT: เหตุการณ์ไม่พึงประสงค์ทางไตและลิ่มเลือดอุดตันหลอดเลือดดำพบมากกว่ายาหลอก"
+      ]
+    },
+    "monitoring": [
+      "ระดับไขมัน: ตรวจเป็นระยะ หากตอบสนองไม่พอให้พิจารณาวิธีอื่น",
+      "LFT และการทำงานของไต: ตรวจเป็นระยะ; CK เมื่อมีอาการทางกล้ามเนื้อ"
+    ],
+    "pregnancy": "ห้ามใช้ในสตรีมีครรภ์หรืออาจตั้งครรภ์; หลีกเลี่ยงในหญิงให้นมบุตร",
+    "pearls": "PROMINENT (ผู้ป่วยเบาหวาน 10,497 ราย TG 200-499): ลด TG ได้แต่ไม่ลดเหตุการณ์หัวใจและหลอดเลือด (HR 1.03) และ ApoB สูงขึ้น; ข้อห้ามอื่น: นิ่วในถุงน้ำดี"
+  },
   {
     id: 'bezafibrate',
     name: 'Bezafibrate',
@@ -1489,6 +1550,7 @@ const DLD_TH_ALL_HOLDERS = {
   simva_eze: [['Organon (Thailand)', 'Vytorin'], ['Lotus Pharmaceutical (Thailand)', 'Co-Ezetimibe Lotus'], ['Pharmaland (1982)', 'Ezta-SM']],
   bempedoic: [['Daiichi Sankyo (Thailand)', 'Nexletol']],
   bempedoic_eze: [['Daiichi Sankyo (Thailand)', 'Nexlizet']],
+  pemafibrate: [['Kowa (Thailand)', 'Parmodia']],
   fenofibrate: [['Abbott Laboratories', 'Lipanthyl, Supralip, Trilipix'], ['Government Pharmaceutical Organization (GPO)', 'Fenofibrate GPO'], ['Unison', 'Lexemin, Omnipix'], ['Polipharm', 'Lofibrate'], ['T.O. Chemicals (1979)', 'Lipothin'], ['Berlin Pharmaceutical Industry', 'Fibril'], ['Ranbaxy (Thailand)', 'Stanlip'], ['Umeda', 'Febrate'], ['Pinyo Pharmacy', 'Lipidof'], ['Apcar Pharmalab (Thailand)', 'Lipofib'], ['Caspa Pharmaceutical (Thailand)', 'Fenochol']],
   gemfibrozil: [['Pfizer (Thailand)', 'Lopid O.D.'], ['Olic (Thailand)', 'Lopid'], ['T. Man Pharma', 'Delipid'], ['Millimed', 'Milpid'], ['Community Pharmacy PCL', 'Lesdown'], ['Berlin Pharmaceutical Industry', 'Hidil'], ['Umeda', 'G.F.B., Deopid'], ['Medicine Products', 'Dropid'], ['T.O. Pharma', 'Locholes'], ['V.S. Pharma (1971)', 'Fibropid'], ['Seven Stars Pharmaceutical', 'Starfizil, Kressfizil, Lipidess, Gemfi Star'], ['Utopian', 'Tolip'], ['General Drugs House', 'Gozid'], ['President Inter Pharma', 'Pipbozil'], ['Patar Lab (2517)', 'U-Pid'], ['Chemephan Medical', 'Cocithin'], ['Pharmasant Laboratories', 'Polyxit'], ['Forty-Two Siam Medicare', 'Lopicare'], ['New Life Pharma', 'Lopat'], ['Advanced Pharmaceutical Manufacturing', 'Brozil'], ['Charoen Bhaesaj Lab', 'Ronox'], ['Laemthong Medical Pharmaceutical', 'Manobrozil']],
   evolocumab: [['Amgen (Thailand)', 'Repatha']],
@@ -1523,6 +1585,163 @@ const DLD_PRICE = {
 };
 // Price level from the cheapest usual regimen: under 200, 200-999, 1,000-4,999, 5,000 THB a month and over.
 const priceLevel = id => DLD_PRICE[id] ? 1 + [200, 1000, 5000].filter(x => DLD_PRICE[id].monthly[0] >= x).length : 0;
+
+// ---- Statin interactions (Follow-up > Drug-Drug Interactions). Checked 22 Dec 2026 against: RCPT 2024 CPG appendix 1
+// (PMC11650434: simvastatin limits; gemfibrozil with statins not recommended); current US labels via openFDA (Zocor 2025,
+// Lipitor 2024, Crestor 2026, Livalo 2026, pravastatin, fluvastatin and lovastatin generics 2026, Mavyret 2025);
+// MHRA Drug Safety Update (fusidic acid). Cells: X contraindicated, A avoid, S stop the statin, M monitor or weigh the
+// risk, - no limit found in these sources, any other text = maximum dose in mg/day.
+const DLD_DDI_STATINS = [['simvastatin', 'Simva'], ['atorvastatin', 'Atorva'], ['rosuvastatin', 'Rosuva'], ['pitavastatin', 'Pitava'], ['pravastatin', 'Prava'], ['fluvastatin', 'Fluva'], ['lovastatin', 'Lova']];
+const DLD_DDI = [
+  ['Gemfibrozil', 'X A A* A A A A', 'Raises statin exposure and can cause myopathy by itself. Thai CPG: not recommended with any statin; use fenofibrate if a fibrate is needed. *Rosuvastatin: if unavoidable, start 5 and do not exceed 10 mg.', 'เพิ่มระดับ statin และทำให้กล้ามเนื้ออักเสบได้เอง แนวทางไทยไม่แนะนำร่วมกับ statin ทุกชนิด หากต้องใช้ fibrate ให้ใช้ fenofibrate *Rosuvastatin: หากเลี่ยงไม่ได้ เริ่ม 5 และไม่เกิน 10 mg'],
+  ['Fenofibrate and other fibrates', 'M M M M M M M', 'Fibrates can cause myopathy by themselves. Weigh the benefit and watch for muscle symptoms.', 'fibrate ทำให้กล้ามเนื้ออักเสบได้เอง ชั่งประโยชน์และติดตามอาการกล้ามเนื้อ'],
+  ['Cyclosporine', 'X A 5 X 20 40* A', 'Blocks statin uptake and breakdown (rosuvastatin exposure 7-fold). *Fluvastatin: 20 mg twice daily at most.', 'ยับยั้งการนำเข้าตับและการกำจัด statin (rosuvastatin สูงขึ้น 7 เท่า) *Fluvastatin: ไม่เกิน 20 mg วันละ 2 ครั้ง'],
+  ['Clarithromycin', 'X 20 - - 40 - X', 'Strong CYP3A4 inhibitor. If it cannot be avoided, stop simvastatin or lovastatin for the course.', 'ยับยั้ง CYP3A4 อย่างแรง หากเลี่ยงไม่ได้ให้หยุด simvastatin หรือ lovastatin ระหว่างรับยา'],
+  ['Erythromycin', 'X M - 1 40 - X', 'CYP3A4 and transporter inhibitor.', 'ยับยั้ง CYP3A4 และตัวขนส่งยา'],
+  ['Itraconazole', 'X 20 - - - - X', 'Strong CYP3A4 inhibitor.', 'ยับยั้ง CYP3A4 อย่างแรง'],
+  ['Ketoconazole, posaconazole, voriconazole', 'X M - - - - X', 'Strong CYP3A4 inhibitors.', 'ยับยั้ง CYP3A4 อย่างแรง'],
+  ['Fluconazole', '- M - - - 40* -', '*Fluvastatin: 20 mg twice daily at most.', '*Fluvastatin: ไม่เกิน 20 mg วันละ 2 ครั้ง'],
+  ['Darunavir + ritonavir', 'X 20 - - - - X', 'HIV protease inhibitor.', 'ยาต้านไวรัส HIV กลุ่ม protease inhibitor'],
+  ['Lopinavir + ritonavir', 'X M 10 - - - X', 'HIV protease inhibitor. Rosuvastatin: start 5 mg.', 'ยาต้านไวรัส HIV กลุ่ม protease inhibitor; rosuvastatin เริ่ม 5 mg'],
+  ['Atazanavir + ritonavir', 'X - 10 - - - X', 'HIV protease inhibitor. Rosuvastatin: start 5 mg.', 'ยาต้านไวรัส HIV กลุ่ม protease inhibitor; rosuvastatin เริ่ม 5 mg'],
+  ['Glecaprevir + pibrentasvir (HCV)', 'A A 10 low half low A', 'From the Mavyret label. Pravastatin: halve the dose. Pitavastatin and fluvastatin: lowest approved dose.', 'จากฉลาก Mavyret; pravastatin ลดขนาดครึ่งหนึ่ง; pitavastatin และ fluvastatin ใช้ขนาดต่ำสุด'],
+  ['Amiodarone', '20 - - - - - 40', 'Raises myopathy risk.', 'เพิ่มความเสี่ยงกล้ามเนื้ออักเสบ'],
+  ['Amlodipine', '20 - - - - - -', 'Raises simvastatin exposure.', 'เพิ่มระดับ simvastatin'],
+  ['Diltiazem, verapamil', '10 - - - - - 20', 'CYP3A4 inhibitors.', 'ยับยั้ง CYP3A4'],
+  ['Dronedarone', '10 - - - - - 20', 'Raises myopathy risk.', 'เพิ่มความเสี่ยงกล้ามเนื้ออักเสบ'],
+  ['Ranolazine', '20 - - - - - M', 'Raises myopathy risk.', 'เพิ่มความเสี่ยงกล้ามเนื้ออักเสบ'],
+  ['Danazol', 'X - - - - - 20', 'Raises myopathy risk.', 'เพิ่มความเสี่ยงกล้ามเนื้ออักเสบ'],
+  ['Rifampicin', '- - - 2 - - -', 'Raises peak pitavastatin level.', 'เพิ่มระดับสูงสุดของ pitavastatin'],
+  ['Fusidic acid (systemic)', 'S S S S S S S', 'Risk of fatal rhabdomyolysis. Stop the statin for the whole course; restart 7 days after the last dose. MHRA: the effect could apply to some or all statins.', 'เสี่ยง rhabdomyolysis ถึงชีวิต หยุด statin ตลอดการรักษา เริ่มใหม่ได้ 7 วันหลังยาเม็ดสุดท้าย MHRA: อาจเกิดได้กับ statin ทุกชนิด'],
+  ['Colchicine', 'M M M M M M M', 'Myopathy and rhabdomyolysis reported.', 'มีรายงานกล้ามเนื้ออักเสบและ rhabdomyolysis'],
+  ['Niacin (1 g/day or more)', 'M M M M M M M', 'Added myopathy risk; greater with simvastatin in Chinese patients (not recommended).', 'เพิ่มความเสี่ยงกล้ามเนื้ออักเสบ; simvastatin ในคนเชื้อสายจีนไม่แนะนำให้ใช้ร่วม'],
+  ['Grapefruit juice', 'A M - - - - M', 'Raises simvastatin, lovastatin and atorvastatin levels (atorvastatin: above 1.2 L/day).', 'เพิ่มระดับ simvastatin, lovastatin และ atorvastatin (atorvastatin: เกินวันละ 1.2 ลิตร)'],
+  ['Warfarin', 'M - M - - M M', 'Check INR before starting and after each change of statin dose.', 'ตรวจ INR ก่อนเริ่มและทุกครั้งที่ปรับขนาด statin']
+];
+
+// ---- Lifestyle modification (LSM Guide). RCPT 2024 CPG, "non-pharmacological treatment" (PMC11650434).
+// Each item: [EN, TH, strength ('++' strongly recommended, '+' recommended), class, level].
+const DLD_LSM = [
+  { id: 'diet', en: 'Diet for everyone', th: 'อาหารสำหรับทุกคน', items: [
+    ['Vegetables, fruit, unrefined grains; protein from fish, seafood, poultry and low-fat dairy (DASH / Mediterranean pattern)', 'ผัก ผลไม้ ธัญพืชไม่ขัดสี โปรตีนจากปลา อาหารทะเล สัตว์ปีก และนมไขมันต่ำ (แนว DASH / Mediterranean)', '++', 'I', 'A'],
+    ['Less red meat, processed meat, sweets and sugar-sweetened drinks', 'ลดเนื้อแดง เนื้อแปรรูป ของหวาน และเครื่องดื่มใส่น้ำตาล', '++', 'I', 'A'],
+    ['Cut calories to lose weight if overweight or obese', 'จำกัดพลังงานเพื่อลดน้ำหนัก หากน้ำหนักเกินหรืออ้วน', '++', 'I', 'A']] },
+  { id: 'ldl', en: 'To lower LDL-C', th: 'เพื่อลด LDL-C', items: [
+    ['Saturated fat below 7% of daily energy (animal fat, lard, palm oil, coconut oil, butter)', 'ไขมันอิ่มตัวน้อยกว่า 7% ของพลังงานต่อวัน (ไขมันสัตว์ น้ำมันหมู น้ำมันปาล์ม น้ำมันมะพร้าว เนย)', '++', 'I', 'A'],
+    ['Replace saturated fat with unsaturated fat (olive, rice bran, soybean oil)', 'แทนด้วยไขมันไม่อิ่มตัว (น้ำมันมะกอก น้ำมันรำข้าว น้ำมันถั่วเหลือง)', '++', 'I', 'A'],
+    ['Avoid trans fat (margarine, shortening and baked goods made with them)', 'เลี่ยงไขมันทรานส์ (มาการีน เนยขาว และเบเกอรีที่ใช้)', '++', 'I', 'A'],
+    ['Eat more dietary fibre', 'เพิ่มใยอาหาร', '++', 'I', 'A'],
+    ['Plant stanol supplement, 2 g a day', 'ผลิตภัณฑ์เสริม plant stanol วันละ 2 g', '+', 'IIa', 'A']] },
+  { id: 'tg', en: 'To lower triglycerides', th: 'เพื่อลดไตรกลีเซอไรด์', items: [
+    ['No alcohol', 'งดเครื่องดื่มแอลกอฮอล์', '++', 'I', 'A'],
+    ['Eat less carbohydrate', 'ลดคาร์โบไฮเดรต', '++', 'I', 'A'],
+    ['Sugar below 10% of daily energy', 'น้ำตาลน้อยกว่า 10% ของพลังงานต่อวัน', '+', 'IIa', 'B'],
+    ['Familial chylomicronaemia: fat below 10-15 g a day, plus 30 g a day of MCT oil', 'Familial chylomicronemia: ไขมันน้อยกว่าวันละ 10-15 g ร่วมกับน้ำมัน MCT วันละ 30 g', '+', 'IIa', 'C']] },
+  { id: 'act', en: 'Exercise and smoking', th: 'การออกกำลังกายและบุหรี่', items: [
+    ['Moderate aerobic exercise 150-300 minutes a week (brisk walking, jogging, swimming, cycling)', 'ออกกำลังกายแบบแอโรบิกระดับปานกลาง สัปดาห์ละ 150-300 นาที (เดินเร็ว วิ่งเหยาะ ว่ายน้ำ ปั่นจักรยาน)', '++', 'IIa', 'A'],
+    ['Stop smoking, or refer to a stop-smoking clinic', 'เลิกบุหรี่ หรือส่งต่อคลินิกเลิกบุหรี่', '++', 'I', 'B']] }
+];
+
+// The other guidelines, items as [EN, TH, badge]. ESC/EAS 2019 Table 7 (targets) and Table 8 (effect size + evidence
+// level) with the 2025 focused update on supplements; ACC/AHA 2026 section 4.1 (class of recommendation · level).
+const DLD_LSM_ESC = [
+  { id: 'ldl', en: 'Effect on total and LDL cholesterol', th: 'ผลต่อคอเลสเตอรอลรวมและ LDL', items: [
+    ['Avoid dietary trans fats', 'เลี่ยงไขมันทรานส์', '++ A'],
+    ['Reduce saturated fat', 'ลดไขมันอิ่มตัว', '++ A'],
+    ['Increase dietary fibre', 'เพิ่มใยอาหาร', '++ A'],
+    ['Foods enriched with phytosterols', 'อาหารเสริม phytosterol', '++ A'],
+    ['Red yeast rice (see the 2025 note on supplements)', 'ข้าวยีสต์แดง (ดูข้อความเรื่องอาหารเสริม ปี 2025)', '++ A'],
+    ['Reduce excess body weight', 'ลดน้ำหนักส่วนเกิน', '++ A'],
+    ['Reduce dietary cholesterol', 'ลดคอเลสเตอรอลในอาหาร', '+ B'],
+    ['More habitual physical activity', 'ออกกำลังกายสม่ำเสมอมากขึ้น', '+ B']] },
+  { id: 'tg', en: 'Effect on triglycerides', th: 'ผลต่อไตรกลีเซอไรด์', items: [
+    ['Reduce alcohol', 'ลดแอลกอฮอล์', '+++ A'],
+    ['More habitual physical activity', 'ออกกำลังกายสม่ำเสมอมากขึ้น', '++ A'],
+    ['Reduce total carbohydrate', 'ลดคาร์โบไฮเดรตรวม', '++ A'],
+    ['Omega-3 supplements', 'ผลิตภัณฑ์เสริม omega-3', '++ A'],
+    ['Reduce mono- and disaccharides (sugars)', 'ลดน้ำตาลโมเลกุลเดี่ยวและคู่', '++ B'],
+    ['Reduce excess body weight', 'ลดน้ำหนักส่วนเกิน', '+ A'],
+    ['Replace saturated with mono- or polyunsaturated fat', 'แทนไขมันอิ่มตัวด้วยไขมันไม่อิ่มตัว', '+ B']] },
+  { id: 'hdl', en: 'Effect on raising HDL cholesterol', th: 'ผลต่อการเพิ่ม HDL', items: [
+    ['More habitual physical activity', 'ออกกำลังกายสม่ำเสมอมากขึ้น', '+++ A'],
+    ['Avoid dietary trans fats', 'เลี่ยงไขมันทรานส์', '++ A'],
+    ['Reduce excess body weight', 'ลดน้ำหนักส่วนเกิน', '++ A'],
+    ['Replace carbohydrate with unsaturated fat', 'แทนคาร์โบไฮเดรตด้วยไขมันไม่อิ่มตัว', '++ A'],
+    ['Those who drink may continue in moderation', 'ผู้ที่ดื่มอยู่แล้วดื่มได้ในปริมาณพอประมาณ', '++ B'],
+    ['Stop smoking', 'เลิกบุหรี่', '+ B']] },
+  { id: 'act', en: 'Targets for prevention', th: 'เป้าหมายในการป้องกันโรค', items: [
+    ['No tobacco in any form', 'ไม่สัมผัสยาสูบทุกรูปแบบ', ''],
+    ['Moderately vigorous activity 3.5-7 hours a week, or 30-60 minutes most days', 'ออกกำลังกายค่อนข้างหนัก สัปดาห์ละ 3.5-7 ชั่วโมง หรือวันละ 30-60 นาทีเกือบทุกวัน', ''],
+    ['BMI 20-25; waist under 94 cm (men) and 80 cm (women)', 'BMI 20-25; รอบเอวน้อยกว่า 94 cm (ชาย) และ 80 cm (หญิง)', '']] },
+  { id: 'supp', en: 'Supplements (2025 update)', th: 'อาหารเสริม (ปรับปรุงปี 2025)', items: [
+    ['Do not use supplements or vitamins without documented safety and significant LDL-C lowering to reduce ASCVD risk', 'ไม่แนะนำอาหารเสริมหรือวิตามินที่ไม่มีข้อมูลความปลอดภัยและไม่ลด LDL-C อย่างมีนัยสำคัญ เพื่อลดความเสี่ยง ASCVD', 'III·B']] }
+];
+
+const DLD_LSM_ACC = [
+  { id: 'diet', en: 'For everyone', th: 'สำหรับทุกคน', items: [
+    ['Lifelong healthy eating, regular activity, healthy weight, healthy sleep, stress management and no tobacco (children and healthy adults)', 'กินอาหารดี ออกกำลังกายสม่ำเสมอ คุมน้ำหนัก นอนให้ดี จัดการความเครียด และไม่ใช้ยาสูบตลอดชีวิต (เด็กและผู้ใหญ่สุขภาพดี)', '1·A']] },
+  { id: 'ldl', en: 'To lower LDL-C', th: 'เพื่อลด LDL-C', items: [
+    ['Fruit, vegetables, nuts, legumes, whole grains and fibre; replace saturated and trans fats with mono- and polyunsaturated fats', 'ผัก ผลไม้ ถั่ว ธัญพืชไม่ขัดสี และใยอาหาร แทนไขมันอิ่มตัวและไขมันทรานส์ด้วยไขมันไม่อิ่มตัว', '1·B-R']] },
+  { id: 'tg', en: 'Triglycerides', th: 'ไตรกลีเซอไรด์', items: [
+    ['TG 150-499: little added sugar, refined carbohydrate and saturated fat; minimal alcohol', 'TG 150-499: ลดน้ำตาลเติม แป้งขัดสี และไขมันอิ่มตัว ดื่มแอลกอฮอล์ให้น้อยที่สุด', '1·A'],
+    ['TG 500-999: as above, no alcohol, and an individual limit on total fat', 'TG 500-999: เหมือนข้างต้น งดแอลกอฮอล์ และจำกัดไขมันรวมรายบุคคล', '1·B-NR'],
+    ['TG 1,000 or more: very low total fat and refined carbohydrate; no alcohol or added sugar', 'TG ตั้งแต่ 1,000: ไขมันรวมและแป้งขัดสีต่ำมาก งดแอลกอฮอล์และน้ำตาลเติม', '1·B-NR'],
+    ['TG 150 or more (175 non-fasting): 5-10% weight loss, 150 minutes a week of activity and resistance exercise on 2 days', 'TG ตั้งแต่ 150 (ไม่งดอาหาร 175): ลดน้ำหนัก 5-10% ออกกำลังกายสัปดาห์ละ 150 นาที และฝึกแรงต้าน 2 วัน', '1·B-NR']] },
+  { id: 'act', en: 'Weight and exercise', th: 'น้ำหนักและการออกกำลังกาย', items: [
+    ['Overweight or obese: counselling and treatment to lose weight and keep it off', 'น้ำหนักเกินหรืออ้วน: ให้คำปรึกษาและรักษาเพื่อลดและคงน้ำหนัก', '1·B-NR'],
+    ['150 minutes a week of moderate-to-vigorous aerobic exercise plus resistance exercise on 2 days', 'แอโรบิกระดับปานกลางถึงหนักสัปดาห์ละ 150 นาที ร่วมกับฝึกแรงต้าน 2 วัน', '1·B-R']] },
+  { id: 'supp', en: 'Supplements', th: 'อาหารเสริม', items: [
+    ['Dietary supplements are not recommended to lower LDL-C or triglycerides', 'ไม่แนะนำอาหารเสริมเพื่อลด LDL-C หรือไตรกลีเซอไรด์', '3: No benefit·B-R']] }
+];
+
+// Side by side, from the same sections as the three tabs: [topic EN, topic TH, Thai, ESC/EAS, ACC/AHA];
+// a cell is [EN, TH, badge] or null when those sections say nothing.
+const DLD_LSM_COMPARE = [
+  ['Eating pattern', 'รูปแบบอาหาร',
+    ['Vegetables, fruit, unrefined grains; fish, poultry, low-fat dairy (DASH / Mediterranean)', 'ผัก ผลไม้ ธัญพืชไม่ขัดสี ปลา สัตว์ปีก นมไขมันต่ำ (DASH / Mediterranean)', '++ I·A'],
+    ['Low in saturated fat; wholegrains, vegetables, fruit, fish', 'ไขมันอิ่มตัวต่ำ เน้นธัญพืชเต็มเมล็ด ผัก ผลไม้ ปลา', ''],
+    ['Fruit, vegetables, nuts, legumes, whole grains, fibre', 'ผัก ผลไม้ ถั่ว ธัญพืชเต็มเมล็ด ใยอาหาร', '1·B-R']],
+  ['Saturated fat', 'ไขมันอิ่มตัว',
+    ['Below 7% of energy; replace with unsaturated fat', 'น้อยกว่า 7% ของพลังงาน แทนด้วยไขมันไม่อิ่มตัว', '++ I·A'],
+    ['Reduce (LDL-C)', 'ลด (LDL-C)', '++ A'],
+    ['Replace with mono- and polyunsaturated fat', 'แทนด้วยไขมันไม่อิ่มตัว', '1·B-R']],
+  ['Trans fat', 'ไขมันทรานส์',
+    ['Avoid', 'เลี่ยง', '++ I·A'], ['Avoid (LDL-C)', 'เลี่ยง (LDL-C)', '++ A'], ['Replace with unsaturated fat', 'แทนด้วยไขมันไม่อิ่มตัว', '1·B-R']],
+  ['Fibre', 'ใยอาหาร',
+    ['Eat more', 'เพิ่ม', '++ I·A'], ['Eat more (LDL-C)', 'เพิ่ม (LDL-C)', '++ A'], ['Emphasise', 'เน้น', '1·B-R']],
+  ['Plant sterols / stanols', 'Plant sterol / stanol',
+    ['Stanols 2 g a day', 'Stanol วันละ 2 g', '+ IIa·A'],
+    ['Phytosterol foods lower LDL-C; 2025: about 10% at up to 2 g a day, no outcome data', 'อาหารเสริม phytosterol ลด LDL-C; ปี 2025: ลดราว 10% ที่ไม่เกินวันละ 2 g ยังไม่มีข้อมูลผลลัพธ์ทางคลินิก', '++ A'],
+    ['Falls under supplements: not recommended', 'นับเป็นอาหารเสริม: ไม่แนะนำ', '3·B-R']],
+  ['Other supplements', 'อาหารเสริมอื่น',
+    null,
+    ['Not without documented safety and LDL-C lowering (red yeast rice: lowers LDL-C, no proven outcome benefit)', 'ไม่แนะนำหากไม่มีข้อมูลความปลอดภัยและการลด LDL-C (ข้าวยีสต์แดง: ลด LDL-C แต่ไม่พิสูจน์ผลลัพธ์ทางคลินิก)', 'III·B'],
+    ['Not recommended for LDL-C or TG', 'ไม่แนะนำเพื่อลด LDL-C หรือ TG', '3·B-R']],
+  ['Alcohol', 'แอลกอฮอล์',
+    ['None (for TG)', 'งด (เพื่อลด TG)', '++ I·A'],
+    ['Reduce (TG). Those who drink may continue in moderation (HDL-C)', 'ลด (TG) ผู้ที่ดื่มอยู่แล้วดื่มได้พอประมาณ (HDL-C)', '+++ A / ++ B'],
+    ['Minimal at TG 150-499; none at 500 or more', 'TG 150-499 ดื่มน้อยที่สุด; ตั้งแต่ 500 งด', '1']],
+  ['Carbohydrate and sugar', 'คาร์โบไฮเดรตและน้ำตาล',
+    ['Less carbohydrate (++ I·A); sugar below 10% of energy', 'ลดคาร์โบไฮเดรต (++ I·A); น้ำตาลน้อยกว่า 10% ของพลังงาน', '+ IIa·B'],
+    ['Less carbohydrate (++ A) and sugars (TG)', 'ลดคาร์โบไฮเดรต (++ A) และน้ำตาล (TG)', '++ B'],
+    ['Little added sugar and refined carbohydrate (TG)', 'ลดน้ำตาลเติมและแป้งขัดสี (TG)', '1·A']],
+  ['Exercise', 'การออกกำลังกาย',
+    ['Aerobic 150-300 minutes a week', 'แอโรบิกสัปดาห์ละ 150-300 นาที', '++ IIa·A'],
+    ['3.5-7 hours a week, or 30-60 minutes most days', 'สัปดาห์ละ 3.5-7 ชั่วโมง หรือวันละ 30-60 นาทีเกือบทุกวัน', ''],
+    ['150 minutes a week plus resistance exercise on 2 days', 'สัปดาห์ละ 150 นาที และฝึกแรงต้าน 2 วัน', '1·B-R']],
+  ['Body weight', 'น้ำหนักตัว',
+    ['Cut calories if overweight or obese', 'จำกัดพลังงานหากน้ำหนักเกินหรืออ้วน', '++ I·A'],
+    ['BMI 20-25; waist under 94 cm (men), 80 cm (women)', 'BMI 20-25; รอบเอวน้อยกว่า 94 cm (ชาย) 80 cm (หญิง)', ''],
+    ['Counsel and treat if overweight; 5-10% loss for high TG', 'ให้คำปรึกษาและรักษาหากน้ำหนักเกิน; TG สูงลด 5-10%', '1·B-NR']],
+  ['Smoking', 'บุหรี่',
+    ['Stop, or refer to a clinic', 'เลิก หรือส่งต่อคลินิก', '++ I·B'], ['No tobacco in any form', 'ไม่สัมผัสยาสูบทุกรูปแบบ', ''], ['Avoid tobacco, lifelong', 'ไม่ใช้ยาสูบตลอดชีวิต', '1·A']],
+  ['Very high TG / FCS', 'TG สูงมาก / FCS',
+    ['FCS: fat below 10-15 g a day plus MCT oil 30 g', 'FCS: ไขมันน้อยกว่าวันละ 10-15 g ร่วมกับน้ำมัน MCT 30 g', '+ IIa·C'],
+    null,
+    ['TG 1,000 or more: very low fat and refined carbohydrate; no alcohol or added sugar', 'TG ตั้งแต่ 1,000: ไขมันและแป้งขัดสีต่ำมาก งดแอลกอฮอล์และน้ำตาลเติม', '1·B-NR']],
+  ['Sleep and stress', 'การนอนและความเครียด',
+    null, null, ['Healthy sleep and stress management', 'นอนให้ดีและจัดการความเครียด', '1·A']]
+];
 
 // ---- Treatment Wizard logic (Thai CPG 2567: recommendations p.23-28, appendix 1, table 2.3, flowcharts 1-5) ----
 // Daily statin doses in mg by intensity (table 1.1).
@@ -2161,6 +2380,13 @@ const DLD_HOLDERS = {
     "uk": "Viatris Products Limited",
     "jp": "Viatris (ヴィアトリス製薬, Tricor); ASKA (あすか製薬, Lipidil)"
   },
+  "pemafibrate": {
+    "th": {
+      "th": "Kowa (Thailand)",
+      "en": "Kowa (Thailand)"
+    },
+    "jp": "Kowa (興和)"
+  },
   "gemfibrozil": {
     "th": {
       "th": "บริษัท โอลิค (ประเทศไทย) จำกัด; บริษัท ไฟเซอร์ (ประเทศไทย) จำกัด",
@@ -2384,6 +2610,13 @@ const DLD_REG_STATUS = {
     eu: { s: 'current', p: ['Lipanthyl', 'Secalip'], fda: 'EMA Authorized', date: '1990' },
     jp: { s: 'current', p: ['Tricor (トライコア錠)', 'Lipidil (リピディル錠)'], fda: 'PMDA Approved', date: '2011' }
   },
+  pemafibrate: {
+    th: { s: 'current', p: ['Parmodia'], fda: 'ขึ้นทะเบียนแล้ว (อย. Parmodia 0.1 mg 1C 15105/65)', date: '2022' },
+    us: { s: 'never', p: [], fda: 'ยังไม่ได้รับอนุมัติ (Breakthrough Therapy สำหรับ PBC ปี 2026 ไม่ใช่การอนุมัติ)', date: 'None' },
+    uk: { s: 'never', p: [], fda: 'ไม่พบการขึ้นทะเบียนในสหราชอาณาจักร', date: 'None' },
+    eu: { s: 'never', p: [], fda: 'ไม่พบการขึ้นทะเบียนในสหภาพยุโรป', date: 'None' },
+    jp: { s: 'current', p: ['Parmodia (パルモディア)'], fda: 'PMDA Approved', date: '2017' }
+  },
   gemfibrozil: {
     th: { s: 'current', p: ['Lopid', 'Gemfibrozil GPO'], fda: 'ขึ้นทะเบียนแล้ว (อย. Lopid 1A 420/40, 421/40; Lopid O.D. 1C 308/51)', date: '1986' },
     us: { s: 'current', p: ['Lopid'], fda: 'FDA Approved (NDA 018422)', date: 'Dec 1981' },
@@ -2514,6 +2747,32 @@ const DLD_REG_STATUS = {
 
 // English translations for Thai-only clinical strings (whole-string lookup used by the format* helpers in EN mode)
 const DLD_EN_TR = {
+  "0.1 mg วันละ 2 ครั้ง (สูงสุด 0.2 mg วันละ 2 ครั้ง)": "0.1 mg twice daily (maximum 0.2 mg twice daily)",
+  "ยานอกบัญชียาหลักแห่งชาติ": "Not on the Thai National List of Essential Medicines",
+  "0.1 - 0.2 mg วันละ 2 ครั้ง": "0.1 - 0.2 mg twice daily",
+  "เช้าและเย็น พร้อมหรือไม่พร้อมอาหารก็ได้": "Morning and evening, with or without food",
+  "อาจเพิ่ม LDL-C และ ApoB (PROMINENT: ApoB +4.8%)": "May raise LDL-C and ApoB (PROMINENT: ApoB +4.8%)",
+  "ลด 26% เทียบยาหลอก (PROMINENT); ลด 47% - 52% จากค่าเริ่มต้นใน 12 สัปดาห์ (การศึกษาในญี่ปุ่น)": "Reduces 26% vs placebo (PROMINENT); 47% - 52% from baseline at 12 weeks (Japanese trial)",
+  "เพิ่ม (ฉลากยาไม่ระบุร้อยละ)": "Increases (no percentage given in the label)",
+  "ฉลากฉบับไทย: ห้ามใช้เมื่อ eGFR < 30 mL/min/1.73 m²; ฉลากสิงคโปร์ (2022): ใช้ด้วยความระวังเมื่อ eGFR < 30 ลดขนาดหรือเว้นช่วงให้ห่างขึ้น ไม่เกิน 0.2 mg/วัน": "Thai label: contraindicated at eGFR < 30 mL/min/1.73 m²; Singapore label (2022): caution at eGFR < 30, lower dose or longer interval, no more than 0.2 mg/day",
+  "ห้ามใช้ใน Child-Pugh B หรือ C และทางเดินน้ำดีอุดตัน; Child-Pugh A ใช้ด้วยความระวังและพิจารณาลดขนาด": "Contraindicated in Child-Pugh B or C and biliary obstruction; use with caution in Child-Pugh A and consider a lower dose",
+  "⚠️ ห้ามใช้ร่วมกับ Cyclosporine หรือ Rifampicin (ระดับ Pemafibrate สูงขึ้น)": "⚠️ Contraindicated with cyclosporine or rifampicin (raises pemafibrate levels)",
+  "Statin: ใช้ด้วยความระวัง หยุด Pemafibrate หากสงสัยพิษต่อกล้ามเนื้อ": "Statins: use with caution; stop pemafibrate if muscle toxicity is suspected",
+  "Clopidogrel, Clarithromycin, ยาต้าน HIV กลุ่ม protease inhibitor, Fluconazole: ระดับ Pemafibrate สูงขึ้น พิจารณาลดขนาด": "Clopidogrel, clarithromycin, HIV protease inhibitors, fluconazole: raise pemafibrate levels; consider a lower dose",
+  "Cholestyramine / Colestimide: รับประทานห่างกันให้นานที่สุด": "Cholestyramine / colestimide: take as far apart as possible",
+  "ยาเหนี่ยวนำ CYP3A ฤทธิ์แรง (Carbamazepine, Phenobarbital, Phenytoin, St John’s wort): อาจลดฤทธิ์ยา": "Strong CYP3A inducers (carbamazepine, phenobarbital, phenytoin, St John’s wort): may reduce efficacy",
+  "นิ่วในถุงน้ำดี (1.4%)": "Cholelithiasis (1.4%)",
+  "เบาหวาน (1.4%)": "Diabetes mellitus (1.4%)",
+  "CK สูง (0.8%)": "Raised CK (0.8%)",
+  "Rhabdomyolysis (มีรายงานกับยาลดไขมันกลุ่มอื่น)": "Rhabdomyolysis (reported with other lipid-lowering drugs)",
+  "PROMINENT: เหตุการณ์ไม่พึงประสงค์ทางไตและลิ่มเลือดอุดตันหลอดเลือดดำพบมากกว่ายาหลอก": "PROMINENT: more renal adverse events and venous thromboembolism than placebo",
+  "ระดับไขมัน: ตรวจเป็นระยะ หากตอบสนองไม่พอให้พิจารณาวิธีอื่น": "Lipids: check periodically; if the response is inadequate, consider other treatment",
+  "LFT และการทำงานของไต: ตรวจเป็นระยะ; CK เมื่อมีอาการทางกล้ามเนื้อ": "LFTs and renal function: check periodically; CK if muscle symptoms",
+  "ห้ามใช้ในสตรีมีครรภ์หรืออาจตั้งครรภ์; หลีกเลี่ยงในหญิงให้นมบุตร": "Contraindicated in pregnancy or possible pregnancy; avoid while breast-feeding",
+  "ขึ้นทะเบียนแล้ว (อย. Parmodia 0.1 mg 1C 15105/65)": "Registered (Thai FDA, Parmodia 0.1 mg 1C 15105/65)",
+  "ยังไม่ได้รับอนุมัติ (Breakthrough Therapy สำหรับ PBC ปี 2026 ไม่ใช่การอนุมัติ)": "Not approved (2026 Breakthrough Therapy designation for PBC is not an approval)",
+  "ไม่พบการขึ้นทะเบียนในสหราชอาณาจักร": "No UK authorisation found",
+  "ไม่พบการขึ้นทะเบียนในสหภาพยุโรป": "No EU authorisation found",
  "ขึ้นทะเบียนแล้ว (อย. Praluent 1C 15001/62, 15002/62, 44/60) ได้รับอนุมัติตั้งแต่ 18 พ.ค. 2564; ปลด SMP = พ้นการติดตามความปลอดภัย": "Registered (Thai FDA Praluent 1C 15001/62, 15002/62, 44/60). This drug has been approved since 18 May 2021 (B.E. 2564); released from safety monitoring (SMP)",
  "Fusidic acid ชนิดให้ทางระบบ: ห้ามใช้ร่วมกับ Statin และเว้น 7 วันหลังหยุด Fusidic acid (เสี่ยง Rhabdomyolysis)": "Systemic fusidic acid: do not give with a statin, and wait 7 days after stopping it (rhabdomyolysis risk)",
  "Cyclosporine: ไม่แนะนำให้ใช้ร่วมกัน (ฉลาก US; MIMS ระบุเป็นข้อห้ามใช้)": "Cyclosporine: combination not recommended (US label; MIMS lists it as contraindicated)",
@@ -3027,6 +3286,12 @@ const RCPT_RECS = [
 
 // Where the reference data was last checked (shown in the drug detail "Sources" box)
 const DLD_SOURCES = [
+ {
+  "id": "pema",
+  "th": "ฉลากยา Parmodia (Kowa SmPC สิงคโปร์ ฉบับ 18 พ.ย. 2022) และการศึกษา PROMINENT (N Engl J Med 2022;387:1923)",
+  "en": "Parmodia label (Kowa SmPC, Singapore, revised 18 Nov 2022) and PROMINENT (N Engl J Med 2022;387:1923)",
+  "date": "2026-12-22"
+ },
  {
   "id": "rcpt",
   "th": "แนวทางเวชปฏิบัติ RCPT 2024 (Asian Biomedicine): เป้าหมาย LDL-C, ความแรง Statin (ตาราง A1.1), ยาเสริม, TG, กลุ่มพิเศษ",
@@ -4086,6 +4351,9 @@ const DLD_CHANGELOG = [
       'ตัวจำลอง LDL: สองคอลัมน์บนคอมพิวเตอร์ แถบแสดง LDL เทียบเป้า และช่องกรอกอยู่แถวเดียว',
       'ตัวจำลอง LDL: บอกชัดว่ายาใดไม่ถูกนับ (Statin ครั้งละหนึ่ง) และไฮไลต์แถวที่ตรงในตาราง',
       'ตัวจำลอง LDL: เมื่อไม่มีตัวเลขของสูตรที่เลือก จะแสดงสูตรใกล้เคียงที่มีผลการศึกษา',
+      'เพิ่มยา Pemafibrate (Parmodia)',
+      'เพิ่มคู่มือปรับพฤติกรรม (LSM) แยกแท็บตามแนวทางไทย 2567, ESC/EAS 2019/2025 และ ACC/AHA 2026 พร้อมตารางเปรียบเทียบ',
+      'ตารางยาตีกันของ statin แบบค้นหาได้ ตรวจกับแนวทางไทยและฉลากยาทางการ',
       'เพิ่มระดับราคา (฿) จากราคากลางยา กระทรวงสาธารณสุข (25 ส.ค. 2568) พร้อมการเรียงตามราคา',
       'แผงตัวกรองเปิดและปิดแบบเคลื่อนไหวลื่นไหล',
       'แผงตัวกรองแบ่งเป็นแถว ยา / ทะเบียน / ทางคลินิก และแสดงเครื่องหมายถูกเฉพาะปุ่มที่เปิด',
@@ -4134,6 +4402,9 @@ const DLD_CHANGELOG = [
       'Drugs can be added or removed inside the LDL simulator',
       'LDL simulator: ESC/EAS 2025 average reductions (Figure 2), shown separately from trial figures',
       'LDL simulator: a table view of regimens and their LDL-C reduction, with the same drug picker',
+      'Added pemafibrate (Parmodia)',
+      'New Lifestyle (LSM) Guide with tabs for the Thai CPG 2024, ESC/EAS 2019/2025 and ACC/AHA 2026, and a side-by-side view',
+      'Searchable statin interaction table, checked against the Thai CPG and official drug labels',
       'Cost level ($) from the Thai national reference price (25 Aug 2025), with sorting by cost',
       'The filter panel opens and closes with a smooth animation',
       'Filter panel grouped into Drug, Availability and Clinical rows; ticks show only on switched-on buttons',

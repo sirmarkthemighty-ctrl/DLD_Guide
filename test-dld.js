@@ -29,14 +29,14 @@ const helpers = ['trEn', 'nlemLetter', 'formatDose', 'formatLdlEffect', 'formatT
 const ctx = {};
 vm.createContext(ctx);
 vm.runInContext(dataSrc + '\n' + helpers.map(fnSource).join('\n') + `
-this.T = { DLD_PRICE, priceLevel, DLD_TH_ALL_HOLDERS, DLD_TH_GENERIC, DLD_RHABDO, CPG_RENAL_MAX, WIZARD_CAPS, wizardPlan, wizardNeed, wizardIntensity, wizardDoses, DLD_DRUGS, DLD_REG_STATUS, RISK_CATEGORIES, DLD_EN_TR, RCPT_RECS, DLD_SOURCES, GUIDELINES, COMPARE_TOPICS, COMPARE_TABLE, calculatePrevent, preventBand, calculateScore2, score2Band, simFromDrugs, ldlNearby, ESC_AVERAGE, escAverage, simGroups, LDL_AGENTS, LDL_COMBOS, LDL_MIN_REDUCTION, ldlFigure, simulateLdl, DLD_CHANGELOG, FOLLOWUP_GUIDE, FOLLOWUP_GUIDE_EN,
+this.T = { DLD_LSM_COMPARE, DLD_LSM_ESC, DLD_LSM_ACC, DLD_DDI, DLD_DDI_STATINS, DLD_LSM, DLD_PRICE, priceLevel, DLD_TH_ALL_HOLDERS, DLD_TH_GENERIC, DLD_RHABDO, CPG_RENAL_MAX, WIZARD_CAPS, wizardPlan, wizardNeed, wizardIntensity, wizardDoses, DLD_DRUGS, DLD_REG_STATUS, RISK_CATEGORIES, DLD_EN_TR, RCPT_RECS, DLD_SOURCES, GUIDELINES, COMPARE_TOPICS, COMPARE_TABLE, calculatePrevent, preventBand, calculateScore2, score2Band, simFromDrugs, ldlNearby, ESC_AVERAGE, escAverage, simGroups, LDL_AGENTS, LDL_COMBOS, LDL_MIN_REDUCTION, ldlFigure, simulateLdl, DLD_CHANGELOG, FOLLOWUP_GUIDE, FOLLOWUP_GUIDE_EN,
   calculateThaiCvRisk, formatDose, formatLdlEffect, formatTiming, formatRenalDosing, formatNlemFull, formatNlemNote,
   formatNonStatinRole, formatPearls, formatPregnancy, formatInteraction, formatMonitoring, trEn };`, ctx);
 const T = ctx.T;
 const drug = id => T.DLD_DRUGS.find(d => d.id === id);
 
 // ---- 1. data shape ----
-check('28 drugs', T.DLD_DRUGS.length === 28, String(T.DLD_DRUGS.length));
+check('29 drugs', T.DLD_DRUGS.length === 29, String(T.DLD_DRUGS.length));
 const ids = T.DLD_DRUGS.map(d => d.id);
 check('unique drug ids', new Set(ids).size === ids.length);
 const REQUIRED = ['id', 'name', 'brandNames', 'classId', 'intensity', 'nlem', 'nlemFull', 'nlemNote', 'doseRange', 'ldlEffect',
@@ -47,6 +47,7 @@ for (const d of T.DLD_DRUGS) {
   const reg = T.DLD_REG_STATUS[d.id];
   check(`${d.id} has Thai reg entry`, reg && reg.th && ['current', 'past', 'never'].includes(reg.th.s));
 }
+check('pemafibrate: contraindications and English text', /Cyclosporine/.test(drug('pemafibrate').drugInteractions[0]) && drug('pemafibrate').renalSafety === 'danger');
 check('6 risk tiers', Object.keys(T.RISK_CATEGORIES).join() === 'ascvd,acs,high,ldl190,moderate,low', Object.keys(T.RISK_CATEGORIES).join());
 
 // ---- 2. clinical facts that were corrected (guard against regressions) ----
@@ -108,6 +109,12 @@ check('every current TH drug has a holder list', T.DLD_DRUGS.every(d => T.DLD_RE
 
 check('prices: known drugs, ordered positive ranges', Object.entries(T.DLD_PRICE).every(([id, p]) => drug(id) && p.monthly[0] > 0 && p.monthly[1] >= p.monthly[0]));
 check('price levels', T.priceLevel('simvastatin') === 1 && T.priceLevel('pitavastatin') === 2 && T.priceLevel('omega3_ee') === 3 && T.priceLevel('inclisiran') === 4 && T.priceLevel('rosuva_eze') === 0);
+
+check('interaction rows: one known code per statin, both languages', T.DLD_DDI.every(r => r[1].split(' ').length === T.DLD_DDI_STATINS.length && r[1].split(' ').every(c => /^([XASM-]\*?|\d+\*?|low|half)$/.test(c)) && r[2] && r[3]));
+check('simvastatin limits match the Thai CPG', [['Amiodarone', '20'], ['Amlodipine', '20'], ['Ranolazine', '20'], ['Diltiazem, verapamil', '10'], ['Cyclosporine', 'X'], ['Gemfibrozil', 'X'], ['Clarithromycin', 'X'], ['Danazol', 'X']].every(([n, v]) => T.DLD_DDI.find(r => r[0] === n)[1].split(' ')[0] === v));
+check('ESC and ACC lifestyle items: both languages', [...T.DLD_LSM_ESC, ...T.DLD_LSM_ACC].every(g => g.items.length && g.items.every(i => i.length === 3 && i[0] && i[1])));
+check('lifestyle comparison: three guideline cells per topic', T.DLD_LSM_COMPARE.every(r => r.length === 5 && r.slice(2).some(Boolean) && r.slice(2).every(c => c === null || (c.length === 3 && c[0] && c[1]))));
+check('lifestyle items are graded', T.DLD_LSM.every(g => g.items.length && g.items.every(i => i[0] && i[1] && /^\+\+?$/.test(i[2]) && /^(I|IIa|IIb)$/.test(i[3]) && /^[ABC]$/.test(i[4]))));
 
 check('rhabdo rates belong to drugs and have both languages', Object.entries(T.DLD_RHABDO).every(([id, r]) => drug(id) && /%/.test(r.v) && r.th && r.en));
 
