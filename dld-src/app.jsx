@@ -2241,7 +2241,6 @@ function formatInteraction(str, lang = 'th') {
   if (lang !== 'en') return str;
   if (DLD_EN_TR[str]) return DLD_EN_TR[str];
   return String(str)
-    .replace(/ห้ามใช้ร่วมกับ Gemfibrozil \(เสี่ยง Rhabdomyolysis สูงมาก\)/g, 'Strictly contraindicated with Gemfibrozil (high rhabdomyolysis risk)')
     .replace(/ห้ามใช้ร่วมกับ/g, 'Contraindicated with')
     .replace(/เสี่ยง Rhabdomyolysis สูงมาก/g, 'severe rhabdomyolysis risk')
     .replace(/ระวังและจำกัดขนาดยาเมื่อใช้ร่วมกับ/g, 'Caution and dose restriction with')
@@ -5090,7 +5089,7 @@ function InteractionTable({ isEn }) {
           : 'ห้าม = ข้อห้ามใช้ · หยุด = หยุด statin ชั่วคราว · ระวัง = ชั่งความเสี่ยงและติดตาม · — = ไม่พบข้อจำกัดในแหล่งอ้างอิงนี้ ไม่ได้แปลว่าปลอดภัย และรายการไม่ครบทุกตัว'}
       </p>
       <p className="text-[10px] text-slate-400 dark:text-slate-500 leading-relaxed">
-        {isEn ? 'Sources (checked 22 Dec 2026): ' : 'แหล่งอ้างอิง (ตรวจ 22 ธ.ค. 2569): '}
+        {isEn ? 'Sources (checked 22-23 Dec 2026): ' : 'แหล่งอ้างอิง (ตรวจ 22-23 ธ.ค. 2569): '}
         <a className="underline" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11650434/" target="_blank" rel="noreferrer">RCPT CPG 2024</a>{' · '}
         <a className="underline" href="https://open.fda.gov/apis/drug/label/" target="_blank" rel="noreferrer">US FDA labels</a>{' · '}
         <a className="underline" href="https://www.gov.uk/drug-safety-update/systemic-fusidic-acid-and-interaction-with-statins" target="_blank" rel="noreferrer">MHRA (fusidic acid)</a>
