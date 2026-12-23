@@ -112,6 +112,19 @@ check('price levels', T.priceLevel('simvastatin') === 1 && T.priceLevel('pitavas
 
 check('interaction rows: one known code per statin, both languages', T.DLD_DDI.every(r => r[1].split(' ').length === T.DLD_DDI_STATINS.length && r[1].split(' ').every(c => /^([XASM-]\*?|\d+\*?|low|half)$/.test(c)) && r[2] && r[3]));
 check('simvastatin limits match the Thai CPG', [['Amiodarone', '20'], ['Amlodipine', '20'], ['Ranolazine', '20'], ['Diltiazem, verapamil', '10'], ['Cyclosporine', 'X'], ['Gemfibrozil', 'X'], ['Clarithromycin', 'X'], ['Danazol', 'X']].every(([n, v]) => T.DLD_DDI.find(r => r[0] === n)[1].split(' ')[0] === v));
+// every limit in the interaction table must also be named on that statin's page (and its ezetimibe combination)
+const HIV_PI = /ritonavir$/i;
+const DDI_ON_PAGE = { 'Fenofibrate and other fibrates': ['fibrate'], 'Rifampicin': ['rifamp'], 'Fusidic acid (systemic)': ['fusidic'], 'Niacin (1 g/day or more)': ['niacin'], 'Glecaprevir + pibrentasvir (HCV)': ['glecaprevir'] };
+T.DLD_DDI_STATINS.forEach(([id], i) => [id, { simvastatin: 'simva_eze', atorvastatin: 'atorva_eze', rosuvastatin: 'rosuva_eze' }[id]].filter(Boolean).forEach(page => {
+  const text = drug(page).drugInteractions.join(' ').toLowerCase();
+  for (const [name, cells] of T.DLD_DDI) {
+    if (cells.split(' ')[i] === '-') continue;
+    const words = DDI_ON_PAGE[name] || name.toLowerCase().split(/, | \+ /);
+    const ok = words.every(w => text.includes(w)) || (HIV_PI.test(name) && /hiv (pis|protease)/.test(text));
+    check(`${page} page names ${name}`, ok);
+  }
+}));
+check('interaction doses match the labels', /Diltiazem, Verapamil, Danazol, Dronedarone: ไม่เกิน Lovastatin 20 mg/.test(drug('lovastatin').drugInteractions.join()) && /^ห้ามใช้ร่วมกับ:.*Cyclosporine/.test(drug('simva_eze').drugInteractions[0]));
 check('ESC and ACC lifestyle items: both languages', [...T.DLD_LSM_ESC, ...T.DLD_LSM_ACC].every(g => g.items.length && g.items.every(i => i.length === 3 && i[0] && i[1])));
 check('lifestyle comparison: three guideline cells per topic', T.DLD_LSM_COMPARE.every(r => r.length === 5 && r.slice(2).some(Boolean) && r.slice(2).every(c => c === null || (c.length === 3 && c[0] && c[1]))));
 check('lifestyle items are graded', T.DLD_LSM.every(g => g.items.length && g.items.every(i => i[0] && i[1] && /^\+\+?$/.test(i[2]) && /^(I|IIa|IIb)$/.test(i[3]) && /^[ABC]$/.test(i[4]))));

@@ -64,11 +64,13 @@ const DLD_DRUGS = [
     renalDosing: 'ไม่ต้องปรับขนาดยาในผู้ป่วยไตเสื่อมทุกระยะ รวมถึง ESRD และฟอกเลือด (ขับออกทางไต < 2%)',
     hepaticDosing: 'ห้ามใช้ใน Active liver disease หรือ unexplained persistent LFT elevation',
     drugInteractions: [
-      'ห้ามใช้ร่วมกับ Gemfibrozil (เสี่ยง Rhabdomyolysis สูงมาก)',
-      'ระวังและจำกัดขนาดยาเมื่อใช้ร่วมกับ CYP3A4 inhibitors (เช่น Clarithromycin, Itraconazole, Ketoconazole, HIV Protease Inhibitors)',
-      'Clarithromycin, Itraconazole: ไม่ควรใช้ Atorvastatin เกิน 20 mg/day',
-      'หลีกเลี่ยง Grapefruit juice ปริมาณมาก (> 1.2 ลิตร/วัน)',
+      'Gemfibrozil: หลีกเลี่ยงการใช้ร่วมกัน (เสี่ยง Myopathy / Rhabdomyolysis)',
       'Cyclosporine: ไม่แนะนำให้ใช้ร่วมกัน (ฉลาก US; MIMS ระบุเป็นข้อห้ามใช้)',
+      'ระวังและจำกัดขนาดยาเมื่อใช้ร่วมกับ CYP3A4 inhibitors (เช่น Clarithromycin, Erythromycin, Itraconazole, Ketoconazole, Posaconazole, Voriconazole, Fluconazole, HIV Protease Inhibitors)',
+      'Clarithromycin, Itraconazole, Darunavir + Ritonavir: ไม่ควรใช้ Atorvastatin เกิน 20 mg/day',
+      'Glecaprevir + Pibrentasvir (HCV): หลีกเลี่ยงการใช้ร่วมกัน',
+      'หลีกเลี่ยง Grapefruit juice ปริมาณมาก (> 1.2 ลิตร/วัน)',
+      'Colchicine, Fibrate อื่น (เช่น Fenofibrate), Niacin ≥ 1 g/day: เพิ่มความเสี่ยง Myopathy ชั่งประโยชน์และติดตามอาการกล้ามเนื้อ',
       'Fusidic acid ชนิดให้ทางระบบ: ห้ามใช้ร่วมกับ Statin และเว้น 7 วันหลังหยุด Fusidic acid (เสี่ยง Rhabdomyolysis)'
     ],
     adverseEffects: {
@@ -117,8 +119,12 @@ const DLD_DRUGS = [
     drugInteractions: [
       'Cyclosporine: ระดับยา Rosuvastatin สูงขึ้น 7 เท่า (จำกัดขนาดไม่เกิน 5 mg/day)',
       'Gemfibrozil: ระดับยา Rosuvastatin สูงขึ้น 2 เท่า (หลีกเลี่ยงการใช้ร่วมกัน)',
+      'Atazanavir + Ritonavir, Lopinavir + Ritonavir, Glecaprevir + Pibrentasvir: ไม่เกิน Rosuvastatin 10 mg/day (เริ่ม 5 mg)',
+      'Darunavir + Ritonavir: ใช้ Rosuvastatin ขนาดต่ำสุดเท่าที่จำเป็น และติดตามอาการกล้ามเนื้อ',
       'Antacids (Al/Mg hydroxide): ลดการดูดซึมยา Rosuvastatin ลง 50% (ควรทานห่างกันอย่างน้อย 2 ชม.)',
-      'Warfarin: อาจเพิ่มค่า INR เล็กน้อย ต้องติดตาม INR เมื่อเริ่มยาหรือปรับขนาด'
+      'Warfarin: อาจเพิ่มค่า INR เล็กน้อย ต้องติดตาม INR เมื่อเริ่มยาหรือปรับขนาด',
+      'Colchicine, Fibrate อื่น (เช่น Fenofibrate), Niacin ≥ 1 g/day: เพิ่มความเสี่ยง Myopathy ชั่งประโยชน์และติดตามอาการกล้ามเนื้อ',
+      'Fusidic acid ชนิดให้ทางระบบ: ห้ามใช้ร่วมกับ Statin และเว้น 7 วันหลังหยุด Fusidic acid (เสี่ยง Rhabdomyolysis)'
     ],
     adverseEffects: {
       common: ['Myalgia', 'Headache', 'Nausea / Abdominal pain', 'Asthenia'],
@@ -164,10 +170,14 @@ const DLD_DRUGS = [
     renalDosing: 'CrCl < 30 mL/min: เริ่ม 5-10 mg/day และติดตามการทำงานของไตและกล้ามเนื้ออย่างใกล้ชิด',
     hepaticDosing: 'ห้ามใช้ใน Active liver disease หรือ transaminases สูงผิดปกติเรื้อรัง',
     drugInteractions: [
-      'ห้ามใช้ร่วมกับ: Gemfibrozil, Itraconazole, Ketoconazole, Erythromycin, Clarithromycin, HIV PIs, Danazol, Cyclosporine',
-      'Amiodarone, Amlodipine, Ranolazine: ไม่ควรใช้ Simvastatin เกิน 20 mg/day',
-      'Diltiazem, Verapamil: ไม่ควรใช้ Simvastatin เกิน 10 mg/day',
-      'Grapefruit juice: หลีกเลี่ยงปริมาณมาก (> 1 ลิตร/วัน)',
+      'ห้ามใช้ร่วมกับ: Gemfibrozil, Cyclosporine, Danazol, Itraconazole, Ketoconazole, Posaconazole, Voriconazole, Erythromycin, Clarithromycin, HIV PIs',
+      'Amiodarone, Amlodipine, Ranolazine, Bempedoic acid: ไม่ควรใช้ Simvastatin เกิน 20 mg/day',
+      'Diltiazem, Verapamil, Dronedarone: ไม่ควรใช้ Simvastatin เกิน 10 mg/day',
+      'Lomitapide: ลดขนาด Simvastatin ลงครึ่งหนึ่ง โดยทั่วไปไม่เกิน 20 mg/day',
+      'Glecaprevir + Pibrentasvir (HCV): หลีกเลี่ยงการใช้ร่วมกัน',
+      'Grapefruit juice: หลีกเลี่ยง',
+      'Warfarin: ตรวจ INR ก่อนเริ่มยาและทุกครั้งที่ปรับขนาด',
+      'Colchicine, Fibrate อื่น (เช่น Fenofibrate), Niacin ≥ 1 g/day: เพิ่มความเสี่ยง Myopathy ชั่งประโยชน์และติดตามอาการกล้ามเนื้อ (Niacin ในคนเชื้อสายจีน: ไม่แนะนำ)',
       'Fusidic acid ชนิดให้ทางระบบ: ห้ามใช้ร่วมกับ Statin และเว้น 7 วันหลังหยุด Fusidic acid (เสี่ยง Rhabdomyolysis)'
     ],
     adverseEffects: {
@@ -219,6 +229,8 @@ const DLD_DRUGS = [
       'แทบไม่มีปฏิกิริยากับ CYP3A4 inhibitors (เช่น Azoles, Clarithromycin, Diltiazem)',
       'Gemfibrozil: หลีกเลี่ยงการใช้ร่วมกัน (เสี่ยง Myopathy / Rhabdomyolysis)',
       'Rifampin: ไม่เกิน Pitavastatin 2 mg/day',
+      'Glecaprevir + Pibrentasvir (HCV): ใช้ Pitavastatin ขนาดต่ำสุด',
+      'Colchicine, Fibrate อื่น (เช่น Fenofibrate), Niacin ≥ 1 g/day: เพิ่มความเสี่ยง Myopathy ชั่งประโยชน์และติดตามอาการกล้ามเนื้อ',
       'Fusidic acid ชนิดให้ทางระบบ: ห้ามใช้ร่วมกับ Statin และเว้น 7 วันหลังหยุด Fusidic acid (เสี่ยง Rhabdomyolysis)'
     ],
     adverseEffects: {
@@ -261,9 +273,13 @@ const DLD_DRUGS = [
     renalDosing: 'Severe renal impairment (CrCl < 30 mL/min): เริ่มต้น 10 mg/day',
     hepaticDosing: 'ห้ามใช้ใน Active liver disease',
     drugInteractions: [
-      'ปลอดภัยสูงมากเมื่อใช้ร่วมกับ CYP3A4 inhibitors (Azoles, Protease inhibitors); Clarithromycin: จำกัด Pravastatin ไม่เกิน 40 mg/day',
       'Cyclosporine: ขนาด Pravastatin สูงสุดไม่เกิน 20 mg/day',
       'Gemfibrozil: หลีกเลี่ยงการใช้ร่วมกัน (เสี่ยง Myopathy / Rhabdomyolysis)',
+      'Clarithromycin, Erythromycin, Bempedoic acid: ไม่เกิน Pravastatin 40 mg/day',
+      'Darunavir + Ritonavir: ใช้ Pravastatin ขนาดต่ำสุดเท่าที่จำเป็น และติดตามอาการกล้ามเนื้อ',
+      'Glecaprevir + Pibrentasvir (HCV): ลดขนาด Pravastatin ลงครึ่งหนึ่ง',
+      'ไม่ผ่าน CYP3A4 จึงแทบไม่มีปฏิกิริยากับ Azoles',
+      'Colchicine, Fibrate อื่น (เช่น Fenofibrate), Niacin ≥ 1 g/day: เพิ่มความเสี่ยง Myopathy ชั่งประโยชน์และติดตามอาการกล้ามเนื้อ',
       'Fusidic acid ชนิดให้ทางระบบ: ห้ามใช้ร่วมกับ Statin และเว้น 7 วันหลังหยุด Fusidic acid (เสี่ยง Rhabdomyolysis)'
     ],
     adverseEffects: {
@@ -307,9 +323,13 @@ const DLD_DRUGS = [
     hepaticDosing: 'ห้ามใช้ใน Active liver disease',
     drugInteractions: [
       'Gemfibrozil: หลีกเลี่ยงการใช้ร่วมกัน (เสี่ยง Myopathy / Rhabdomyolysis)',
-      'Cyclosporine: ไม่เกิน Fluvastatin 20 mg วันละ 2 ครั้ง',
-      'Fluconazole (CYP2C9 inhibitor): ไม่เกิน Fluvastatin 20 mg วันละ 2 ครั้ง',
-      'Fusidic acid ชนิดให้ทางระบบ: ห้ามใช้ร่วมกับ Statin และเว้น 7 วันหลังหยุด Fusidic acid (เสี่ยง Rhabdomyolysis)'],
+      'Cyclosporine: ไม่เกิน Fluvastatin 20 mg วันละ 2 ครั้ง; ชนิด XL: หลีกเลี่ยง',
+      'Fluconazole (CYP2C9 inhibitor): ไม่เกิน Fluvastatin 20 mg วันละ 2 ครั้ง; ชนิด XL: หลีกเลี่ยง',
+      'Glecaprevir + Pibrentasvir (HCV): ใช้ Fluvastatin ขนาดต่ำสุด',
+      'Warfarin: ตรวจ INR ก่อนเริ่มยาและทุกครั้งที่ปรับขนาด',
+      'Colchicine, Fibrate อื่น (เช่น Fenofibrate), Niacin ≥ 1 g/day: เพิ่มความเสี่ยง Myopathy ชั่งประโยชน์และติดตามอาการกล้ามเนื้อ',
+      'Fusidic acid ชนิดให้ทางระบบ: ห้ามใช้ร่วมกับ Statin และเว้น 7 วันหลังหยุด Fusidic acid (เสี่ยง Rhabdomyolysis)'
+    ],
     adverseEffects: {
       common: ['Dyspepsia', 'Headache', 'Abdominal pain'],
       rare: ['Rhabdomyolysis']
@@ -391,8 +411,16 @@ const DLD_DRUGS = [
     renalSafety: 'safe',
     renalDosing: 'ไม่ต้องปรับขนาดยาในโรคไตทุกระยะ',
     hepaticDosing: 'ห้ามใช้ใน Active liver disease หรือ Child-Pugh B/C',
-    drugInteractions: ['ระวังยาที่มีปฏิกิริยากับ Atorvastatin (CYP3A4 inhibitors, Gemfibrozil)',
-      'Fusidic acid ชนิดให้ทางระบบ: ห้ามใช้ร่วมกับ Statin และเว้น 7 วันหลังหยุด Fusidic acid (เสี่ยง Rhabdomyolysis)'],
+    drugInteractions: [
+      'Gemfibrozil: หลีกเลี่ยงการใช้ร่วมกัน (เสี่ยง Myopathy / Rhabdomyolysis)',
+      'Cyclosporine: ไม่แนะนำให้ใช้ร่วมกัน (ฉลาก US; MIMS ระบุเป็นข้อห้ามใช้)',
+      'ระวังและจำกัดขนาดยาเมื่อใช้ร่วมกับ CYP3A4 inhibitors (เช่น Clarithromycin, Erythromycin, Itraconazole, Ketoconazole, Posaconazole, Voriconazole, Fluconazole, HIV Protease Inhibitors)',
+      'Clarithromycin, Itraconazole, Darunavir + Ritonavir: ไม่ควรใช้ Atorvastatin เกิน 20 mg/day',
+      'Glecaprevir + Pibrentasvir (HCV): หลีกเลี่ยงการใช้ร่วมกัน',
+      'หลีกเลี่ยง Grapefruit juice ปริมาณมาก (> 1.2 ลิตร/วัน)',
+      'Colchicine, Fibrate อื่น (เช่น Fenofibrate), Niacin ≥ 1 g/day: เพิ่มความเสี่ยง Myopathy ชั่งประโยชน์และติดตามอาการกล้ามเนื้อ',
+      'Fusidic acid ชนิดให้ทางระบบ: ห้ามใช้ร่วมกับ Statin และเว้น 7 วันหลังหยุด Fusidic acid (เสี่ยง Rhabdomyolysis)'
+    ],
     adverseEffects: {
       common: ['Myalgia', 'Diarrhea', 'Mild transaminitis'],
       rare: ['Rhabdomyolysis']
@@ -432,7 +460,16 @@ const DLD_DRUGS = [
     renalSafety: 'caution',
     renalDosing: 'CrCl < 30 mL/min: เริ่มขนาดต่ำ 5/10 mg และระวังการใช้',
     hepaticDosing: 'ห้ามใช้ใน Active liver disease',
-    drugInteractions: ['Cyclosporine, Antacids'],
+    drugInteractions: [
+      'Cyclosporine: ระดับยา Rosuvastatin สูงขึ้น 7 เท่า (จำกัดขนาดไม่เกิน 5 mg/day)',
+      'Gemfibrozil: ระดับยา Rosuvastatin สูงขึ้น 2 เท่า (หลีกเลี่ยงการใช้ร่วมกัน)',
+      'Atazanavir + Ritonavir, Lopinavir + Ritonavir, Glecaprevir + Pibrentasvir: ไม่เกิน Rosuvastatin 10 mg/day (เริ่ม 5 mg)',
+      'Darunavir + Ritonavir: ใช้ Rosuvastatin ขนาดต่ำสุดเท่าที่จำเป็น และติดตามอาการกล้ามเนื้อ',
+      'Antacids (Al/Mg hydroxide): ลดการดูดซึมยา Rosuvastatin ลง 50% (ควรทานห่างกันอย่างน้อย 2 ชม.)',
+      'Warfarin: อาจเพิ่มค่า INR เล็กน้อย ต้องติดตาม INR เมื่อเริ่มยาหรือปรับขนาด',
+      'Colchicine, Fibrate อื่น (เช่น Fenofibrate), Niacin ≥ 1 g/day: เพิ่มความเสี่ยง Myopathy ชั่งประโยชน์และติดตามอาการกล้ามเนื้อ',
+      'Fusidic acid ชนิดให้ทางระบบ: ห้ามใช้ร่วมกับ Statin และเว้น 7 วันหลังหยุด Fusidic acid (เสี่ยง Rhabdomyolysis)'
+    ],
     adverseEffects: {
       common: ['Headache', 'Myalgia', 'GI upset'],
       rare: ['Rhabdomyolysis']
@@ -466,12 +503,12 @@ const DLD_DRUGS = [
     tgEffect: 'ลด 20% - 35%',
     hdlEffect: 'เพิ่ม 6% - 18%',
     solubility: 'Lipophilic (Prodrug เปลี่ยนเป็น Fenofibric acid)',
-    cypMetabolism: 'Glucuronidation (ไม่ยับยั้ง OATP1B1 จึงปลอดภัยเมื่อใช้ร่วมกับ Statin)',
+    cypMetabolism: 'Glucuronidation (ไม่ยับยั้ง OATP1B1 จึงเหมาะกว่า Gemfibrozil เมื่อใช้ร่วมกับ Statin)',
     renalSafety: 'danger',
     renalDosing: 'แนวทางไทย 2567: eGFR 45-59 ไม่เกิน 100 mg/day (nano 72.5); eGFR < 45 หรือปลูกถ่ายไต ไม่ควรใช้ (ฉลากยา: ห้ามใช้เมื่อ eGFR < 30)',
     hepaticDosing: 'ห้ามใช้ใน Severe hepatic impairment หรือ Gallbladder disease',
     drugInteractions: [
-      'สามารถใช้ร่วมกับ Statin ได้อย่างปลอดภัย (ปลอดภัยกว่า Gemfibrozil มาก)',
+      'ใช้ร่วมกับ Statin ได้ (เหมาะกว่า Gemfibrozil) แต่เพิ่มความเสี่ยง Myopathy ติดตามอาการกล้ามเนื้อ',
       'Warfarin: เสริมฤทธิ์กัน ทำให้ INR สูงขึ้น ต้องลดขนาด Warfarin ลง 30-50% และติดตาม INR',
       'Cyclosporine: เพิ่มความเสี่ยงไตเสื่อม'
     ],
@@ -799,9 +836,14 @@ const DLD_DRUGS = [
     renalDosing: 'CrCl < 30 mL/min: เริ่มด้วย 10/10 mg/day และติดตามอย่างใกล้ชิด',
     hepaticDosing: 'ห้ามใช้ใน Active liver disease หรือ transaminases สูงผิดปกติเรื้อรัง',
     drugInteractions: [
-      'ห้ามใช้ร่วมกับ Gemfibrozil, Itraconazole, Ketoconazole, Macrolides, HIV PIs',
-      'Cyclosporine: เพิ่มระดับยา Ezetimibe และ Simvastatin อย่างมีนัยสำคัญ',
-      'Amiodarone, Amlodipine: ไม่ควรใช้ Simvastatin เกิน 20 mg/day (ใช้ไม่เกินสูตร 10/20 mg)',
+      'ห้ามใช้ร่วมกับ: Gemfibrozil, Cyclosporine, Danazol, Itraconazole, Ketoconazole, Posaconazole, Voriconazole, Erythromycin, Clarithromycin, HIV PIs',
+      'Amiodarone, Amlodipine, Ranolazine, Bempedoic acid: ไม่ควรใช้ Simvastatin เกิน 20 mg/day (ใช้ไม่เกินสูตร 10/20 mg)',
+      'Diltiazem, Verapamil, Dronedarone: ไม่ควรใช้ Simvastatin เกิน 10 mg/day (ใช้ไม่เกินสูตร 10/10 mg)',
+      'Lomitapide: ลดขนาด Simvastatin ลงครึ่งหนึ่ง โดยทั่วไปไม่เกิน 20 mg/day',
+      'Glecaprevir + Pibrentasvir (HCV): หลีกเลี่ยงการใช้ร่วมกัน',
+      'Grapefruit juice: หลีกเลี่ยง',
+      'Warfarin: ตรวจ INR ก่อนเริ่มยาและทุกครั้งที่ปรับขนาด',
+      'Colchicine, Fibrate อื่น (เช่น Fenofibrate), Niacin ≥ 1 g/day: เพิ่มความเสี่ยง Myopathy ชั่งประโยชน์และติดตามอาการกล้ามเนื้อ (Niacin ในคนเชื้อสายจีน: ไม่แนะนำ)',
       'Fusidic acid ชนิดให้ทางระบบ: ห้ามใช้ร่วมกับ Statin และเว้น 7 วันหลังหยุด Fusidic acid (เสี่ยง Rhabdomyolysis)'
     ],
     adverseEffects: {
@@ -1117,7 +1159,7 @@ const DLD_DRUGS = [
     nlemNote: 'Statin ตัวแรกของโลกที่ได้รับการรับรองจาก US FDA ในปี 1987 เป็นรากฐานประวัติศาสตร์การรักษาโรคหลอดเลือดหัวใจ',
     strengths: ['20 mg', '40 mg tablet'],
     doseRange: '20 - 40 mg วันละ 1 ครั้ง พร้อมอาหารเย็น (Evening meal)',
-    maxDose: '80 mg/day (หรือ 40 mg หากใช้ร่วมกับยาที่มี interaction)',
+    maxDose: '80 mg/day (หรือ 20-40 mg หากใช้ร่วมกับยาที่มี interaction)',
     timing: 'รับประทานพร้อมอาหารเย็นทันที (อาหารช่วยเพิ่มการดูดซึม 50%)',
     ldlEffect: 'ลด 21% - 38%',
     ldlPercentNum: 30,
@@ -1129,8 +1171,15 @@ const DLD_DRUGS = [
     renalDosing: 'CrCl < 30 mL/min: ระวังหากใช้ขนาด > 20 mg/day',
     hepaticDosing: 'ห้ามใช้ใน Active liver disease',
     drugInteractions: [
-      'ห้ามใช้ร่วมกับ Gemfibrozil, Itraconazole, Ketoconazole, Clarithromycin, HIV PIs',
-      'Diltiazem, Verapamil, Amiodarone: จำกัดขนาดไม่เกิน 20-40 mg/day'
+      'ห้ามใช้ร่วมกับ: Itraconazole, Ketoconazole, Posaconazole, Voriconazole, Erythromycin, Clarithromycin, HIV PIs',
+      'Gemfibrozil, Cyclosporine, Glecaprevir + Pibrentasvir: หลีกเลี่ยงการใช้ร่วมกัน',
+      'Diltiazem, Verapamil, Danazol, Dronedarone: ไม่เกิน Lovastatin 20 mg/day (เริ่ม 10 mg)',
+      'Amiodarone: ไม่เกิน Lovastatin 40 mg/day',
+      'Ranolazine, Grapefruit juice: เพิ่มความเสี่ยง Myopathy ใช้ด้วยความระวัง',
+      'Lomitapide: พิจารณาลดขนาด Lovastatin',
+      'Warfarin: ตรวจ INR ก่อนเริ่มยาและทุกครั้งที่ปรับขนาด',
+      'Colchicine, Fibrate อื่น (เช่น Fenofibrate), Niacin ≥ 1 g/day: เพิ่มความเสี่ยง Myopathy ชั่งประโยชน์และติดตามอาการกล้ามเนื้อ',
+      'Fusidic acid ชนิดให้ทางระบบ: ห้ามใช้ร่วมกับ Statin และเว้น 7 วันหลังหยุด Fusidic acid (เสี่ยง Rhabdomyolysis)'
     ],
     adverseEffects: {
       common: ['Myalgia', 'GI discomfort', 'Headache', 'Elevated ALT/AST'],
@@ -1216,7 +1265,7 @@ const DLD_DRUGS = [
     renalDosing: 'ระวังในโรคไตขั้นรุนแรง',
     hepaticDosing: 'ห้ามใช้ใน Significant or unexplained hepatic dysfunction หรือ Active PUD',
     drugInteractions: [
-      'Statins: เพิ่มความเสี่ยง Myopathy เล็กน้อย',
+      'Statins: เพิ่มความเสี่ยง Myopathy ติดตามอาการกล้ามเนื้อ; Simvastatin ในคนเชื้อสายจีนไม่แนะนำให้ใช้ร่วม',
       'Alcohol / Hot drinks: เพิ่มอาการ Flushing รุนแรง ห้ามดื่มพร้อมยา',
       'Antidiabetic drugs: Niacin อาจทำให้ระดับน้ำตาลในเลือดสูงขึ้น (Hyperglycemia)'
     ],
@@ -1311,6 +1360,8 @@ const DLD_DRUGS = [
     drugInteractions: [
       'Strong/Moderate CYP3A4 Inhibitors (Ketoconazole, Clarithromycin, Diltiazem): ห้ามใช้ร่วมกัน',
       'Warfarin: เพิ่มระดับ Warfarin เกือบ 30% ต้องติดตาม INR อย่างใกล้ชิด',
+      'Simvastatin: ลดขนาดลงครึ่งหนึ่งเมื่อเริ่ม Lomitapide โดยทั่วไปไม่เกิน 20 mg/day',
+      'Lovastatin: พิจารณาลดขนาด',
       'อาหารไขมันสูง: ทำให้เกิดอาการทางเดินอาหารรุนแรง (ต้องคุมไขมันในอาหาร < 20% ของพลังงานทั้งหมด)'
     ],
     adverseEffects: {
@@ -1586,22 +1637,23 @@ const DLD_PRICE = {
 // Price level from the cheapest usual regimen: under 200, 200-999, 1,000-4,999, 5,000 THB a month and over.
 const priceLevel = id => DLD_PRICE[id] ? 1 + [200, 1000, 5000].filter(x => DLD_PRICE[id].monthly[0] >= x).length : 0;
 
-// ---- Statin interactions (Follow-up > Drug-Drug Interactions). Checked 22 Dec 2026 against: RCPT 2024 CPG appendix 1
+// ---- Statin interactions (Follow-up > Drug-Drug Interactions). Checked 22-23 Dec 2026 against: RCPT 2024 CPG appendix 1
 // (PMC11650434: simvastatin limits; gemfibrozil with statins not recommended); current US labels via openFDA (Zocor 2025,
-// Lipitor 2024, Crestor 2026, Livalo 2026, pravastatin, fluvastatin and lovastatin generics 2026, Mavyret 2025);
+// Lipitor 2024, Crestor 2026, Livalo 2026, pravastatin, fluvastatin and lovastatin generics 2026, Mavyret 2025,
+// Nexletol 2026, Juxtapid 2026, Prezista 2026); keep each drug's drugInteractions in step (test-dld.js checks);
 // MHRA Drug Safety Update (fusidic acid). Cells: X contraindicated, A avoid, S stop the statin, M monitor or weigh the
 // risk, - no limit found in these sources, any other text = maximum dose in mg/day.
 const DLD_DDI_STATINS = [['simvastatin', 'Simva'], ['atorvastatin', 'Atorva'], ['rosuvastatin', 'Rosuva'], ['pitavastatin', 'Pitava'], ['pravastatin', 'Prava'], ['fluvastatin', 'Fluva'], ['lovastatin', 'Lova']];
 const DLD_DDI = [
   ['Gemfibrozil', 'X A A* A A A A', 'Raises statin exposure and can cause myopathy by itself. Thai CPG: not recommended with any statin; use fenofibrate if a fibrate is needed. *Rosuvastatin: if unavoidable, start 5 and do not exceed 10 mg.', 'เพิ่มระดับ statin และทำให้กล้ามเนื้ออักเสบได้เอง แนวทางไทยไม่แนะนำร่วมกับ statin ทุกชนิด หากต้องใช้ fibrate ให้ใช้ fenofibrate *Rosuvastatin: หากเลี่ยงไม่ได้ เริ่ม 5 และไม่เกิน 10 mg'],
   ['Fenofibrate and other fibrates', 'M M M M M M M', 'Fibrates can cause myopathy by themselves. Weigh the benefit and watch for muscle symptoms.', 'fibrate ทำให้กล้ามเนื้ออักเสบได้เอง ชั่งประโยชน์และติดตามอาการกล้ามเนื้อ'],
-  ['Cyclosporine', 'X A 5 X 20 40* A', 'Blocks statin uptake and breakdown (rosuvastatin exposure 7-fold). *Fluvastatin: 20 mg twice daily at most.', 'ยับยั้งการนำเข้าตับและการกำจัด statin (rosuvastatin สูงขึ้น 7 เท่า) *Fluvastatin: ไม่เกิน 20 mg วันละ 2 ครั้ง'],
+  ['Cyclosporine', 'X A 5 X 20 40* A', 'Blocks statin uptake and breakdown (rosuvastatin exposure 7-fold). *Fluvastatin: 20 mg twice daily at most; avoid the XL form.', 'ยับยั้งการนำเข้าตับและการกำจัด statin (rosuvastatin สูงขึ้น 7 เท่า) *Fluvastatin: ไม่เกิน 20 mg วันละ 2 ครั้ง หลีกเลี่ยงชนิด XL'],
   ['Clarithromycin', 'X 20 - - 40 - X', 'Strong CYP3A4 inhibitor. If it cannot be avoided, stop simvastatin or lovastatin for the course.', 'ยับยั้ง CYP3A4 อย่างแรง หากเลี่ยงไม่ได้ให้หยุด simvastatin หรือ lovastatin ระหว่างรับยา'],
   ['Erythromycin', 'X M - 1 40 - X', 'CYP3A4 and transporter inhibitor.', 'ยับยั้ง CYP3A4 และตัวขนส่งยา'],
   ['Itraconazole', 'X 20 - - - - X', 'Strong CYP3A4 inhibitor.', 'ยับยั้ง CYP3A4 อย่างแรง'],
   ['Ketoconazole, posaconazole, voriconazole', 'X M - - - - X', 'Strong CYP3A4 inhibitors.', 'ยับยั้ง CYP3A4 อย่างแรง'],
-  ['Fluconazole', '- M - - - 40* -', '*Fluvastatin: 20 mg twice daily at most.', '*Fluvastatin: ไม่เกิน 20 mg วันละ 2 ครั้ง'],
-  ['Darunavir + ritonavir', 'X 20 - - - - X', 'HIV protease inhibitor.', 'ยาต้านไวรัส HIV กลุ่ม protease inhibitor'],
+  ['Fluconazole', '- M - - - 40* -', '*Fluvastatin: 20 mg twice daily at most; avoid the XL form.', '*Fluvastatin: ไม่เกิน 20 mg วันละ 2 ครั้ง หลีกเลี่ยงชนิด XL'],
+  ['Darunavir + ritonavir', 'X 20 M - M - X', 'HIV protease inhibitor. Rosuvastatin and pravastatin: use the lowest necessary dose and watch for muscle symptoms.', 'ยาต้านไวรัส HIV กลุ่ม protease inhibitor; rosuvastatin และ pravastatin ใช้ขนาดต่ำสุดเท่าที่จำเป็น และติดตามอาการกล้ามเนื้อ'],
   ['Lopinavir + ritonavir', 'X M 10 - - - X', 'HIV protease inhibitor. Rosuvastatin: start 5 mg.', 'ยาต้านไวรัส HIV กลุ่ม protease inhibitor; rosuvastatin เริ่ม 5 mg'],
   ['Atazanavir + ritonavir', 'X - 10 - - - X', 'HIV protease inhibitor. Rosuvastatin: start 5 mg.', 'ยาต้านไวรัส HIV กลุ่ม protease inhibitor; rosuvastatin เริ่ม 5 mg'],
   ['Glecaprevir + pibrentasvir (HCV)', 'A A 10 low half low A', 'From the Mavyret label. Pravastatin: halve the dose. Pitavastatin and fluvastatin: lowest approved dose.', 'จากฉลาก Mavyret; pravastatin ลดขนาดครึ่งหนึ่ง; pitavastatin และ fluvastatin ใช้ขนาดต่ำสุด'],
@@ -1611,6 +1663,8 @@ const DLD_DDI = [
   ['Dronedarone', '10 - - - - - 20', 'Raises myopathy risk.', 'เพิ่มความเสี่ยงกล้ามเนื้ออักเสบ'],
   ['Ranolazine', '20 - - - - - M', 'Raises myopathy risk.', 'เพิ่มความเสี่ยงกล้ามเนื้ออักเสบ'],
   ['Danazol', 'X - - - - - 20', 'Raises myopathy risk.', 'เพิ่มความเสี่ยงกล้ามเนื้ออักเสบ'],
+  ['Bempedoic acid', '20 - - - 40 - -', 'Raises simvastatin and pravastatin levels.', 'เพิ่มระดับ simvastatin และ pravastatin'],
+  ['Lomitapide', '20* - - - - - M', 'About doubles simvastatin exposure. *Simvastatin: halve the dose; 40 mg only if 80 mg was taken long term before. Lovastatin: consider a lower dose.', 'เพิ่มระดับ simvastatin ประมาณ 2 เท่า *Simvastatin: ลดขนาดลงครึ่งหนึ่ง; 40 mg เฉพาะผู้ที่เคยใช้ 80 mg มานาน; lovastatin พิจารณาลดขนาด'],
   ['Rifampicin', '- - - 2 - - -', 'Raises peak pitavastatin level.', 'เพิ่มระดับสูงสุดของ pitavastatin'],
   ['Fusidic acid (systemic)', 'S S S S S S S', 'Risk of fatal rhabdomyolysis. Stop the statin for the whole course; restart 7 days after the last dose. MHRA: the effect could apply to some or all statins.', 'เสี่ยง rhabdomyolysis ถึงชีวิต หยุด statin ตลอดการรักษา เริ่มใหม่ได้ 7 วันหลังยาเม็ดสุดท้าย MHRA: อาจเกิดได้กับ statin ทุกชนิด'],
   ['Colchicine', 'M M M M M M M', 'Myopathy and rhabdomyolysis reported.', 'มีรายงานกล้ามเนื้ออักเสบและ rhabdomyolysis'],
@@ -2785,10 +2839,7 @@ const DLD_EN_TR = {
  "ไม่ถูกดูดซึมเข้าร่างกาย; ESC: พิจารณาใช้ได้ใน Severe FH (ฉลาก US ไม่ระบุ Pregnancy Category) ระวังการดูดซึมวิตามินที่ละลายในไขมันลดลง": "Not absorbed; ESC: may be considered in severe FH (the US label gives no pregnancy category). Watch for reduced fat-soluble vitamin absorption",
  "ไม่ถูกดูดซึมเข้าร่างกาย คาดว่าทารกไม่ได้รับยา (ฉลาก US); ระวังการดูดซึมวิตามินที่ละลายในไขมันลดลง": "Not absorbed, so fetal exposure is not expected (US label). Watch for reduced fat-soluble vitamin absorption",
  "ข้อมูลในมนุษย์ไม่เพียงพอ (IgG ข้ามรกได้) ควรหลีกเลี่ยงหากไม่จำเป็น": "Insufficient human data (IgG crosses the placenta); avoid unless necessary",
- "Clarithromycin, Itraconazole: ไม่ควรใช้ Atorvastatin เกิน 20 mg/day": "Clarithromycin, itraconazole: do not exceed atorvastatin 20 mg/day",
  "Gemfibrozil: หลีกเลี่ยงการใช้ร่วมกัน (เสี่ยง Myopathy / Rhabdomyolysis)": "Gemfibrozil: avoid combination (myopathy / rhabdomyolysis risk)",
- "Cyclosporine: ไม่เกิน Fluvastatin 20 mg วันละ 2 ครั้ง": "Cyclosporine: do not exceed fluvastatin 20 mg twice daily",
- "Fluconazole (CYP2C9 inhibitor): ไม่เกิน Fluvastatin 20 mg วันละ 2 ครั้ง": "Fluconazole (CYP2C9 inhibitor): do not exceed fluvastatin 20 mg twice daily",
  "Rifampin: ไม่เกิน Pitavastatin 2 mg/day": "Rifampin: do not exceed pitavastatin 2 mg/day",
  "Warfarin: INR อาจลดลง ต้องติดตาม INR บ่อยขึ้นเมื่อเริ่มยา": "Warfarin: INR may fall; monitor INR often when starting",
  "อาจเพิ่ม TG 5% - 10% (ห้ามใช้หาก TG > 500 mg/dL; ระวังหาก TG > 300)": "May raise TG 5% - 10% (contraindicated if TG > 500 mg/dL; caution above 300)",
@@ -2796,7 +2847,6 @@ const DLD_EN_TR = {
  "ลด 5% - 20% (แต่อาจเพิ่ม LDL ในผู้ป่วย Very High TG จากการเร่ง VLDL catabolism)": "Reduces 5% - 20% (may raise LDL in very high TG)",
  "ลด 10% - 18% (เมื่อเสริมกับ Statin จะลด LDL เพิ่มอีก ~25%)": "Reduces 10% - 18% (about 25% more when added to a statin)",
  "80 mg/day (ในคนไทยและเอเชียส่วนใหญ่ใช้ 20-40 mg ได้ผลดี)": "80 mg/day (most Thai/Asian patients do well on 20-40 mg)",
- "ระวังและจำกัดขนาดยาเมื่อใช้ร่วมกับ CYP3A4 inhibitors (เช่น Clarithromycin, Itraconazole, Ketoconazole, HIV Protease Inhibitors)": "Caution and dose limits with CYP3A4 inhibitors (e.g. clarithromycin, itraconazole, ketoconazole, HIV protease inhibitors)",
  "หลีกเลี่ยง Grapefruit juice ปริมาณมาก (> 1.2 ลิตร/วัน)": "Avoid large amounts of grapefruit juice (> 1.2 L/day)",
  "ALT/AST: ตรวจก่อนเริ่มยา; ตรวจซ้ำที่ 4-12 สัปดาห์หลังเริ่มยาหรือปรับขนาด หรือเมื่อมีอาการทางตับ": "ALT/AST: check before starting; repeat 4-12 weeks after starting or changing dose, or if liver symptoms occur",
  "Creatine Kinase (CK): ตรวจก่อนเริ่มยาในผู้ป่วยกลุ่มเสี่ยง; ตรวจซ้ำเมื่อมีอาการปวดเมื่อยกล้ามเนื้อ อ่อนแรง หรือปัสสาวะสีชาเข้ม": "Creatine kinase (CK): check before starting in high-risk patients; repeat if muscle pain, weakness or dark urine occurs",
@@ -2812,7 +2862,6 @@ const DLD_EN_TR = {
  "Urine protein: ตรวจติดตามหากใช้ขนาด 20-40 mg": "Urine protein: monitor if using 20-40 mg",
  "40 mg/day (ห้ามเริ่มใช้ขนาด 80 mg/day เนื่องจากเสี่ยง Rhabdomyolysis สูงมาก)": "40 mg/day (do not start 80 mg/day because of very high rhabdomyolysis risk)",
  "CrCl < 30 mL/min: เริ่ม 5-10 mg/day และติดตามการทำงานของไตและกล้ามเนื้ออย่างใกล้ชิด": "CrCl < 30 mL/min: start 5-10 mg/day and monitor renal and muscle function closely",
- "Grapefruit juice: หลีกเลี่ยงปริมาณมาก (> 1 ลิตร/วัน)": "Grapefruit juice: avoid large amounts (> 1 L/day)",
  "ALT/AST: Baseline และติดตามตามอาการ": "ALT/AST: baseline, then as symptoms indicate",
  "Lipid Profile: ติดตามที่ 4-12 สัปดาห์": "Lipid profile: check at 4-12 weeks",
  "ประเมินอาการปวดเมื่อยกล้ามเนื้อทุกครั้งที่มาตรวจ": "Ask about muscle pain at every visit",
@@ -2823,7 +2872,6 @@ const DLD_EN_TR = {
  "LFTs และ Lipid profile ตามมาตรฐาน": "LFTs and lipid profile as standard",
  "10 - 40 mg วันละ 1 ครั้ง (ปรับได้ถึง 80 mg ในรายที่จำเป็น)": "10 - 40 mg once daily (up to 80 mg if needed)",
  "Severe renal impairment (CrCl < 30 mL/min): เริ่มต้น 10 mg/day": "Severe renal impairment (CrCl < 30 mL/min): start 10 mg/day",
- "ปลอดภัยสูงมากเมื่อใช้ร่วมกับ CYP3A4 inhibitors (Azoles, Protease inhibitors); Clarithromycin: จำกัด Pravastatin ไม่เกิน 40 mg/day": "Very safe with CYP3A4 inhibitors (azoles, protease inhibitors); with clarithromycin limit pravastatin to 40 mg/day",
  "Cyclosporine: ขนาด Pravastatin สูงสุดไม่เกิน 20 mg/day": "Cyclosporine: limit pravastatin to 20 mg/day",
  "20 - 40 mg ก่อนนอน หรือ 80 mg XL วันละ 1 ครั้งเวลาใดก็ได้": "20 - 40 mg at bedtime or 80 mg XL once daily, at any time of day",
  "80 mg XL (หรือ 40 mg bid)": "80 mg XL (or 40 mg twice daily)",
@@ -2836,10 +2884,8 @@ const DLD_EN_TR = {
  "LFTs เมื่อใช้ร่วมกับ Statin; ตรวจติดตาม Lipid panel ที่ 4-12 สัปดาห์": "LFTs when used with a statin; check lipid panel at 4-12 weeks",
   "80/10 mg/day (ทั่วไปใช้ 20/10 หรือ 40/10 mg)": "80/10 mg/day (20/10 or 40/10 mg commonly used)",
  "ไม่ต้องปรับขนาดยาในโรคไตทุกระยะ": "No dose adjustment in any stage of renal disease",
- "ระวังยาที่มีปฏิกิริยากับ Atorvastatin (CYP3A4 inhibitors, Gemfibrozil)": "Caution with drugs that interact with atorvastatin (CYP3A4 inhibitors, gemfibrozil)",
  "LFTs, Lipid profile ที่ 4-12 สัปดาห์": "LFTs and lipid profile at 4-12 weeks",
  "CrCl < 30 mL/min: เริ่มขนาดต่ำ 5/10 mg และระวังการใช้": "CrCl < 30 mL/min: start at the low dose 5/10 mg and use with caution",
- "สามารถใช้ร่วมกับ Statin ได้อย่างปลอดภัย (ปลอดภัยกว่า Gemfibrozil มาก)": "Can be used safely with statins (much safer than gemfibrozil)",
  "Warfarin: เสริมฤทธิ์กัน ทำให้ INR สูงขึ้น ต้องลดขนาด Warfarin ลง 30-50% และติดตาม INR": "Warfarin: potentiated, INR rises; reduce warfarin dose by 30-50% and monitor INR",
  "Cyclosporine: เพิ่มความเสี่ยงไตเสื่อม": "Cyclosporine: increased risk of renal impairment",
  "Serum Creatinine / eGFR: ตรวจที่ 3 เดือน และทุก 6 เดือน (หาก Cr เพิ่มขึ้น > 30% ต้องหยุดยา)": "Serum creatinine / eGFR: check at 3 months, then every 6 months (stop if creatinine rises > 30%)",
@@ -2881,8 +2927,6 @@ const DLD_EN_TR = {
  "Triglycerides (ห้ามใช้ถ้า TG > 400 mg/dL หรือระวังถ้า TG > 200 mg/dL)": "Triglycerides (do not use if TG > 400 mg/dL; use caution if TG > 200 mg/dL)",
  "10/40 mg/day (ห้ามใช้ขนาด 10/80 mg)": "10/40 mg/day (10/80 mg must not be used)",
  "CrCl < 30 mL/min: เริ่มด้วย 10/10 mg/day และติดตามอย่างใกล้ชิด": "CrCl < 30 mL/min: start 10/10 mg/day and monitor closely",
- "Cyclosporine: เพิ่มระดับยา Ezetimibe และ Simvastatin อย่างมีนัยสำคัญ": "Cyclosporine: significantly raises ezetimibe and simvastatin levels",
- "Amiodarone, Amlodipine: ไม่ควรใช้ Simvastatin เกิน 20 mg/day (ใช้ไม่เกินสูตร 10/20 mg)": "Amiodarone, amlodipine: do not exceed simvastatin 20 mg/day (use no more than the 10/20 mg combination)",
  "Lipid Profile: ติดตามที่ 4-12 สัปดาห์หลังเริ่มยา": "Lipid profile: check 4-12 weeks after starting",
  "CK: ตรวจเมื่อมีอาการปวดกล้ามเนื้อผิดปกติ": "CK: check if unusual muscle pain occurs",
  "1 เม็ด (180/10 mg) รับประทานวันละ 1 ครั้ง พร้อมหรือไม่พร้อมอาหาร": "1 tablet (180/10 mg) once daily, with or without food",
@@ -2923,16 +2967,13 @@ const DLD_EN_TR = {
  "Baseline Fasting Triglycerides: ห้ามใช้หาก TG > 500 mg/dL และระวังเมื่อ TG > 300 mg/dL": "Baseline fasting triglycerides: do not use if TG > 500 mg/dL; use caution if TG > 300 mg/dL",
  "HbA1c: ติดตามในผู้ป่วยเบาหวาน (มักลดลง ~0.5%)": "HbA1c: monitor in diabetic patients (usually falls ~0.5%)",
  "20 - 40 mg วันละ 1 ครั้ง พร้อมอาหารเย็น (Evening meal)": "20 - 40 mg once daily with the evening meal",
- "80 mg/day (หรือ 40 mg หากใช้ร่วมกับยาที่มี interaction)": "80 mg/day (or 40 mg if taken with interacting drugs)",
  "CrCl < 30 mL/min: ระวังหากใช้ขนาด > 20 mg/day": "CrCl < 30 mL/min: use caution with doses > 20 mg/day",
- "Diltiazem, Verapamil, Amiodarone: จำกัดขนาดไม่เกิน 20-40 mg/day": "Diltiazem, verapamil, amiodarone: limit to 20-40 mg/day",
  "ถอนทะเบียนแล้ว - ห้ามใช้ (Withdrawn)": "Withdrawn - do not use",
  "ถอนทะเบียนแล้ว - ห้ามใช้": "Withdrawn - do not use",
  "Gemfibrozil: เพิ่มระดับ Cerivastatin ในเลือดสูงขึ้นกว่า 5-10 เท่า และยับยั้ง Glucuronidation จนเกิด Rhabdomyolysis เสียชีวิต": "Gemfibrozil: raises cerivastatin levels more than 5-10-fold and inhibits glucuronidation, causing fatal rhabdomyolysis",
  "ยานี้ถูกถอนออกจากระบบสาธารณสุขทั่วโลกแล้ว เป็นกรณีศึกษาเพื่อความปลอดภัยในการหลีกเลี่ยง Statin + Gemfibrozil": "This drug was withdrawn from healthcare systems worldwide; it is a safety case study for avoiding statin + gemfibrozil",
  "เริ่ม 500 mg ก่อนนอน ปรับขึ้นได้ถึง 1,000 - 2,000 mg/day": "Start 500 mg at bedtime; titrate up to 1,000 - 2,000 mg/day",
  "ระวังในโรคไตขั้นรุนแรง": "Use caution in severe renal disease",
- "Statins: เพิ่มความเสี่ยง Myopathy เล็กน้อย": "Statins: slightly increased risk of myopathy",
  "Alcohol / Hot drinks: เพิ่มอาการ Flushing รุนแรง ห้ามดื่มพร้อมยา": "Alcohol / hot drinks: worsen flushing; do not take together",
  "Antidiabetic drugs: Niacin อาจทำให้ระดับน้ำตาลในเลือดสูงขึ้น (Hyperglycemia)": "Antidiabetic drugs: niacin may raise blood glucose (hyperglycemia)",
  "Fasting blood glucose / HbA1c: ติดตามความเสี่ยงเบาหวานกำเริบ": "Fasting blood glucose / HbA1c: monitor for worsening diabetes",
@@ -2965,7 +3006,6 @@ const DLD_EN_TR = {
  "Glucuronidation ในลำไส้เล็กและตับ (ไม่ผ่าน CYP450)": "Glucuronidation in the small intestine and liver (not CYP450)",
  "CYP3A4 (ส่วนของ Atorvastatin)": "CYP3A4 (atorvastatin component)",
  "CYP2C9 เล็กน้อย (Interaction ต่ำ)": "Minor CYP2C9 (low interaction potential)",
- "Glucuronidation (ไม่ยับยั้ง OATP1B1 จึงปลอดภัยเมื่อใช้ร่วมกับ Statin)": "Glucuronidation (does not inhibit OATP1B1, so safe with statins)",
  "ยับยั้ง CYP2C8 และยับยั้ง OATP1B1 hepatic uptake transporter อย่างรุนแรง": "Strongly inhibits CYP2C8 and the OATP1B1 hepatic uptake transporter",
  "Catabolized เป็นเปปไทด์และกรดอะมิโน ไม่ผ่านตับ CYP450": "Catabolized to peptides and amino acids; not hepatic CYP450",
  "Targeted uptake เข้าสู่ตับผ่าน ASGPR receptor ไม่ผ่าน CYP": "Targeted uptake into the liver via the ASGPR receptor; not CYP",
@@ -3094,7 +3134,42 @@ const DLD_EN_TR = {
  "ไม่เคยได้รับการขึ้นทะเบียนในสหรัฐฯ": "Never approved in the US",
  "ลดเล็กน้อย (-5%)": "Slight reduction (-5%)",
  "เพิ่ม 15% - 35% (เพิ่ม HDL ได้สูงสุด)": "Increases 15% - 35% (the strongest HDL-raising effect)",
- "ลด 20% - 30% (เป็นลักษณะเฉพาะของ ANGPTL3 inhibition)": "Reduces 20% - 30% (characteristic of ANGPTL3 inhibition)"
+ "ลด 20% - 30% (เป็นลักษณะเฉพาะของ ANGPTL3 inhibition)": "Reduces 20% - 30% (characteristic of ANGPTL3 inhibition)",
+ "Colchicine, Fibrate อื่น (เช่น Fenofibrate), Niacin ≥ 1 g/day: เพิ่มความเสี่ยง Myopathy ชั่งประโยชน์และติดตามอาการกล้ามเนื้อ": "Colchicine, other fibrates (e.g. fenofibrate), niacin ≥ 1 g/day: added myopathy risk; weigh the benefit and watch for muscle symptoms",
+ "Colchicine, Fibrate อื่น (เช่น Fenofibrate), Niacin ≥ 1 g/day: เพิ่มความเสี่ยง Myopathy ชั่งประโยชน์และติดตามอาการกล้ามเนื้อ (Niacin ในคนเชื้อสายจีน: ไม่แนะนำ)": "Colchicine, other fibrates (e.g. fenofibrate), niacin ≥ 1 g/day: added myopathy risk; weigh the benefit and watch for muscle symptoms (niacin in Chinese patients: not recommended)",
+ "Glecaprevir + Pibrentasvir (HCV): หลีกเลี่ยงการใช้ร่วมกัน": "Glecaprevir + pibrentasvir (HCV): avoid combination",
+ "Warfarin: ตรวจ INR ก่อนเริ่มยาและทุกครั้งที่ปรับขนาด": "Warfarin: check INR before starting and after each dose change",
+ "ระวังและจำกัดขนาดยาเมื่อใช้ร่วมกับ CYP3A4 inhibitors (เช่น Clarithromycin, Erythromycin, Itraconazole, Ketoconazole, Posaconazole, Voriconazole, Fluconazole, HIV Protease Inhibitors)": "Caution and dose limits with CYP3A4 inhibitors (e.g. clarithromycin, erythromycin, itraconazole, ketoconazole, posaconazole, voriconazole, fluconazole, HIV protease inhibitors)",
+ "Clarithromycin, Itraconazole, Darunavir + Ritonavir: ไม่ควรใช้ Atorvastatin เกิน 20 mg/day": "Clarithromycin, itraconazole, darunavir + ritonavir: do not exceed atorvastatin 20 mg/day",
+ "Atazanavir + Ritonavir, Lopinavir + Ritonavir, Glecaprevir + Pibrentasvir: ไม่เกิน Rosuvastatin 10 mg/day (เริ่ม 5 mg)": "Atazanavir + ritonavir, lopinavir + ritonavir, glecaprevir + pibrentasvir: do not exceed rosuvastatin 10 mg/day (start 5 mg)",
+ "Darunavir + Ritonavir: ใช้ Rosuvastatin ขนาดต่ำสุดเท่าที่จำเป็น และติดตามอาการกล้ามเนื้อ": "Darunavir + ritonavir: use the lowest necessary rosuvastatin dose and watch for muscle symptoms",
+ "ห้ามใช้ร่วมกับ: Gemfibrozil, Cyclosporine, Danazol, Itraconazole, Ketoconazole, Posaconazole, Voriconazole, Erythromycin, Clarithromycin, HIV PIs": "Contraindicated with: gemfibrozil, cyclosporine, danazol, itraconazole, ketoconazole, posaconazole, voriconazole, erythromycin, clarithromycin, HIV PIs",
+ "Lomitapide: ลดขนาด Simvastatin ลงครึ่งหนึ่ง โดยทั่วไปไม่เกิน 20 mg/day": "Lomitapide: halve the simvastatin dose; usual maximum 20 mg/day",
+ "Grapefruit juice: หลีกเลี่ยง": "Grapefruit juice: avoid",
+ "Amiodarone, Amlodipine, Ranolazine, Bempedoic acid: ไม่ควรใช้ Simvastatin เกิน 20 mg/day": "Amiodarone, amlodipine, ranolazine, bempedoic acid: do not exceed simvastatin 20 mg/day",
+ "Diltiazem, Verapamil, Dronedarone: ไม่ควรใช้ Simvastatin เกิน 10 mg/day": "Diltiazem, verapamil, dronedarone: do not exceed simvastatin 10 mg/day",
+ "Amiodarone, Amlodipine, Ranolazine, Bempedoic acid: ไม่ควรใช้ Simvastatin เกิน 20 mg/day (ใช้ไม่เกินสูตร 10/20 mg)": "Amiodarone, amlodipine, ranolazine, bempedoic acid: do not exceed simvastatin 20 mg/day (use no more than the 10/20 mg combination)",
+ "Diltiazem, Verapamil, Dronedarone: ไม่ควรใช้ Simvastatin เกิน 10 mg/day (ใช้ไม่เกินสูตร 10/10 mg)": "Diltiazem, verapamil, dronedarone: do not exceed simvastatin 10 mg/day (use no more than the 10/10 mg combination)",
+ "Glecaprevir + Pibrentasvir (HCV): ใช้ Pitavastatin ขนาดต่ำสุด": "Glecaprevir + pibrentasvir (HCV): use the lowest pitavastatin dose",
+ "Clarithromycin, Erythromycin, Bempedoic acid: ไม่เกิน Pravastatin 40 mg/day": "Clarithromycin, erythromycin, bempedoic acid: do not exceed pravastatin 40 mg/day",
+ "Darunavir + Ritonavir: ใช้ Pravastatin ขนาดต่ำสุดเท่าที่จำเป็น และติดตามอาการกล้ามเนื้อ": "Darunavir + ritonavir: use the lowest necessary pravastatin dose and watch for muscle symptoms",
+ "Glecaprevir + Pibrentasvir (HCV): ลดขนาด Pravastatin ลงครึ่งหนึ่ง": "Glecaprevir + pibrentasvir (HCV): halve the pravastatin dose",
+ "ไม่ผ่าน CYP3A4 จึงแทบไม่มีปฏิกิริยากับ Azoles": "Not metabolized by CYP3A4, so minimal interaction with azoles",
+ "Cyclosporine: ไม่เกิน Fluvastatin 20 mg วันละ 2 ครั้ง; ชนิด XL: หลีกเลี่ยง": "Cyclosporine: do not exceed fluvastatin 20 mg twice daily; XL: avoid",
+ "Fluconazole (CYP2C9 inhibitor): ไม่เกิน Fluvastatin 20 mg วันละ 2 ครั้ง; ชนิด XL: หลีกเลี่ยง": "Fluconazole (CYP2C9 inhibitor): do not exceed fluvastatin 20 mg twice daily; XL: avoid",
+ "Glecaprevir + Pibrentasvir (HCV): ใช้ Fluvastatin ขนาดต่ำสุด": "Glecaprevir + pibrentasvir (HCV): use the lowest fluvastatin dose",
+ "ห้ามใช้ร่วมกับ: Itraconazole, Ketoconazole, Posaconazole, Voriconazole, Erythromycin, Clarithromycin, HIV PIs": "Contraindicated with: itraconazole, ketoconazole, posaconazole, voriconazole, erythromycin, clarithromycin, HIV PIs",
+ "Gemfibrozil, Cyclosporine, Glecaprevir + Pibrentasvir: หลีกเลี่ยงการใช้ร่วมกัน": "Gemfibrozil, cyclosporine, glecaprevir + pibrentasvir: avoid combination",
+ "Diltiazem, Verapamil, Danazol, Dronedarone: ไม่เกิน Lovastatin 20 mg/day (เริ่ม 10 mg)": "Diltiazem, verapamil, danazol, dronedarone: do not exceed lovastatin 20 mg/day (start 10 mg)",
+ "Amiodarone: ไม่เกิน Lovastatin 40 mg/day": "Amiodarone: do not exceed lovastatin 40 mg/day",
+ "Ranolazine, Grapefruit juice: เพิ่มความเสี่ยง Myopathy ใช้ด้วยความระวัง": "Ranolazine, grapefruit juice: added myopathy risk; use with caution",
+ "Lomitapide: พิจารณาลดขนาด Lovastatin": "Lomitapide: consider a lower lovastatin dose",
+ "ใช้ร่วมกับ Statin ได้ (เหมาะกว่า Gemfibrozil) แต่เพิ่มความเสี่ยง Myopathy ติดตามอาการกล้ามเนื้อ": "Can be used with statins (preferred over gemfibrozil), but adds myopathy risk; watch for muscle symptoms",
+ "Statins: เพิ่มความเสี่ยง Myopathy ติดตามอาการกล้ามเนื้อ; Simvastatin ในคนเชื้อสายจีนไม่แนะนำให้ใช้ร่วม": "Statins: added myopathy risk; watch for muscle symptoms. Not recommended with simvastatin in Chinese patients",
+ "80 mg/day (หรือ 20-40 mg หากใช้ร่วมกับยาที่มี interaction)": "80 mg/day (or 20-40 mg if taken with interacting drugs)",
+ "Glucuronidation (ไม่ยับยั้ง OATP1B1 จึงเหมาะกว่า Gemfibrozil เมื่อใช้ร่วมกับ Statin)": "Glucuronidation (does not inhibit OATP1B1, so preferred over gemfibrozil with statins)",
+ "Simvastatin: ลดขนาดลงครึ่งหนึ่งเมื่อเริ่ม Lomitapide โดยทั่วไปไม่เกิน 20 mg/day": "Simvastatin: halve the dose when starting lomitapide; usual maximum 20 mg/day",
+ "Lovastatin: พิจารณาลดขนาด": "Lovastatin: consider a lower dose"
 };
 
 // RCPT 2024 recommendations shown in the Follow-up tab. s = strength (++ strongly recommend, + recommend, - not recommend, -- strongly not recommend), c = class, l = evidence level
@@ -4310,9 +4385,34 @@ const COMPARE_TOPICS = [
   { id: 'lpa', th: 'Lp(a)', en: 'Lp(a)', rows: { rcpt: [{ th: 'ไม่พบในส่วนของแนวทางที่อ่านได้', en: 'Not found in the part of the guideline that was read' }], esc: ESC_ROWS.lpa, acc: ACC_ROWS.lpa } }
 ];
 
-const APP_VERSION = "v1.7.0";
+const APP_VERSION = "v1.7.1";
 
 const DLD_CHANGELOG = [
+  {
+    version: 'v1.7.1',
+    type: 'Fact-check',
+    typeBadge: 'bg-teal-100 text-teal-800 dark:bg-teal-900/60 dark:text-teal-300 border-teal-200 dark:border-teal-700',
+    date: '23 ธันวาคม 2569 (2026)',
+    dateEn: 'December 23, 2026',
+    title: 'Drug pages and the statin interaction table now agree',
+    titleEn: 'Drug pages and the statin interaction table now agree',
+    features: [
+      'ตารางยาตีกันของ statin: เพิ่ม bempedoic acid และ lomitapide; darunavir + ritonavir ระวังเมื่อใช้กับ rosuvastatin และ pravastatin; fluvastatin XL ให้เลี่ยงเมื่อใช้ cyclosporine หรือ fluconazole',
+      'หน้ารายละเอียด statin ทุกตัวแสดงยาตีกันครบตามตาราง'
+    ],
+    featuresEn: [
+      'Statin interaction table: added bempedoic acid and lomitapide; darunavir + ritonavir is now Watch with rosuvastatin and pravastatin; avoid fluvastatin XL with cyclosporine or fluconazole',
+      'Every statin page now lists the interactions shown in the table'
+    ],
+    bugs: [
+      'แก้ให้ตรงฉลาก: simvastatin + ezetimibe ห้ามใช้กับ cyclosporine; lovastatin ไม่เกิน 20 mg กับ diltiazem หรือ verapamil; gemfibrozil กับ atorvastatin หรือ lovastatin ให้เลี่ยง; simvastatin เลี่ยง grapefruit juice',
+      'ถอนข้อความว่า fenofibrate ร่วมกับ statin หรือ pravastatin ร่วมกับ protease inhibitor "ปลอดภัย" ในรายการยาตีกัน เปลี่ยนเป็นติดตามอาการกล้ามเนื้อ'
+    ],
+    bugsEn: [
+      'Corrected to match labels: simvastatin + ezetimibe is contraindicated with cyclosporine; lovastatin maximum 20 mg with diltiazem or verapamil; gemfibrozil with atorvastatin or lovastatin is Avoid; simvastatin: avoid grapefruit juice',
+      'Interaction lists no longer call fenofibrate with statins, or pravastatin with protease inhibitors, "safe"; they now say to watch for muscle symptoms'
+    ]
+  },
   {
     version: 'v1.7.0',
     type: 'Feature Release',
