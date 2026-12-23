@@ -8,7 +8,7 @@ in Thai and English, with no installation and no data sent anywhere.
 
 It is decision support for healthcare professionals, not a substitute for the guideline, product labels or clinical judgement.
 
-**Open it:** https://sirmarkthemighty-ctrl.github.io/DLD_Guide/
+**Open it:** https://warodom-md.github.io/#/ncd/dld-guide (in MED Library, always the latest version), or directly at https://warodom-md.github.io/DLD_Guide/
 
 ## What it contains
 
