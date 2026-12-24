@@ -4385,9 +4385,26 @@ const COMPARE_TOPICS = [
   { id: 'lpa', th: 'Lp(a)', en: 'Lp(a)', rows: { rcpt: [{ th: 'ไม่พบในส่วนของแนวทางที่อ่านได้', en: 'Not found in the part of the guideline that was read' }], esc: ESC_ROWS.lpa, acc: ACC_ROWS.lpa } }
 ];
 
-const APP_VERSION = "v1.7.1";
+const APP_VERSION = "v1.7.2";
 
 const DLD_CHANGELOG = [
+  {
+    version: 'v1.7.2',
+    type: 'Design',
+    typeBadge: 'bg-teal-100 text-teal-800 dark:bg-teal-900/60 dark:text-teal-300 border-teal-200 dark:border-teal-700',
+    date: '24 ธันวาคม 2569 (2026)',
+    dateEn: 'December 24, 2026',
+    title: 'หน้าตาเหมือนแอปอื่นใน MED Library',
+    titleEn: 'Same look as the other MED Library apps',
+    features: [
+      'สีพื้นหน้าและสีของโหมดมืดเหมือนแอปอื่น เนื้อหาทางคลินิกไม่เปลี่ยน'
+    ],
+    featuresEn: [
+      'Page and dark mode colours now match the other apps. No clinical content changed.'
+    ],
+    bugs: [],
+    bugsEn: []
+  },
   {
     version: 'v1.7.1',
     type: 'Fact-check',

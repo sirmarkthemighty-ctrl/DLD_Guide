@@ -1610,7 +1610,7 @@ function App() {
   }, [searchTerm, selectedClass, selectedIntensities, selectedCountries, nlemOnly, renalSafeOnly, formFilter, sortOrder]);
 
   return (
-    <div id="main-app-container" className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 flex flex-col font-sans transition-colors duration-150">
+    <div id="main-app-container" className="min-h-screen bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100 flex flex-col font-sans transition-colors duration-150">
       {/* Top Header (Styled like Bronchodilator app) */}
       <header className="mb-3 md:mb-4 pt-3 md:pt-4 max-w-7xl mx-auto w-full px-3.5 sm:px-6">
         <div className="relative flex flex-col sm:block sm:pr-56">
