@@ -5,11 +5,11 @@
 /* Base ground */
 html, body {
   margin: 0;
-  background: #f8fafc;
+  background: #f1f5f9;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Leelawadee UI', 'Noto Sans Thai', Thonburi, Tahoma, sans-serif;
 }
 html.dark, html.dark body {
-  background: #090d16;
+  background: #0b1220;
   color-scheme: dark;
 }
 
