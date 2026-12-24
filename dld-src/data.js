@@ -4397,10 +4397,12 @@ const DLD_CHANGELOG = [
     title: 'หน้าตาเหมือนแอปอื่นใน MED Library',
     titleEn: 'Same look as the other MED Library apps',
     features: [
-      'สีพื้นหน้าและสีของโหมดมืดเหมือนแอปอื่น เนื้อหาทางคลินิกไม่เปลี่ยน'
+      'สีพื้นหน้าและสีของโหมดมืดเหมือนแอปอื่น เนื้อหาทางคลินิกไม่เปลี่ยน',
+      'เลขเวอร์ชันย้ายไปอยู่ด้านล่างของหน้า เหมือนหน้าแรกของ MED Library แตะเพื่อเปิดประวัติการอัปเดตนี้'
     ],
     featuresEn: [
-      'Page and dark mode colours now match the other apps. No clinical content changed.'
+      'Page and dark mode colours now match the other apps. No clinical content changed.',
+      'The version number is now at the bottom of the page, as on the MED Library home page. Tap it to open this update log.'
     ],
     bugs: [],
     bugsEn: []
