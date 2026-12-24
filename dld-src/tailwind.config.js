@@ -7,6 +7,8 @@ module.exports = {
         sans: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Leelawadee UI', 'Noto Sans Thai', 'Thonburi', 'Tahoma', 'sans-serif'],
       },
       colors: {
+        // The shared dark look of the MED Library apps: page #0b1220, cards #151f32
+        slate: { 800: '#1b2740', 900: '#151f32', 950: '#0b1220' },
         lipid: {
           50: '#f0fdfa',
           100: '#ccfbf1',
