@@ -2158,6 +2158,7 @@ function nlemLetter(nlem, lang = 'th') {
 function formatNlemFull(drug, lang = 'th') {
   if (!drug) return '';
   if (lang !== 'en') return drug.nlemFull;
+  if (drug.id === 'atorvastatin') return 'Thailand NLEM Category A (40 mg tablet only, with criteria)';
   if (drug.nlem === 'ก') return 'Thailand NLEM Category A (Essential core medicine, fully covered)';
   if (drug.nlem === 'ค') return 'Thailand NLEM Category C (Specialist prescription / High risk)';
   if (drug.nlem === 'จ2') return 'Thailand NLEM Category J2 (Special access / HIV & special programs)';

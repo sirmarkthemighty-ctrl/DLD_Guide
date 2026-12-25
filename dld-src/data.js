@@ -4397,10 +4397,12 @@ const DLD_CHANGELOG = [
     title: 'เปิดที่ยาที่ค้นหาจากหน้าแรก',
     titleEn: 'Opens at the drug searched on the home page',
     features: [
-      'ค้นหาชื่อยาที่หน้าแรกของ MED Library แล้วแตะแอปนี้ แอปจะเปิดที่ยานั้นทันที'
+      'ค้นหาชื่อยาที่หน้าแรกของ MED Library แล้วแตะแอปนี้ แอปจะเปิดที่ยานั้นทันที',
+      'Atorvastatin: แก้ป้ายบัญชียาหลักฯ ภาษาอังกฤษเป็นเฉพาะเม็ด 40 mg ตามเงื่อนไข ให้ตรงกับภาษาไทย (เดิมระบุว่าเบิกได้เต็มที่)'
     ],
     featuresEn: [
-      'Search for a drug on the MED Library home page and tap this app: it opens at that drug.'
+      'Search for a drug on the MED Library home page and tap this app: it opens at that drug.',
+      'Atorvastatin: the English NLEM label now says 40 mg tablet only, with criteria, as in Thai. It said fully covered.'
     ],
     bugs: [],
     bugsEn: []
