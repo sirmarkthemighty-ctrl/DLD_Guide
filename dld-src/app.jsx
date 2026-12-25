@@ -1521,6 +1521,33 @@ function App() {
     setIsCompareOpen(false);
   };
 
+  const clearFilters = () => {
+    setSearchTerm('');
+    setSelectedClass('all');
+    setSelectedIntensities([]);
+    setNlemOnly(false);
+    setRenalSafeOnly(false);
+    setFormFilter('all');
+    setSelectedCountries(['th']);
+    setThStatus(['current']);
+  };
+
+  // The library opens the app at a drug with #find=<name>: search for it, and open its details when it is the only match or the exact name
+  useEffect(() => {
+    const find = () => {
+      const q = (new URLSearchParams(window.location.hash.slice(1)).get('find') || '').trim().toLowerCase();
+      const hits = q ? DLD_DRUGS.filter((d) => [d.name, d.genericName, ...d.brandNames].join(' ').toLowerCase().includes(q)) : [];
+      if (!hits.length) return;
+      clearFilters();
+      if (!hits.some((d) => DLD_REG_STATUS[d.id]?.th?.s === 'current')) setThStatus([...TH_STATUSES]);
+      setSearchTerm(q);
+      setSelectedDrugDetail(hits.length === 1 ? hits[0] : hits.find((d) => d.name.toLowerCase() === q) || null);
+    };
+    find();
+    window.addEventListener('hashchange', find);
+    return () => window.removeEventListener('hashchange', find);
+  }, []);
+
   // Filtered & Sorted Drug List
   const regionDrugs = useMemo(() => {
     return DLD_DRUGS.filter(drug => {
@@ -1711,16 +1738,7 @@ function App() {
           compareList={compareList}
           onToggleCompare={toggleCompare}
           onOpenDetail={setSelectedDrugDetail}
-          onClearFilters={() => {
-            setSearchTerm('');
-            setSelectedClass('all');
-            setSelectedIntensities([]);
-            setNlemOnly(false);
-            setRenalSafeOnly(false);
-            setFormFilter('all');
-            setSelectedCountries(['th']);
-            setThStatus(['current']);
-          }}
+          onClearFilters={clearFilters}
         />
       </main>
 

@@ -4385,9 +4385,26 @@ const COMPARE_TOPICS = [
   { id: 'lpa', th: 'Lp(a)', en: 'Lp(a)', rows: { rcpt: [{ th: 'ไม่พบในส่วนของแนวทางที่อ่านได้', en: 'Not found in the part of the guideline that was read' }], esc: ESC_ROWS.lpa, acc: ACC_ROWS.lpa } }
 ];
 
-const APP_VERSION = "v1.7.2";
+const APP_VERSION = "v1.7.3";
 
 const DLD_CHANGELOG = [
+  {
+    version: 'v1.7.3',
+    type: 'Feature',
+    typeBadge: 'bg-teal-100 text-teal-800 dark:bg-teal-900/60 dark:text-teal-300 border-teal-200 dark:border-teal-700',
+    date: '25 ธันวาคม 2569 (2026)',
+    dateEn: 'December 25, 2026',
+    title: 'เปิดที่ยาที่ค้นหาจากหน้าแรก',
+    titleEn: 'Opens at the drug searched on the home page',
+    features: [
+      'ค้นหาชื่อยาที่หน้าแรกของ MED Library แล้วแตะแอปนี้ แอปจะเปิดที่ยานั้นทันที'
+    ],
+    featuresEn: [
+      'Search for a drug on the MED Library home page and tap this app: it opens at that drug.'
+    ],
+    bugs: [],
+    bugsEn: []
+  },
   {
     version: 'v1.7.2',
     type: 'Design',
